@@ -47,7 +47,7 @@ All live in `.env.local` (see `.env.example`). Only `ANTHROPIC_API_KEY` is neede
 
 1. Push the repo; in Vercel, **set the project root to `v5/`**.
 2. Add every env var from `.env.example` (at minimum `ANTHROPIC_API_KEY`) in Project → Settings → Environment Variables.
-3. Deploy. `next build` is the build command (default). The `/api/generate` route runs on the Node.js runtime with a 60s max duration.
+3. Deploy. `next build` is the build command (default). The `/api/generate` route runs on the Node.js runtime with a 300s max duration (needs Fluid compute, the default on current Vercel projects).
 
 ## Architecture
 

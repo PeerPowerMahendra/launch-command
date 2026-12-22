@@ -12,7 +12,9 @@ import type { PageType } from "@/lib/generators/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+// A full campaign generation can exceed 60s; 300s needs Fluid compute
+// (default on current Vercel projects) and fits the Hobby-plan ceiling.
+export const maxDuration = 300;
 
 const campaignSchema = z.object({
   product_name: z.string().min(1),
