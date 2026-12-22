@@ -1,59 +1,71 @@
 import { z } from "zod";
 
-/* Validation philosophy: enforce STRUCTURE (the fields the UI renders),
-   not nitpicky limits on creative text. The prompts request exact counts
-   and character limits; hard-failing a whole generation because one
-   headline is 31 chars is bad UX, so limits are guidance, not gates. */
+/* Validation philosophy: enforce SHAPE, tolerate everything else.
+   The prompts request exact fields, counts, and character limits; hard-failing
+   a whole (slow, local-CLI) generation because one field is missing or an array
+   came back empty is bad UX. So every field is optional with a sensible default —
+   a slightly-incomplete generation still renders instead of erroring out. */
+
+const str = z.string().default("");
+const strArr = z.array(z.string()).default([]);
 
 /* ---------------- Campaign Workspace ---------------- */
 
 export const campaignWorkspaceSchema = z.object({
-  executive_summary: z.string(),
-  persona: z.object({
-    name: z.string(),
-    age_range: z.string(),
-    location: z.string(),
-    current_alternatives: z.string(),
-    desires: z.string(),
-    pain_points: z.string(),
-  }),
+  executive_summary: str,
+  persona: z
+    .object({
+      name: str,
+      age_range: str,
+      location: str,
+      current_alternatives: str,
+      desires: str,
+      pain_points: str,
+    })
+    .prefault({}),
   meta_ads: z
     .array(
       z.object({
-        angle: z.string(), // prompt asks for Hook / Story / Offer
-        primary_text: z.string(),
-        headline: z.string(),
-        description: z.string(),
-        cta: z.string(),
+        angle: str, // prompt asks for Hook / Story / Offer
+        primary_text: str,
+        headline: str,
+        description: str,
+        cta: str,
       })
     )
-    .min(1),
-  google_ads: z.object({
-    headlines: z.array(z.string()).min(1), // prompt: 10 headlines, <=30 chars each
-    descriptions: z.array(z.string()).min(1), // prompt: 4 descriptions, <=90 chars each
-  }),
-  email_overview: z.array(z.object({ send_timing: z.string(), goal: z.string() })).min(1),
+    .default([]),
+  google_ads: z
+    .object({
+      headlines: strArr, // prompt: 10 headlines, <=30 chars each
+      descriptions: strArr, // prompt: 4 descriptions, <=90 chars each
+    })
+    .prefault({}),
+  email_overview: z.array(z.object({ send_timing: str, goal: str })).default([]),
 });
 export type CampaignWorkspaceOutput = z.infer<typeof campaignWorkspaceSchema>;
 
 /* ---------------- Landing Page ---------------- */
 
 export const landingPageSchema = z.object({
-  hero: z.object({
-    h1: z.string(),
-    subheadline: z.string(),
-    cta_text: z.string(),
-    microcopy: z.string(),
-  }),
-  problem: z.string(),
-  solution: z.object({
-    intro: z.string(),
-    bullet_benefits: z.array(z.string()).min(1),
-  }),
-  social_proof_placeholder: z.string(),
-  offer: z.string(),
-  faq: z.array(z.object({ q: z.string(), a: z.string() })).min(1),
-  final_cta: z.object({ headline: z.string(), cta_text: z.string() }),
+  hero: z
+    .object({
+      h1: str,
+      subheadline: str,
+      cta_text: str,
+      microcopy: str,
+    })
+    .prefault({}),
+  problem: str,
+  solution: z
+    .object({
+      intro: str,
+      bullet_benefits: strArr,
+    })
+    .prefault({}),
+  social_proof_placeholder: str,
+  offer: str,
+  faq: z.array(z.object({ q: str, a: str })).default([]),
+  final_cta: z.object({ headline: str, cta_text: str }).prefault({}),
 });
 export type LandingPageOutput = z.infer<typeof landingPageSchema>;
 
@@ -63,14 +75,14 @@ export const emailSequenceSchema = z.object({
   emails: z
     .array(
       z.object({
-        send_timing: z.string(),
-        subject_line: z.string(),
-        subject_line_variant_b: z.string(),
-        preview_text: z.string(),
-        body: z.string(),
-        cta: z.string(),
+        send_timing: str,
+        subject_line: str,
+        subject_line_variant_b: str,
+        preview_text: str,
+        body: str,
+        cta: str,
       })
     )
-    .min(1),
+    .default([]),
 });
 export type EmailSequenceOutput = z.infer<typeof emailSequenceSchema>;

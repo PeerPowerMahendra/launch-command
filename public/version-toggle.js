@@ -1,12 +1,13 @@
-/* Floating version switcher. V2 is hidden for now (reachable at /index.html);
-   the pill offers V3 (stable), V4 (latest design), and V5 (Next.js SaaS,
-   hosted on its own site). Self-styling, no deps. */
+/* Floating version switcher. The pill offers V4 (static Netlify build) and
+   V5 (Next.js SaaS on its own site). V2/V3 are hidden but still reachable at
+   /index.html and /v3/. Self-styling, no deps. */
 (function () {
   "use strict";
 
-  var V5_URL = "https://launch-command-v5.vercel.app/";
+  // Local dev keeps the round-trip on localhost; deployed points at Vercel.
+  var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var V5_URL = isLocal ? "http://localhost:3005/" : "https://launch-command-v5.vercel.app/";
   var onV4 = location.pathname.indexOf("/v4") === 0;
-  var onV3 = location.pathname.indexOf("/v3") === 0;
 
   var style = document.createElement("style");
   style.textContent =
@@ -24,7 +25,6 @@
   pill.className = "lc-version-pill";
   pill.setAttribute("aria-label", "Version switcher");
   pill.innerHTML =
-    '<a href="/v3/" class="' + (onV3 ? "on" : "") + '" title="v3 · stable">V3</a>' +
     '<a href="/v4/" class="' + (onV4 ? "on" : "") + '" title="v4 · latest design">V4</a>' +
     '<a href="' + V5_URL + '" title="v5 · Next.js SaaS">V5</a>';
 

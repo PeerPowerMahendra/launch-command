@@ -5,8 +5,9 @@ import Link from "next/link";
 import { ArrowLeft, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GENERATOR_LIST, type PageType } from "@/lib/generators";
-import { BRAND_TONES } from "@/lib/generators/types";
+import { BRAND_TONES, type CampaignInput } from "@/lib/generators/types";
 import { buildDemoOutput } from "@/lib/demo";
+import { renderLandingHTML } from "@/lib/landing-html";
 
 const SHARED = [
   { name: "product_name", label: "Product / brand name", placeholder: "e.g. Driftwell", required: true },
@@ -18,6 +19,94 @@ const SHARED = [
   { name: "target_audience", label: "Target audience (optional)", placeholder: "Leave blank and the AI infers it", textarea: true },
 ] as const;
 
+/**
+ * Sample briefs for the "Try an example" picker. Each fills the whole form
+ * (shared + every generator's fields) so switching generators still works,
+ * and renders a tailored static preview via buildDemoOutput.
+ */
+const EXAMPLES: Array<Record<string, string> & { _label: string }> = [
+  {
+    _label: "Driftwell · cooling sleep mask",
+    product_name: "Driftwell",
+    category: "Weighted sleep mask with a cooling gel core",
+    price: "$79 one-time",
+    offer: "25% off the first 500 units, ends Sunday",
+    core_problem: "You lie awake at 2am with a racing mind; every mask leaks light, heats up, or slides off",
+    usp: "A 340g micro-bead weave applies gentle even pressure over a gel core that stays cool for 8 hours",
+    target_audience: "",
+    brand_tone: "Warm and reassuring",
+    seo_keywords: "weighted sleep mask, cooling eye mask",
+    page_goal: "Purchase",
+    sequence_type: "Welcome",
+    email_count: "3",
+    tone: "warm, reassuring",
+  },
+  {
+    _label: "Kettle & Coal · coffee subscription",
+    product_name: "Kettle & Coal",
+    category: "Small-batch coffee subscription",
+    price: "$22 / month",
+    offer: "First bag free, cancel anytime",
+    core_problem: "Supermarket beans are stale by the time you brew them, and good local roasters are hard to find",
+    usp: "Beans roasted to order and shipped within 24 hours, matched to your taste with a 30-second quiz",
+    target_audience: "Home coffee enthusiasts, 25–45, who own a grinder",
+    brand_tone: "Premium and minimal",
+    seo_keywords: "fresh coffee subscription, single origin beans",
+    page_goal: "Start subscription",
+    sequence_type: "Welcome",
+    email_count: "3",
+    tone: "warm, characterful",
+  },
+  {
+    _label: "Northray · smart resistance band",
+    product_name: "Northray",
+    category: "Smart resistance band with a coaching app",
+    price: "$129 + $9/mo app",
+    offer: "Free 30-day coaching trial",
+    core_problem: "You don't have time for the gym and home workouts feel aimless, so you quit after two weeks",
+    usp: "Force sensors in the band track every rep and the app adapts your program in real time",
+    target_audience: "Busy professionals, 30–50, training at home",
+    brand_tone: "Playful and bold",
+    seo_keywords: "smart resistance band, home strength training app",
+    page_goal: "Buy the band",
+    sequence_type: "Onboarding",
+    email_count: "4",
+    tone: "bold, motivating",
+  },
+  {
+    _label: "Plotline · 5-minute journal",
+    product_name: "Plotline",
+    category: "Five-minute guided journal",
+    price: "$29 one-time",
+    offer: "Buy one, gift one free",
+    core_problem: "You've bought journals before and abandoned them by week two because a blank page is intimidating",
+    usp: "Three science-backed prompts a day that take five minutes and build a visible streak",
+    target_audience: "First-time journalers who want a calmer mind",
+    brand_tone: "Warm and reassuring",
+    seo_keywords: "guided journal, 5 minute journal",
+    page_goal: "Purchase",
+    sequence_type: "Welcome",
+    email_count: "3",
+    tone: "calm, thoughtful",
+  },
+  {
+    _label: "Rootbound · self-watering planter",
+    product_name: "Rootbound",
+    category: "Self-watering indoor planter",
+    price: "$49 each",
+    offer: "Free shipping on two or more",
+    core_problem: "You love plants but forget to water them, and they die on your windowsill within a month",
+    usp: "A wicking reservoir waters the roots for up to three weeks and a dial shows exactly when to refill",
+    target_audience: "Apartment dwellers who keep killing their plants",
+    brand_tone: "Confident and direct",
+    seo_keywords: "self watering planter, indoor plant pot",
+    page_goal: "Purchase",
+    sequence_type: "Welcome",
+    email_count: "3",
+    tone: "friendly, down-to-earth",
+  },
+];
+
 export default function AppPage() {
   const [active, setActive] = useState<PageType>("campaign_workspace");
   const [form, setForm] = useState<Record<string, string>>({ brand_tone: BRAND_TONES[0] });
@@ -26,6 +115,7 @@ export default function AppPage() {
   const [output, setOutput] = useState<unknown>(null);
   const [isDemo, setIsDemo] = useState(false);
   const [engine, setEngine] = useState<string>("");
+  const [exampleOpen, setExampleOpen] = useState(false);
 
   useEffect(() => {
     fetch("/api/status")
@@ -79,29 +169,14 @@ export default function AppPage() {
     }
   }
 
-  function loadExample() {
-    const example = {
-      product_name: "Driftwell",
-      category: "Weighted sleep mask with a cooling gel core",
-      price: "$79 one-time",
-      offer: "25% off the first 500 units, ends Sunday",
-      core_problem: "You lie awake at 2am with a racing mind; every mask leaks light, heats up, or slides off.",
-      usp: "A 340g micro-bead weave applies gentle even pressure over a gel core that stays cool for 8 hours.",
-      target_audience: "",
-      brand_tone: "Warm and reassuring",
-    };
-    setForm({
-      ...example,
-      seo_keywords: "weighted sleep mask, cooling eye mask",
-      page_goal: "Purchase",
-      sequence_type: "Welcome",
-      email_count: "3",
-      tone: "warm, reassuring",
-    });
-    // Show the static example output immediately — no generation call.
+  function loadExample(ex: Record<string, string> & { _label: string }) {
+    const { _label, ...fields } = ex;
+    setForm(fields);
     setError(null);
-    setOutput(buildDemoOutput(active, example));
+    // Show the tailored static preview immediately — no generation call.
+    setOutput(buildDemoOutput(active, fields as unknown as CampaignInput));
     setIsDemo(true);
+    setExampleOpen(false);
   }
 
   return (
@@ -141,7 +216,28 @@ export default function AppPage() {
           <div className="glass rounded-2xl p-6">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-semibold">{generator.label}</h2>
-              <button onClick={loadExample} className="text-xs text-accent-cyan hover:underline">Try an example</button>
+              <div className="relative">
+                <button onClick={() => setExampleOpen((o) => !o)} className="text-xs text-accent-cyan hover:underline">
+                  Try an example ▾
+                </button>
+                {exampleOpen && (
+                  <>
+                    <button aria-label="Close examples" onClick={() => setExampleOpen(false)} className="fixed inset-0 z-10 cursor-default" />
+                    <div className="absolute right-0 z-20 mt-2 w-64 overflow-hidden rounded-xl border border-line bg-bg-soft shadow-xl">
+                      <p className="border-b border-line px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-ink-faint">Sample briefs</p>
+                      {EXAMPLES.map((ex) => (
+                        <button
+                          key={ex._label}
+                          onClick={() => loadExample(ex)}
+                          className="block w-full px-3 py-2 text-left text-xs text-ink transition-colors hover:bg-white/5"
+                        >
+                          {ex._label}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
             <p className="mb-5 text-xs text-ink-faint">{generator.description}</p>
 
@@ -204,7 +300,11 @@ export default function AppPage() {
                   <strong className="font-semibold">Demo data.</strong> This is a static sample — it was not written for your brief. Connect an AI engine (add <code className="rounded bg-black/30 px-1">ANTHROPIC_API_KEY</code> or the Claude Code CLI) to generate real copy.
                 </div>
               )}
-              <OutputView data={output} />
+              {active === "landing_page" ? (
+                <LandingPreview html={renderLandingHTML(output, form.product_name)} brandName={form.product_name || "landing-page"} />
+              ) : (
+                <OutputView data={output} />
+              )}
             </div>
           )}
         </div>
@@ -224,6 +324,76 @@ function Field({ label, required, children }: { label: string; required?: boolea
       </span>
       {children}
     </label>
+  );
+}
+
+/** Renders a landing_page generation as an actual webpage: live iframe preview
+ *  plus the complete, downloadable HTML file. */
+function LandingPreview({ html, brandName }: { html: string; brandName: string }) {
+  const [tab, setTab] = useState<"preview" | "code">("preview");
+  const [copied, setCopied] = useState(false);
+
+  const fileName =
+    (brandName || "landing-page")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") + ".html";
+
+  function download() {
+    const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function openTab() {
+    const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    window.open(url, "_blank");
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(html);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      /* clipboard blocked — ignore */
+    }
+  }
+
+  const tabCls = (t: string) =>
+    `rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+      tab === t ? "bg-accent-gradient text-white" : "glass text-ink-muted hover:text-ink"
+    }`;
+  const actionCls =
+    "rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink hover:border-accent";
+
+  return (
+    <div className="glass overflow-hidden rounded-2xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
+        <div className="flex gap-1.5">
+          <button onClick={() => setTab("preview")} className={tabCls("preview")}>Preview</button>
+          <button onClick={() => setTab("code")} className={tabCls("code")}>HTML</button>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <button onClick={openTab} className={actionCls}>Open in new tab</button>
+          <button onClick={download} className={actionCls}>Download .html</button>
+          <button onClick={copy} className={actionCls}>{copied ? "Copied ✓" : "Copy HTML"}</button>
+        </div>
+      </div>
+      {tab === "preview" ? (
+        <iframe
+          title="Landing page preview"
+          srcDoc={html}
+          className="h-[72vh] w-full bg-white"
+        />
+      ) : (
+        <pre className="max-h-[72vh] overflow-auto bg-bg-soft p-4 text-xs leading-relaxed text-ink">
+          <code>{html}</code>
+        </pre>
+      )}
+    </div>
   );
 }
 

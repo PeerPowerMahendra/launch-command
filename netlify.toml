@@ -7,12 +7,13 @@
 
 # No functions, no build command: plain static deploy.
 
-# v5 (on Vercel) is now the sole public face. Everything here — the root and
-# the old v1–v4 paths — forwards to the v5 app. The v1–v4 files stay in the
-# repo (dormant, reversible); they're just no longer served. 302 (temporary)
-# so removing this redirect brings them straight back.
+# v5 (on Vercel) is the default public face: the bare root forwards to it.
+# V4 stays reachable at /v4/ (linked from the version toggle), and its shared
+# root assets (/version-toggle.js, /api-base.js) keep serving. Only the exact
+# homepage redirects — subpaths are left alone. 302 (temporary) so removing
+# this brings the root chooser back instantly.
 [[redirects]]
-  from = "/*"
+  from = "/"
   to = "https://launch-command-v5.vercel.app/"
   status = 302
   force = true

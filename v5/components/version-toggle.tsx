@@ -1,14 +1,13 @@
 "use client";
 
 /**
- * Floating version switcher, matching the v3/v4 pill.
- * V3 + V4 live on the static Netlify site; V5 (this Next.js app) is active.
+ * Floating version switcher. V5 (this Next.js app) is active; V4 lives on the
+ * static Netlify site and stays accessible via the pill.
  * Override the legacy base with NEXT_PUBLIC_LEGACY_BASE_URL if it moves.
  */
 const LEGACY = process.env.NEXT_PUBLIC_LEGACY_BASE_URL || "https://launch-command-suite.netlify.app";
 
 const LINKS = [
-  { label: "V3", href: `${LEGACY}/v3/`, active: false },
   { label: "V4", href: `${LEGACY}/v4/`, active: false },
   { label: "V5", href: "/", active: true },
 ];

@@ -3,7 +3,7 @@ import { execFile } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
-import { stripCodeFences } from "./utils";
+import { parseLooseJson } from "./utils";
 import type { CampaignInput, GeneratorConfig } from "./generators/types";
 
 export const MODEL = "claude-sonnet-5";
@@ -119,26 +119,48 @@ export async function runGenerator<T>(
   extra: Record<string, string> = {}
 ): Promise<{ output: T; tokensUsed: number }> {
   const prompt = cfg.buildPrompt(campaign, extra);
+  const schema = cfg.schema as z.ZodType<T>;
 
-  const attempt = async (extraNote = ""): Promise<T> => {
-    const raw = await callModel(cfg.system, prompt + extraNote);
-    const parsed = JSON.parse(stripCodeFences(raw));
-    return (cfg.schema as z.ZodType<T>).parse(parsed);
+  // One model call → recover a JSON object (throws only if there's none) →
+  // validate. `valid` is the schema-coerced result, or null if it didn't fit.
+  const attempt = async (note = ""): Promise<{ obj: unknown; valid: T | null }> => {
+    const raw = await callModel(cfg.system, prompt + note);
+    const obj = parseLooseJson(raw);
+    const res = schema.safeParse(obj);
+    return { obj, valid: res.success ? res.data : null };
   };
 
+  let lastObj: unknown = null;
+
+  // Attempt 1.
   try {
-    return { output: await attempt(), tokensUsed: 0 };
+    const { obj, valid } = await attempt();
+    if (valid !== null) return { output: valid, tokensUsed: 0 };
+    lastObj = obj;
   } catch (err) {
     if (err instanceof GenerationError) throw err;
-    try {
-      const output = await attempt(
-        "\n\nYour previous response was not valid JSON matching the schema. Return ONLY the corrected JSON object, respecting every field and character limit."
-      );
-      return { output, tokensUsed: 0 };
-    } catch {
-      throw new GenerationError("The model did not return valid campaign JSON after a retry. Please try again.");
-    }
+    // no parseable JSON → fall through to the corrective retry
   }
+
+  // Attempt 2 — corrective retry.
+  try {
+    const { obj, valid } = await attempt(
+      "\n\nYour previous response was not valid JSON matching the schema. Return ONLY the corrected JSON object — every field present, nothing before or after."
+    );
+    if (valid !== null) return { output: valid, tokensUsed: 0 };
+    lastObj = obj ?? lastObj;
+  } catch (err) {
+    if (err instanceof GenerationError) throw err;
+  }
+
+  // Best effort: we have *some* JSON object. Coerce it through the (lenient)
+  // schema so defaults fill any gaps, and render it rather than failing.
+  if (lastObj && typeof lastObj === "object") {
+    const res = schema.safeParse(lastObj);
+    return { output: res.success ? res.data : (lastObj as T), tokensUsed: 0 };
+  }
+
+  throw new GenerationError("The model did not return usable JSON after a retry. Please try again.");
 }
 
 export function mapAnthropicError(err: unknown): GenerationError {

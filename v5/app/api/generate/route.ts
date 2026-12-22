@@ -22,7 +22,9 @@ const campaignSchema = z.object({
   core_problem: z.string().min(1),
   usp: z.string().min(1),
   target_audience: z.string().optional().default(""),
-  brand_tone: z.enum(BRAND_TONES),
+  // Accept any tone string (it's prompt guidance, not a gate); default to the
+  // first preset if empty so a blank never rejects the whole request.
+  brand_tone: z.string().optional().default(BRAND_TONES[0]),
 });
 
 const bodySchema = z.object({
@@ -31,13 +33,33 @@ const bodySchema = z.object({
   extra: z.record(z.string(), z.string()).optional().default({}),
 });
 
+const FIELD_LABELS: Record<string, string> = {
+  product_name: "Product / brand name",
+  category: "Category",
+  price: "Price",
+  core_problem: "Core problem",
+  usp: "Unique selling point",
+};
+
 export async function POST(req: Request) {
-  let body: z.infer<typeof bodySchema>;
+  let raw: unknown;
   try {
-    body = bodySchema.parse(await req.json());
+    raw = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
+  const parsed = bodySchema.safeParse(raw);
+  if (!parsed.success) {
+    // Name the empty/missing required fields instead of a blank "invalid".
+    const fields = new Set<string>();
+    for (const issue of parsed.error.issues) {
+      const key = issue.path[issue.path.length - 1];
+      if (typeof key === "string") fields.add(FIELD_LABELS[key] || key);
+    }
+    const msg = fields.size ? `Please fill in: ${Array.from(fields).join(", ")}.` : "Invalid request body.";
+    return NextResponse.json({ error: msg }, { status: 400 });
+  }
+  const body = parsed.data;
 
   const generator = getGenerator(body.pageType);
   if (!generator) return NextResponse.json({ error: `Unknown generator: ${body.pageType}` }, { status: 400 });
