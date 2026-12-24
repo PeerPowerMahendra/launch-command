@@ -252,8 +252,6 @@ export default function AppPage() {
     }
   }
 
-  const STYLE_KEYS: StyleKey[] = ["doubts", "edited", "classic"];
-
   // Default = ONE style (the blind-test winner) — a third of the cost.
   // The compare button fills in the other styles on demand.
   async function generateLanding(keys: StyleKey[] = ["doubts"]) {
