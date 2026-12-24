@@ -76,10 +76,18 @@ export function loadCampaign(): CampaignState | null {
         landing: demo.landing ?? legacyDemo,
         emails: demo.emails ?? legacyDemo,
       },
-      styles: {
-        landing: { ...((parsed.styles as CampaignState["styles"] | undefined)?.landing || {}) },
-        emails: { ...((parsed.styles as CampaignState["styles"] | undefined)?.emails || {}) },
-      },
+      styles: (() => {
+        const raw = (parsed.styles as CampaignState["styles"] | undefined) || { landing: {}, emails: {} };
+        const landing: CampaignState["styles"]["landing"] = {};
+        const emails: CampaignState["styles"]["emails"] = {};
+        for (const k of ["doubts", "edited", "classic"] as const) {
+          const l = raw.landing?.[k] ? landingPageSchema.safeParse(raw.landing[k]) : null;
+          if (l?.success) landing[k] = l.data;
+          const e = raw.emails?.[k] ? emailSequenceSchema.safeParse(raw.emails[k]) : null;
+          if (e?.success) emails[k] = e.data;
+        }
+        return { landing, emails };
+      })(),
       chosen: parsed.chosen && typeof parsed.chosen === "object" ? (parsed.chosen as CampaignState["chosen"]) : {},
       issues: parsed.issues && typeof parsed.issues === "object" ? (parsed.issues as CampaignState["issues"]) : {},
       board: parsed.board && typeof parsed.board === "object" ? (parsed.board as Record<string, boolean>) : {},

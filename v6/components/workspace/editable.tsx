@@ -16,8 +16,9 @@ import { memo, useEffect, useId, useState } from "react";
    Enter the browser inserts <div>/<br> children, and textContent would merge
    their paragraphs into one blob — silent data loss on multi-paragraph bodies. */
 
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function escapeHtml(s: unknown): string {
+  // Old saved campaigns can carry missing/odd-typed fields — never crash on them.
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function readText(el: HTMLElement): string {
@@ -38,7 +39,8 @@ type EditableProps = {
 };
 
 export const Editable = memo(
-  function Editable({ value, onCommit, onLive, className, placeholder, label, multiline, describedBy }: EditableProps) {
+  function Editable({ value: rawValue, onCommit, onLive, className, placeholder, label, multiline, describedBy }: EditableProps) {
+    const value = typeof rawValue === "string" ? rawValue : "";
     return (
       <div
         contentEditable
@@ -104,15 +106,16 @@ export function EditableCounted({
   counterLabel?: string;
 }) {
   const m = measure || ((t: string) => t.length);
-  const [len, setLen] = useState(m(value));
+  const safeValue = typeof value === "string" ? value : "";
+  const [len, setLen] = useState(m(safeValue));
   // Resync after regeneration: the index-keyed instance survives, the text doesn't.
-  useEffect(() => setLen(m(value)), [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => setLen(m(safeValue)), [safeValue]); // eslint-disable-line react-hooks/exhaustive-deps
   const counterId = useId();
   const over = len > max;
   return (
     <div>
       <Editable
-        value={value}
+        value={safeValue}
         onCommit={(t) => { setLen(m(t)); onCommit(t); }}
         onLive={(t) => setLen(m(t))}
         className={className}
