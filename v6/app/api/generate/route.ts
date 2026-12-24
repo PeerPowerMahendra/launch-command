@@ -98,7 +98,7 @@ export async function POST(req: Request) {
 
   try {
     const { output, tokensUsed } = await runGenerator(generator, body.campaign, body.extra);
-    let final: unknown = output;
+    const final: unknown = output;
     let issues: Issue[] = [];
 
     if (body.pageType === "campaign_workspace") {

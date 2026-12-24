@@ -18,7 +18,7 @@ const config: Config = {
         accent: { DEFAULT: "#2563d9", cyan: "#b96b11", hot: "#3b2115" },
       },
       fontFamily: {
-        sans: ["var(--font-geist)", "Inter", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
       },
       backgroundImage: {
         "accent-gradient": "linear-gradient(100deg, #26251f, #3b2115)",

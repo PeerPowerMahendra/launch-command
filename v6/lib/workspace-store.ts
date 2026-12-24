@@ -1,5 +1,8 @@
 import { campaignWorkspaceSchema, landingPageSchema, emailSequenceSchema } from "./generators/schemas";
 import type { CampaignWorkspaceOutput, LandingPageOutput, EmailSequenceOutput } from "./generators/schemas";
+import type { Issue } from "./checks";
+
+export type StyleKey = "doubts" | "edited" | "classic";
 
 /**
  * Phase A persistence: the whole campaign lives in localStorage so a refresh
@@ -16,6 +19,18 @@ export type CampaignState = {
   selected: Record<string, boolean>;
   /** Per-asset demo flags — one global flag would unlabel template copy as real. */
   demo: { workspace: boolean; landing: boolean; emails: boolean };
+  /** The three blind-tested copy styles, generated side by side. */
+  styles: {
+    landing: Partial<Record<StyleKey, LandingPageOutput>>;
+    emails: Partial<Record<StyleKey, EmailSequenceOutput>>;
+  };
+  chosen: { landing?: StyleKey; emails?: StyleKey };
+  /** Deterministic check results from the last generation, per asset. */
+  issues: { workspace?: Issue[]; landing?: Issue[]; emails?: Issue[] };
+  /** Launch-board ticks (code-generated checklist). */
+  board: Record<string, boolean>;
+  /** Organic social module state (owned by SocialView). */
+  social?: unknown;
   updatedAt: number;
 };
 
@@ -26,6 +41,11 @@ export const EMPTY_CAMPAIGN: CampaignState = {
   emails: null,
   selected: {},
   demo: { workspace: false, landing: false, emails: false },
+  styles: { landing: {}, emails: {} },
+  chosen: {},
+  issues: {},
+  board: {},
+  social: undefined,
   updatedAt: 0,
 };
 
@@ -56,6 +76,14 @@ export function loadCampaign(): CampaignState | null {
         landing: demo.landing ?? legacyDemo,
         emails: demo.emails ?? legacyDemo,
       },
+      styles: {
+        landing: { ...((parsed.styles as CampaignState["styles"] | undefined)?.landing || {}) },
+        emails: { ...((parsed.styles as CampaignState["styles"] | undefined)?.emails || {}) },
+      },
+      chosen: parsed.chosen && typeof parsed.chosen === "object" ? (parsed.chosen as CampaignState["chosen"]) : {},
+      issues: parsed.issues && typeof parsed.issues === "object" ? (parsed.issues as CampaignState["issues"]) : {},
+      board: parsed.board && typeof parsed.board === "object" ? (parsed.board as Record<string, boolean>) : {},
+      social: parsed.social,
       updatedAt: Number(parsed.updatedAt) || 0,
     };
   } catch {

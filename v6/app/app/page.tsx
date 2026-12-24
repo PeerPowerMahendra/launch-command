@@ -9,7 +9,10 @@ import type { CampaignInput } from "@/lib/generators/types";
 import type { CampaignWorkspaceOutput, LandingPageOutput, EmailSequenceOutput } from "@/lib/generators/schemas";
 import { buildDemoOutput } from "@/lib/demo";
 import { renderLandingHTML } from "@/lib/landing-html";
-import { CampaignState, EMPTY_CAMPAIGN, loadCampaign, saveCampaign, assetCount, selectedAdCount } from "@/lib/workspace-store";
+import { CampaignState, EMPTY_CAMPAIGN, loadCampaign, saveCampaign, assetCount, selectedAdCount, type StyleKey } from "@/lib/workspace-store";
+import { STYLE_META } from "@/lib/generators/prompt-shared";
+import { buildSchedule } from "@/lib/schedule";
+import type { Issue } from "@/lib/checks";
 import { campaignToMarkdown } from "@/lib/export-md";
 import { CopyButton } from "@/components/workspace/editable";
 import { GenerationProgress } from "@/components/workspace/progress";
@@ -19,6 +22,7 @@ import { StrategyView } from "@/components/workspace/strategy";
 import { EmailPlan, EmailSequence } from "@/components/workspace/emails";
 import { LaunchView } from "@/components/workspace/launch";
 import { LandingPreview } from "@/components/workspace/landing-preview";
+import { SocialView, type SocialState } from "@/components/workspace/social";
 
 /* V6 workspace: one campaign, one brief, six modules (the V4 rail pattern on
    the V5 engine). The rail is navigation, not a wizard — jump anywhere. */
@@ -29,7 +33,8 @@ const MODULES = [
   { id: "ads", n: "02", label: "Ads" },
   { id: "landing", n: "03", label: "Landing page" },
   { id: "emails", n: "04", label: "Emails" },
-  { id: "launch", n: "05", label: "Launch" },
+  { id: "social", n: "05", label: "Social" },
+  { id: "launch", n: "06", label: "Launch" },
 ] as const;
 type ModuleId = (typeof MODULES)[number]["id"];
 
@@ -199,13 +204,13 @@ export default function AppPage() {
     };
   }
 
-  async function callGenerate(pageType: string, extra: Record<string, string>): Promise<{ output: unknown; demo: boolean }> {
+  async function callGenerate(pageType: string, extra: Record<string, string>): Promise<{ output: unknown; demo: boolean; issues: Issue[] }> {
     const res = await fetch("/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pageType, campaign: campaignInput(), extra }),
     });
-    let data: { output?: unknown; demo?: boolean; error?: string } | null = null;
+    let data: { output?: unknown; demo?: boolean; error?: string; issues?: Issue[] } | null = null;
     try {
       data = await res.json();
     } catch {
@@ -218,7 +223,12 @@ export default function AppPage() {
           : data?.error || `Generation failed (HTTP ${res.status}). Your previous work is untouched — try again.`
       );
     }
-    return { output: data.output, demo: !!data.demo };
+    return { output: data.output, demo: !!data.demo, issues: data.issues || [] };
+  }
+
+  /** Dates travel with every generation so schedules and urgency stay honest. */
+  function dateExtra(): Record<string, string> {
+    return { launch_date: brief.launch_date || "", promotion_start: brief.promotion_start || "" };
   }
 
   async function generateCampaign() {
@@ -226,11 +236,11 @@ export default function AppPage() {
     setError(null);
     setModuleId("strategy");
     try {
-      const { output, demo } = await callGenerate("campaign_workspace", { ad_set_count: brief.ad_set_count || "2" });
+      const { output, demo, issues } = await callGenerate("campaign_workspace", { ad_set_count: brief.ad_set_count || "2", ...dateExtra() });
       const w = output as CampaignWorkspaceOutput;
       const selected: Record<string, boolean> = {};
       (w.meta_ad_sets || []).forEach((set, i) => (set.ads || []).forEach((_, j) => (selected[`${i}:${j}`] = true)));
-      setC((s) => ({ ...s, workspace: w, selected, demo: { ...s.demo, workspace: demo } }));
+      setC((s) => ({ ...s, workspace: w, selected, demo: { ...s.demo, workspace: demo }, issues: { ...s.issues, workspace: issues } }));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Generation failed.");
       // Old content stays — never blank a workspace over a failed regeneration.
@@ -239,15 +249,36 @@ export default function AppPage() {
     }
   }
 
+  const STYLE_KEYS: StyleKey[] = ["doubts", "edited", "classic"];
+
   async function generateLanding() {
     setBusy("landing");
     setError(null);
     try {
-      const { output, demo } = await callGenerate("landing_page", {
-        seo_keywords: brief.seo_keywords || "",
-        page_goal: brief.page_goal || PAGE_GOALS[0],
+      const base = { seo_keywords: brief.seo_keywords || "", page_goal: brief.page_goal || PAGE_GOALS[0], ...dateExtra() };
+      const results = await Promise.allSettled(STYLE_KEYS.map((style) => callGenerate("landing_page", { ...base, style })));
+      const styles: Partial<Record<StyleKey, LandingPageOutput>> = {};
+      let demoFlag = false;
+      let issues: Issue[] = [];
+      results.forEach((r, i) => {
+        if (r.status === "fulfilled") {
+          styles[STYLE_KEYS[i]] = r.value.output as LandingPageOutput;
+          demoFlag = demoFlag || r.value.demo;
+          if (STYLE_KEYS[i] === "doubts") issues = r.value.issues;
+        }
       });
-      setC((s) => ({ ...s, landing: output as LandingPageOutput, demo: { ...s.demo, landing: demo } }));
+      const ok = STYLE_KEYS.filter((k) => styles[k]);
+      if (!ok.length) throw (results[0] as PromiseRejectedResult).reason;
+      const pick = (styles.doubts ? "doubts" : ok[0]) as StyleKey; // "doubts" won the blind test 10/12
+      setC((s) => ({
+        ...s,
+        landing: styles[pick]!,
+        styles: { ...s.styles, landing: styles },
+        chosen: { ...s.chosen, landing: pick },
+        demo: { ...s.demo, landing: demoFlag },
+        issues: { ...s.issues, landing: issues },
+      }));
+      if (ok.length < 3) setError(`${3 - ok.length} of 3 styles failed to generate — the others are ready. Try again for the rest.`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Generation failed.");
     } finally {
@@ -259,12 +290,30 @@ export default function AppPage() {
     setBusy("emails");
     setError(null);
     try {
-      const { output, demo } = await callGenerate("email_sequence", {
-        sequence_type: brief.sequence_type || SEQUENCE_TYPES[0],
-        email_count: brief.email_count || "3",
-        tone: brief.tone || "",
+      const base = { sequence_type: brief.sequence_type || SEQUENCE_TYPES[0], email_count: brief.email_count || "3", tone: brief.tone || "", ...dateExtra() };
+      const results = await Promise.allSettled(STYLE_KEYS.map((style) => callGenerate("email_sequence", { ...base, style })));
+      const styles: Partial<Record<StyleKey, EmailSequenceOutput>> = {};
+      let demoFlag = false;
+      let issues: Issue[] = [];
+      results.forEach((r, i) => {
+        if (r.status === "fulfilled") {
+          styles[STYLE_KEYS[i]] = r.value.output as EmailSequenceOutput;
+          demoFlag = demoFlag || r.value.demo;
+          if (STYLE_KEYS[i] === "edited") issues = r.value.issues;
+        }
       });
-      setC((s) => ({ ...s, emails: output as EmailSequenceOutput, demo: { ...s.demo, emails: demo } }));
+      const ok = STYLE_KEYS.filter((k) => styles[k]);
+      if (!ok.length) throw (results[0] as PromiseRejectedResult).reason;
+      const pick = (styles.edited ? "edited" : ok[0]) as StyleKey; // "edited" won the blind test 9/12
+      setC((s) => ({
+        ...s,
+        emails: styles[pick]!,
+        styles: { ...s.styles, emails: styles },
+        chosen: { ...s.chosen, emails: pick },
+        demo: { ...s.demo, emails: demoFlag },
+        issues: { ...s.issues, emails: issues },
+      }));
+      if (ok.length < 3) setError(`${3 - ok.length} of 3 styles failed to generate — the others are ready. Try again for the rest.`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Generation failed.");
     } finally {
@@ -285,13 +334,22 @@ export default function AppPage() {
     const w = buildDemoOutput("campaign_workspace", input) as CampaignWorkspaceOutput;
     const selected: Record<string, boolean> = {};
     (w.meta_ad_sets || []).forEach((set, i) => (set.ads || []).forEach((_, j) => (selected[`${i}:${j}`] = true)));
+    const demoLanding = buildDemoOutput("landing_page", input) as LandingPageOutput;
+    const demoEmails = buildDemoOutput("email_sequence", input) as EmailSequenceOutput;
+    const in3weeks = new Date(Date.now() + 21 * 86400000).toISOString().slice(0, 10);
+    const in1week = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
     setC({
-      brief: fields,
+      brief: { ...fields, promotion_start: in1week, launch_date: in3weeks },
       workspace: w,
-      landing: buildDemoOutput("landing_page", input) as LandingPageOutput,
-      emails: buildDemoOutput("email_sequence", input) as EmailSequenceOutput,
+      landing: demoLanding,
+      emails: demoEmails,
       selected,
       demo: { workspace: true, landing: true, emails: true },
+      styles: { landing: { doubts: demoLanding }, emails: { edited: demoEmails } },
+      chosen: { landing: "doubts", emails: "edited" },
+      issues: {},
+      board: {},
+      social: undefined,
       updatedAt: Date.now(),
     });
     setError(null);
@@ -305,6 +363,7 @@ export default function AppPage() {
     ads: !!c.workspace?.meta_ad_sets?.length,
     landing: !!c.landing,
     emails: !!(c.workspace?.email_overview?.length || c.emails),
+    social: !!(c.social as SocialState | null)?.pillars,
     launch: selectedAdCount(c) > 0,
   };
 
@@ -315,7 +374,7 @@ export default function AppPage() {
         ? !!c.landing && c.demo.landing
         : moduleId === "emails"
           ? (!!c.emails && c.demo.emails) || (!c.emails && !!c.workspace?.email_overview?.length && c.demo.workspace)
-          : false;
+          : false; // social renders its own sample banner
 
   const engineLabel =
     engine === "api" ? "AI · connected" : engine === "claude-code" ? "AI · local engine" : engine === "demo" ? "AI · sample mode" : "";
@@ -422,6 +481,15 @@ export default function AppPage() {
                       </select>
                     </Field>
                   </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Promotion starting date">
+                      <input type="date" value={brief.promotion_start || ""} onChange={(e) => setBrief("promotion_start", e.target.value)} className={inputCls} />
+                    </Field>
+                    <Field label="Product launch date">
+                      <input type="date" value={brief.launch_date || ""} onChange={(e) => setBrief("launch_date", e.target.value)} className={inputCls} />
+                    </Field>
+                  </div>
+                  <p className="text-[11px] text-ink-faint">The email schedule and launch board build themselves from these two dates. Before the launch date, nothing sells.</p>
                 </div>
 
                 <Button onClick={generateCampaign} disabled={busy !== null || !requiredOk} className="mt-6 w-full">
@@ -431,7 +499,7 @@ export default function AppPage() {
                   <p className="mt-2 text-center text-xs text-amber-700">Fill the 5 required fields (*) to generate.</p>
                 ) : (
                   <p className="mt-2 text-center text-xs text-ink-faint">
-                    Writes strategy, Meta ad sets, the Google ad and the email plan — usually 1–2 minutes. Landing page &amp; full emails generate in their own modules.
+                    Writes strategy, Meta ad sets, the Google ad and the email plan — 1 paid request, usually 1–2 minutes. Landing page &amp; full emails generate in their own modules.
                   </p>
                 )}
               </div>
@@ -450,6 +518,7 @@ export default function AppPage() {
                   onEditSummary={(t) => patchWorkspace((w) => ({ ...w, executive_summary: t }))}
                   onEditPersona={(field, t) => patchWorkspace((w) => ({ ...w, persona: { ...w.persona, [field]: t } }))}
                 />
+                <WeakSpots spots={c.workspace.weak_spots} />
               </>
             ) : (
               <EmptyModule onBrief={() => setModuleId("brief")} />
@@ -480,6 +549,7 @@ export default function AppPage() {
                 {adsTab === "meta" ? (
                   <>
                     <p className="mb-3 text-xs text-ink-faint">Click any text to edit it in place · counters track Meta&apos;s real limits · ✓ selects an ad for launch.</p>
+                    <IssuesPanel issues={c.issues.workspace} />
                     <MetaAdSets
                       sets={c.workspace.meta_ad_sets || []}
                       brand={brief.product_name || ""}
@@ -535,13 +605,21 @@ export default function AppPage() {
                   </Field>
                 </div>
                 <Button onClick={generateLanding} disabled={busy !== null || !requiredOk}>
-                  {busy === "landing" ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing…</> : c.landing ? "Regenerate page" : "Generate page"}
+                  {busy === "landing" ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing 3 styles…</> : c.landing ? "Rewrite · 3 styles · 3 paid requests" : "Write the page · 3 styles · 3 paid requests"}
                 </Button>
               </div>
               {busy === "landing" ? (
                 <GenerationProgress engine={engine} />
               ) : c.landing ? (
-                <LandingPreview html={renderLandingHTML(c.landing, brief.product_name)} brandName={brief.product_name || "landing-page"} />
+                <>
+                  <StyleChips
+                    available={c.styles.landing}
+                    chosen={c.chosen.landing}
+                    onPick={(k) => setC((s) => (s.styles.landing[k] ? { ...s, landing: s.styles.landing[k]!, chosen: { ...s.chosen, landing: k } } : s))}
+                  />
+                  <IssuesPanel issues={c.issues.landing} />
+                  <LandingPreview html={renderLandingHTML(c.landing, brief.product_name)} brandName={brief.product_name || "landing-page"} />
+                </>
               ) : (
                 <p className="px-1 text-sm text-ink-faint">Generates a complete, downloadable landing page from the same brief{requiredOk ? "" : " — fill the brief first"}.</p>
               )}
@@ -585,34 +663,56 @@ export default function AppPage() {
                   </Field>
                 </div>
                 <Button onClick={generateEmails} disabled={busy !== null || !requiredOk}>
-                  {busy === "emails" ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing…</> : c.emails ? "Regenerate copy" : "Write full email copy"}
+                  {busy === "emails" ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing 3 styles…</> : c.emails ? "Rewrite · 3 styles · 3 paid requests" : "Write the emails · 3 styles · 3 paid requests"}
                 </Button>
               </div>
               {busy === "emails" ? (
                 <GenerationProgress engine={engine} />
               ) : c.emails?.emails?.length ? (
-                <EmailSequence
-                  emails={c.emails.emails}
-                  onEdit={(i, field, t) =>
-                    setC((s) =>
-                      s.emails ? { ...s, emails: { emails: s.emails.emails.map((e, j) => (j === i ? { ...e, [field]: t } : e)) } } : s
-                    )
-                  }
-                />
+                <>
+                  <StyleChips
+                    available={c.styles.emails}
+                    chosen={c.chosen.emails}
+                    onPick={(k) => setC((s) => (s.styles.emails[k] ? { ...s, emails: s.styles.emails[k]!, chosen: { ...s.chosen, emails: k } } : s))}
+                  />
+                  <IssuesPanel issues={c.issues.emails} />
+                  <EmailSequence
+                    emails={c.emails.emails}
+                    onEdit={(i, field, t) =>
+                      setC((s) =>
+                        s.emails ? { ...s, emails: { emails: s.emails.emails.map((e, j) => (j === i ? { ...e, [field]: t } : e)) } } : s
+                      )
+                    }
+                  />
+                </>
               ) : (
                 <p className="px-1 text-sm text-ink-faint">The send plan above is the strategy; this writes the actual email copy with A/B subject lines and merge tags.</p>
               )}
             </div>
           )}
 
-          {/* 05 LAUNCH */}
-          {moduleId === "launch" && (
-            <LaunchView
-              selectedCount={selectedAdCount(c)}
-              setCount={c.workspace?.meta_ad_sets?.length || 0}
-              budget={brief.daily_budget || "50"}
-              onBudget={(v) => setBrief("daily_budget", v)}
+          {/* 05 SOCIAL */}
+          {moduleId === "social" && (
+            <SocialView
+              brief={brief}
+              campaignInput={campaignInput()}
+              engine={engine}
+              initialState={(c.social as SocialState | null) ?? null}
+              onState={(st) => setC((s) => ({ ...s, social: st }))}
             />
+          )}
+
+          {/* 06 LAUNCH */}
+          {moduleId === "launch" && (
+            <>
+              <LaunchView
+                selectedCount={selectedAdCount(c)}
+                setCount={c.workspace?.meta_ad_sets?.length || 0}
+                budget={brief.daily_budget || "50"}
+                onBudget={(v) => setBrief("daily_budget", v)}
+              />
+              <LaunchBoard c={c} onTick={(k) => setC((s) => ({ ...s, board: { ...s.board, [k]: !s.board[k] } }))} />
+            </>
           )}
         </main>
       </div>
@@ -655,6 +755,99 @@ function Field({ label, required, children }: { label: string; required?: boolea
       </span>
       {children}
     </label>
+  );
+}
+
+function StyleChips({
+  available,
+  chosen,
+  onPick,
+}: {
+  available: Partial<Record<StyleKey, unknown>>;
+  chosen?: StyleKey;
+  onPick: (k: StyleKey) => void;
+}) {
+  const keys = (["doubts", "edited", "classic"] as StyleKey[]).filter((k) => available[k]);
+  if (keys.length < 2) return null;
+  return (
+    <div className="mb-3 flex flex-wrap gap-2">
+      {keys.map((k) => (
+        <button
+          key={k}
+          onClick={() => onPick(k)}
+          aria-pressed={chosen === k}
+          className={`rounded-xl border px-3 py-2 text-left transition-colors ${chosen === k ? "border-accent bg-accent/5" : "border-line bg-bg-raised hover:border-ink/30"}`}
+        >
+          <span className="block text-xs font-bold">{STYLE_META[k].label}{chosen === k ? " ✓" : ""}</span>
+          <span className="block text-[11px] text-ink-faint">{STYLE_META[k].caption}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function IssuesPanel({ issues }: { issues?: Issue[] }) {
+  if (!issues?.length) return null;
+  const order = { error: 0, warn: 1, todo: 2 } as const;
+  const sorted = [...issues].sort((a, b) => order[a.level] - order[b.level]).slice(0, 12);
+  const tone = {
+    error: "border-rose-500/50 bg-rose-50 text-rose-800",
+    warn: "border-amber-600/50 bg-amber-100/70 text-amber-800",
+    todo: "border-[#e8d89a] bg-[#fff0bd] text-ink",
+  } as const;
+  const label = { error: "Fix", warn: "Check", todo: "To fill in" } as const;
+  return (
+    <div className="mb-4 space-y-1.5">
+      {sorted.map((i, n) => (
+        <div key={n} className={`rounded-lg border px-3 py-1.5 text-xs ${tone[i.level]}`}>
+          <b className="font-mono text-[9px] uppercase tracking-wider">{label[i.level]}</b> · {i.message}
+        </div>
+      ))}
+      {issues.length > 12 && <p className="text-[11px] text-ink-faint">+ {issues.length - 12} more</p>}
+    </div>
+  );
+}
+
+function WeakSpots({ spots }: { spots?: string[] }) {
+  if (!spots?.length) return null;
+  return (
+    <div className="glass mt-5 rounded-2xl p-6" style={{ borderLeft: "4px solid #d97706" }}>
+      <h3 className="mb-2 font-mono text-[10px] uppercase tracking-widest text-amber-700">Weak spots — read before you spend</h3>
+      <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
+        {spots.map((s, i) => (
+          <li key={i}>{s}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function LaunchBoard({ c, onTick }: { c: CampaignState; onTick: (k: string) => void }) {
+  const sched = buildSchedule(c.brief.promotion_start, c.brief.launch_date);
+  const tasks: string[] = [];
+  if (!c.brief.promotion_start || !c.brief.launch_date)
+    tasks.push("Set the promotion start and launch dates in 00 Brief — the email schedule and this board build themselves from them.");
+  if (c.brief.offer) tasks.push("Confirm the exact end date and time of the offer — urgency copy may only use a real deadline.");
+  (c.workspace?.weak_spots || []).slice(0, 3).forEach((w) => tasks.push(`Fix a weak spot: ${w}`));
+  if (sched.slots.length) tasks.push(`Load the ${sched.slots.length} emails before ${sched.slots[0].date} (first send).`);
+  const ann = sched.slots.find((s) => s.id === "announcement");
+  if (ann) tasks.push(`Final review of ads and landing page before launch day, ${ann.date}.`);
+  tasks.push("Collect one real customer quote for every [ADD:] gap before publishing.");
+  return (
+    <div className="glass mt-5 rounded-2xl p-6">
+      <h3 className="mb-1 font-mono text-[10px] uppercase tracking-widest text-accent-cyan">Launch board</h3>
+      <p className="mb-2 text-[11px] text-ink-faint">Built by code from your dates and weak spots — not by AI.</p>
+      {tasks.map((t) => {
+        const k = t.slice(0, 64);
+        const done = !!c.board[k];
+        return (
+          <label key={k} className="flex cursor-pointer items-start gap-3 border-b border-line py-2.5 text-sm last:border-0">
+            <input type="checkbox" checked={done} onChange={() => onTick(k)} className="mt-0.5 h-4 w-4 accent-accent" />
+            <span className={done ? "text-ink-faint line-through" : "text-ink-muted"}>{t}</span>
+          </label>
+        );
+      })}
+    </div>
   );
 }
 

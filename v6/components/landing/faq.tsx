@@ -1,55 +1,57 @@
-"use client";
+/* FAQ as native <details>, ported from the template's "Good to know before
+   you start". Where the template is honest about what is undecided (pricing),
+   this stays honest. */
 
-import * as Accordion from "@radix-ui/react-accordion";
-import { Plus } from "lucide-react";
-
-const ITEMS = [
+const ITEMS: { q: string; a: React.ReactNode }[] = [
   {
-    q: "Do I have to write prompts?",
-    a: "Never. You fill in a short form about your product; the expert prompts are built in. Claude does the writing behind the scenes.",
+    q: "Does it send emails or publish ads?",
+    a: (
+      <>
+        No. You copy the emails and ads into the tools you already use, and download the landing
+        page as a file. A pilot that creates your campaign in Meta Ads Manager — every ad paused
+        until you switch it on — is planned for the next build.
+      </>
+    ),
   },
   {
-    q: "How is this different from using ChatGPT in five tabs?",
-    a: "One persona runs consistently through every asset — your Meta ads, Google ads, landing page, and emails all speak to the same customer. No copy-pasting, no drift between channels.",
+    q: "Can I use the copy exactly as it comes?",
+    a: (
+      <>
+        Read it first. The checks catch long headlines, numbers that aren&apos;t in your brief and
+        some risky phrases, but a person still has to confirm every claim.
+      </>
+    ),
   },
   {
-    q: "Can I edit what it generates?",
-    a: "Every field is editable in place — click it and type, with live character counters on ads. The landing page and email modules regenerate independently, and edits save automatically.",
+    q: "Can I get different versions?",
+    a: (
+      <>
+        Yes. Ads, emails and landing pages each have a button for new ones, and you can say what
+        should be different.
+      </>
+    ),
   },
   {
-    q: "What can I actually export?",
-    a: "Landing pages export as clean HTML; emails copy to clipboard one click each. More export formats are on the roadmap.",
-  },
-  {
-    q: "Is my data private?",
-    a: "Your campaign currently saves to your own browser. Accounts with row-level security (you only ever see your rows) arrive with sign-in.",
-  },
-  {
-    q: "What does the free plan include?",
-    a: "Three generations a month, the Campaign Workspace, and fully editable outputs — no card required.",
+    q: "What does it cost?",
+    a: (
+      <span className="rounded-md bg-[#fff0bd] px-[7px] py-0.5 [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">
+        To fill in: pricing hasn&apos;t been decided yet.
+      </span>
+    ),
   },
 ];
 
 export function Faq() {
   return (
-    <Accordion.Root type="single" collapsible className="mx-auto max-w-3xl space-y-3">
+    <div>
       {ITEMS.map((it, i) => (
-        <Accordion.Item
-          key={i}
-          value={`item-${i}`}
-          className="glass rounded-xl px-5 data-[state=open]:border-accent/40"
-        >
-          <Accordion.Header>
-            <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-4 text-left font-medium text-ink">
-              {it.q}
-              <Plus className="h-4 w-4 shrink-0 text-ink-faint transition-transform group-data-[state=open]:rotate-45 group-data-[state=open]:text-accent" />
-            </Accordion.Trigger>
-          </Accordion.Header>
-          <Accordion.Content className="overflow-hidden text-sm leading-relaxed text-ink-muted data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
-            <p className="pb-5 pr-8">{it.a}</p>
-          </Accordion.Content>
-        </Accordion.Item>
+        <details key={it.q} open={i === 0} className="border-t border-line last:border-b">
+          <summary className="cursor-pointer py-[18px] text-lg font-semibold [&::-webkit-details-marker]:text-ink-faint">
+            {it.q}
+          </summary>
+          <p className="max-w-[38em] pb-5 leading-relaxed text-ink-muted">{it.a}</p>
+        </details>
       ))}
-    </Accordion.Root>
+    </div>
   );
 }

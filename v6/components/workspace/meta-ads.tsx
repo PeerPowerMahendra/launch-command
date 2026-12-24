@@ -19,6 +19,7 @@ function adToText(set: AdSet, ad: Ad): string {
     `Headline: ${ad.headline}`,
     `Description: ${ad.description}`,
     `CTA: ${ad.cta}`,
+    `Visual idea: ${ad.visual_idea}`,
   ].join("\n");
 }
 
@@ -45,7 +46,7 @@ export function MetaAdSets({
   selected: Record<string, boolean>;
   onToggle: (key: string) => void;
   onEditSet: (setIdx: number, field: "name" | "audience" | "targeting", text: string) => void;
-  onEditAd: (setIdx: number, adIdx: number, field: "primary_text" | "headline" | "description" | "cta", text: string) => void;
+  onEditAd: (setIdx: number, adIdx: number, field: "primary_text" | "headline" | "description" | "cta" | "visual_idea", text: string) => void;
 }) {
   const initial = (brand || "B").trim().charAt(0).toUpperCase() || "B";
   return (
@@ -96,8 +97,12 @@ export function MetaAdSets({
                     <EditableCounted value={ad.primary_text} max={META_LIMITS.primary_text} label="Primary text" onCommit={(t) => onEditAd(si, ai, "primary_text", t)} />
                   </div>
 
-                  <div className="flex h-20 items-center justify-center border-y border-line bg-gradient-to-br from-accent/10 to-accent-cyan/10 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+                  <div className="flex h-14 items-center justify-center border-t border-line bg-gradient-to-br from-accent/5 to-accent-cyan/10 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
                     creative · added at launch
+                  </div>
+                  <div className="border-b border-line px-3 py-1.5 text-[11px] text-ink-muted">
+                    <span className="font-mono text-[9px] uppercase tracking-wider text-ink-faint">visual idea · </span>
+                    <Editable value={ad.visual_idea || ""} onCommit={(t) => onEditAd(si, ai, "visual_idea", t)} className="inline" label="Visual idea" placeholder="What image or video stops the scroll?" />
                   </div>
 
                   <div className="space-y-1 p-3">

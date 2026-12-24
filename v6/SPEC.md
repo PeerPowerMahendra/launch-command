@@ -3,6 +3,13 @@
 **Status:** Phase A built + reviewed 2026-12-22. Module rail, editable previews + counters, localStorage autosave (with unmount/pagehide flush), loading narrative, honesty pass. Build green; real e2e verified (2 ad sets, all limits respected, 140s local engine). Senior-dev + designer review agents ran; all HIGH and most MEDIUM findings fixed same day (innerText commits preserve line breaks; Escape reverts; per-asset demo flags; zod-validated localStorage load; save-failure surfaced; loadExample confirm-guard; placeholder CSS; aria labels on all editables; contrast fix #5C6274→#7A8197; mobile bottom bar). Known accepted LOWs: regeneration resets ad selection to all; demo data ignores ad_set_count/email_count. **Local testing only — do NOT deploy** (Mahendra, 2026-12-21). Run: `npm run dev -- -p 3006`.
 This folder is a copy of v5 (chassis) that will become the merged app. v5 stays live and untouched.
 
+## Dec 24 — "EVERYTHING" directive
+Mahendra (2026-12-24): adopt EVERYTHING from the downloaded parallel project — website template (warm-light theme),
+blind-test-winning prompts (3 styles: doubts/edited/classic), checks engine, code-owned schedule, repair loop,
+organic social module, test suite, UI patterns. Theme = LIGHT (website palette) everywhere. Full plan: docs/UPGRADES.md.
+Implemented this day: engine (prompt-shared/schedule/checks/repair/3-style route+issues), light theme flip,
+3-style compare UI + issues panel + weak spots + launch board + date fields; agents: website port, social module, tests.
+
 ## Decisions (from Mahendra)
 1. **Meta deploy = pilot accounts.** No OAuth in V1. Ad-account token lives server-side in env (`META_ACCESS_TOKEN`, `META_AD_ACCOUNT_ID`, `META_PAGE_ID`); never sent to the browser. Server-enforced daily-budget ceiling.
 2. **Sign-in required at deploy** (Supabase magic link). Anonymous users get demo mode; real generation + saving + deploy need sign-in.
