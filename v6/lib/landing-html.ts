@@ -1,11 +1,15 @@
 import type { LandingPageOutput } from "./generators/schemas";
 
 /**
- * Turn a landing_page generation into a complete, standalone HTML document —
- * a real, styled webpage you can preview, open, or download. Self-contained
- * (inline CSS, system fonts, no external requests), responsive, and defensive
- * about missing fields so it renders whether the source is the AI, the demo,
- * or a partial object.
+ * Turn a landing_page generation into a complete, standalone webpage — styled
+ * after Mahendra's reference template (warm light design, Inter-style type,
+ * labeled photo slots, yellow [ADD:] gaps, near-black pill buttons, orange
+ * offer band, deep-brown footer). This is the page a USER downloads for THEIR
+ * product — it must read like a finished home page, not a text dump.
+ *
+ * Self-contained: inline CSS, system fonts, zero external requests. Photo
+ * slots are honest labeled placeholders (real photos arrive via the upload
+ * feature); [ADD: …] gaps render highlighted instead of being faked.
  */
 
 function esc(s: unknown): string {
@@ -15,6 +19,15 @@ function esc(s: unknown): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+/** Escape, then wrap [ADD: …] gaps in the template's yellow highlight. */
+function hl(s: unknown): string {
+  return esc(s).replace(/\[ADD:[^\]]*\]/g, (m) => `<mark class="gap">${m}</mark>`);
+}
+
+function photoSlot(label: string, cls = ""): string {
+  return `<figure class="photo ${cls}" role="img" aria-label="${esc(label)} placeholder"><span>📷 ${esc(label)}</span></figure>`;
 }
 
 export function renderLandingHTML(raw: unknown, brandName?: string): string {
@@ -28,173 +41,134 @@ export function renderLandingHTML(raw: unknown, brandName?: string): string {
   const brand = (brandName || "").trim() || "Your Brand";
   const heroCta = hero.cta_text || "Get started";
   const finalCtaText = finalCta.cta_text || heroCta;
-  const pageTitle = hero.h1 || `${brand} — Landing Page`;
-
-  const benefitsHTML = benefits
-    .map(
-      (b) => `        <li>
-          <span class="check" aria-hidden="true">✓</span>
-          <span>${esc(b)}</span>
-        </li>`
-    )
-    .join("\n");
-
-  const faqHTML = faq
-    .map(
-      (f) => `      <details>
-        <summary>${esc(f?.q)}</summary>
-        <p>${esc(f?.a)}</p>
-      </details>`
-    )
-    .join("\n");
-
-  const offerBand = d.offer
-    ? `  <section class="offer">
-    <div class="wrap">
-      <p class="offer-badge">Launch offer</p>
-      <p class="offer-text">${esc(d.offer)}</p>
-      <a class="btn btn-light" href="#cta">${esc(heroCta)}</a>
-    </div>
-  </section>`
-    : "";
-
-  const proofBand = d.social_proof_placeholder
-    ? `  <section class="proof">
-    <div class="wrap">
-      <p class="quote">${esc(d.social_proof_placeholder)}</p>
-    </div>
-  </section>`
-    : "";
 
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(pageTitle)}</title>
+<title>${esc(brand)}${hero.h1 ? " — " + esc(hero.h1) : ""}</title>
 <style>
   :root{
-    --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#ffffff; --soft:#f8fafc;
-    --accent:#4f46e5; --accent-2:#7c3aed; --accent-ink:#ffffff;
+    --ink:#1f1e1c; --muted:#625f59; --line:#e8e6e1; --soft:#f3f1ec; --paper:#fbfaf7;
+    --blue:#2563d9; --orange:#f0a24e; --peach:#f3c6a3; --brown:#3b2115; --gap:#fff0bd;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  a{color:inherit;text-decoration:none}
-  .btn{display:inline-block;padding:14px 28px;border-radius:12px;font-weight:600;font-size:16px;transition:transform .15s ease,box-shadow .15s ease;cursor:pointer}
-  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-ink);box-shadow:0 10px 30px rgba(79,70,229,.35)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(79,70,229,.45)}
-  .btn-light{background:#fff;color:var(--accent)}
-  .btn-light:hover{transform:translateY(-2px)}
-
-  /* nav */
-  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{font-weight:800;font-size:18px;letter-spacing:-.02em}
-  .brand .dot{color:var(--accent)}
-  nav .btn{padding:10px 18px;font-size:14px}
-
-  /* hero */
-  .hero{position:relative;overflow:hidden;text-align:center;padding:96px 0 88px;background:radial-gradient(1200px 500px at 50% -10%,rgba(124,58,237,.12),transparent 60%),var(--soft)}
-  .hero h1{font-size:clamp(34px,5.5vw,60px);line-height:1.08;letter-spacing:-.03em;max-width:16ch;margin:0 auto 20px}
-  .hero p.sub{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:56ch;margin:0 auto 32px}
-  .hero .micro{margin-top:14px;font-size:13px;color:var(--muted)}
-
-  /* sections */
-  section.block{padding:76px 0}
-  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-  h2{font-size:clamp(26px,3.5vw,38px);line-height:1.15;letter-spacing:-.02em;max-width:22ch}
-  .lead{font-size:18px;color:var(--muted);max-width:60ch;margin-top:16px}
-  .problem{background:var(--soft)}
-  .problem p.big{font-size:clamp(20px,2.6vw,26px);max-width:44ch;line-height:1.4}
-
-  ul.benefits{list-style:none;display:grid;gap:16px;margin-top:28px;max-width:640px}
-  ul.benefits li{display:flex;gap:14px;align-items:flex-start;font-size:17px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-  .check{flex:0 0 26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
-
-  /* proof */
-  .proof{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;text-align:center;padding:64px 0}
-  .proof .quote{font-size:clamp(20px,3vw,28px);font-weight:600;max-width:40ch;margin:0 auto;line-height:1.35}
-
-  /* offer */
-  .offer{padding:56px 0}
-  .offer .wrap{text-align:center;border:2px dashed var(--accent);border-radius:20px;padding:40px 24px;background:var(--soft)}
-  .offer-badge{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-  .offer-text{font-size:clamp(20px,2.8vw,26px);font-weight:700;margin-bottom:22px}
-
-  /* faq */
-  .faq{background:var(--soft)}
-  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin-top:12px;max-width:760px;overflow:hidden}
-  summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--accent);font-size:22px;font-weight:400;margin-left:16px}
-  details[open] summary::after{content:"–"}
-  details p{padding:0 20px 20px;color:var(--muted)}
-
-  /* final cta */
-  .cta{text-align:center;padding:96px 0;background:radial-gradient(900px 400px at 50% 120%,rgba(124,58,237,.14),transparent 60%)}
-  .cta h2{margin:0 auto 28px}
-
-  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px;text-align:center}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  mark.gap{background:var(--gap);padding:1px 6px;border-radius:5px;font-style:normal;color:var(--ink)}
+  .btn{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:14px 28px;
+    font-weight:700;font-size:16px;text-decoration:none;min-height:48px;border:none;cursor:pointer}
+  .btn:active{transform:scale(.98)}
+  .btn.light{background:#fdf8f0;color:var(--brown)}
+  .photo{display:flex;align-items:center;justify-content:center;background:
+    linear-gradient(135deg,var(--peach),#f7ddc6 60%,var(--soft));border:2px dashed rgba(59,33,21,.25);
+    border-radius:18px;color:var(--brown);font-size:14px;font-weight:600;min-height:220px;text-align:center;padding:16px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  nav .brand{font-weight:800;font-size:19px;letter-spacing:-.01em}
+  nav .btn{padding:10px 20px;min-height:0;font-size:14px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 64px}
+  .hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.06;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+  .hero p.sub{margin:18px 0 26px;font-size:19px;color:var(--muted);max-width:50ch}
+  .hero .micro{margin-top:12px;font-size:14px;color:var(--muted)}
+  .band{background:var(--soft);padding:56px 0}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--brown);margin-bottom:10px}
+  h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;line-height:1.15;font-weight:800;text-wrap:balance}
+  .problem p{max-width:62ch;margin-top:14px;font-size:18px;color:var(--muted)}
+  .solution{padding:64px 0}
+  .solution .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:10px}
+  .solution p.intro{font-size:18px;color:var(--muted);margin:14px 0 22px;max-width:54ch}
+  ul.benefits{list-style:none;padding:0;display:grid;gap:12px}
+  ul.benefits li{padding-left:34px;position:relative;font-size:17px}
+  ul.benefits li::before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;
+    background:var(--orange);color:var(--brown);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .offer{background:var(--orange);padding:60px 0}
+  .offer .inner{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+  .offer h2,.offer p{color:var(--brown)}
+  .offer p{font-size:18px;margin:12px 0 24px;font-weight:500}
+  .offer .btn{background:var(--brown)}
+  .proof{padding:64px 0;text-align:center}
+  .proof blockquote{font-size:20px;max-width:56ch;margin:16px auto 0;font-weight:500}
+  .faq{background:var(--soft);padding:60px 0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:12px}
+  .faq summary{font-weight:700;cursor:pointer;font-size:17px}
+  .faq details p{margin-top:10px;color:var(--muted)}
+  .cta{background:var(--brown);color:#fdf8f0;padding:72px 0;text-align:center}
+  .cta h2{color:#fdf8f0;max-width:24ch;margin:0 auto 26px}
+  footer{background:var(--brown);color:#cbb7a8;padding:26px 0;border-top:1px solid rgba(253,248,240,.15);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){
+    .hero,.solution .grid,.offer .inner{grid-template-columns:1fr}
+    .hero{padding:36px 0 44px}
+    .photo{min-height:170px}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-  <nav>
-    <div class="wrap">
-      <div class="brand">${esc(brand)}<span class="dot">.</span></div>
-      <a class="btn btn-primary" href="#cta">${esc(heroCta)}</a>
-    </div>
-  </nav>
+<header class="wrap"><nav>
+  <span class="brand">${esc(brand)}</span>
+  <a class="btn" href="#cta">${esc(heroCta)}</a>
+</nav></header>
 
-  <header class="hero">
-    <div class="wrap">
-      <h1>${esc(hero.h1 || "A headline that leads with the benefit")}</h1>
-      <p class="sub">${esc(hero.subheadline || "")}</p>
-      <a class="btn btn-primary" href="#cta">${esc(heroCta)}</a>
-      ${hero.microcopy ? `<p class="micro">${esc(hero.microcopy)}</p>` : ""}
-    </div>
-  </header>
+<section class="wrap hero">
+  <div>
+    <h1>${hl(hero.h1 || `Meet ${brand}`)}</h1>
+    <p class="sub">${hl(hero.subheadline || "")}</p>
+    <a class="btn" href="#cta">${esc(heroCta)}</a>
+    ${hero.microcopy ? `<p class="micro">${hl(hero.microcopy)}</p>` : ""}
+  </div>
+  ${photoSlot("Add your product photo here — the hero shot")}
+</section>
 
-  <section class="block problem">
-    <div class="wrap">
-      <p class="eyebrow">The problem</p>
-      <p class="big">${esc(d.problem || "")}</p>
-    </div>
-  </section>
+${d.problem ? `<section class="band problem"><div class="wrap">
+  <p class="eyebrow">The problem</p>
+  <h2>Sound familiar?</h2>
+  <p>${hl(d.problem)}</p>
+</div></section>` : ""}
 
-  <section class="block">
-    <div class="wrap">
-      <p class="eyebrow">The solution</p>
-      <h2>${esc(solution.intro || "")}</h2>
-      <ul class="benefits">
-${benefitsHTML}
-      </ul>
-    </div>
-  </section>
+<section class="wrap solution">
+  <p class="eyebrow">The fix</p>
+  <h2>${esc(brand)}</h2>
+  ${solution.intro ? `<p class="intro">${hl(solution.intro)}</p>` : ""}
+  <div class="grid">
+    <ul class="benefits">${benefits.map((b) => `<li>${hl(b)}</li>`).join("")}</ul>
+    ${photoSlot("Add a photo of the product in use", "")}
+  </div>
+</section>
 
-${proofBand}
+${d.offer ? `<section class="offer"><div class="wrap inner">
+  <div>
+    <h2>The launch offer</h2>
+    <p>${hl(d.offer)}</p>
+    <a class="btn" href="#cta">${esc(finalCtaText)}</a>
+  </div>
+  ${photoSlot("Add an offer / lifestyle photo")}
+</div></section>` : ""}
 
-${offerBand}
+${d.social_proof_placeholder ? `<section class="wrap proof">
+  <p class="eyebrow">What customers say</p>
+  <blockquote>${hl(d.social_proof_placeholder)}</blockquote>
+</section>` : ""}
 
-  <section class="block faq">
-    <div class="wrap">
-      <p class="eyebrow">Questions</p>
-      <h2>Everything you might be wondering</h2>
-${faqHTML}
-    </div>
-  </section>
+${faq.length ? `<section class="faq"><div class="wrap">
+  <p class="eyebrow">Questions</p>
+  <h2>Before you decide</h2>
+  ${faq.map((f) => `<details><summary>${hl(f.q)}</summary><p>${hl(f.a)}</p></details>`).join("")}
+</div></section>` : ""}
 
-  <section class="cta" id="cta">
-    <div class="wrap">
-      <h2>${esc(finalCta.headline || "Ready to get started?")}</h2>
-      <a class="btn btn-primary" href="#">${esc(finalCtaText)}</a>
-    </div>
-  </section>
+<section class="cta" id="cta">
+  <div class="wrap">
+    <h2>${hl(finalCta.headline || `Try ${brand} today`)}</h2>
+    <a class="btn light" href="#">${esc(finalCtaText)}</a>
+  </div>
+</section>
 
-  <footer>
-    <div class="wrap">© ${esc(brand)}. Built with Launch Command.</div>
-  </footer>
+<footer><div class="wrap">
+  <span>${esc(brand)}</span>
+  <span>Built with Launch Command — replace photo placeholders and yellow gaps before publishing.</span>
+</div></footer>
 </body>
 </html>`;
 }
