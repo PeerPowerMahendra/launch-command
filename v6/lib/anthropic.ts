@@ -149,7 +149,9 @@ export async function runGenerator<T>(
     lastObj = obj;
   } catch (err) {
     if (err instanceof GenerationError) throw err;
-    // no parseable JSON → fall through to the corrective retry
+    // Only a JSON-parse failure earns a retry — an API/auth error must surface
+    // honestly, not masquerade as "the model returned bad JSON".
+    if (!(err instanceof SyntaxError)) throw mapAnthropicError(err);
   }
 
   // Attempt 2 — corrective retry.
@@ -161,6 +163,7 @@ export async function runGenerator<T>(
     lastObj = obj ?? lastObj;
   } catch (err) {
     if (err instanceof GenerationError) throw err;
+    if (!(err instanceof SyntaxError)) throw mapAnthropicError(err);
   }
 
   // Best effort: we have *some* JSON object. Coerce it through the (lenient)
