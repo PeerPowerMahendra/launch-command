@@ -100,7 +100,7 @@ export function checkCampaign(w: CampaignWorkspaceOutput, brief: CampaignInput, 
         issues.push({ level: "warn", field: `meta.${si}.${ai}.headline`, message: `Ad set ${si + 1}, ad ${ai + 1}: headline over ${LIMITS.meta_headline} chars — Meta will cut it off.` });
       if (String(ad?.description ?? "").length > LIMITS.meta_description)
         issues.push({ level: "warn", field: `meta.${si}.${ai}.description`, message: `Ad set ${si + 1}, ad ${ai + 1}: description over ${LIMITS.meta_description} chars — Meta will cut it off.` });
-      checkText(`${ad.primary_text} ${ad.headline} ${ad.description}`, `meta.${si}.${ai}`, bt, issues);
+      checkText(`${ad?.primary_text ?? ""} ${ad?.headline ?? ""} ${ad?.description ?? ""}`, `meta.${si}.${ai}`, bt, issues);
     });
   });
 
@@ -131,13 +131,14 @@ export function checkEmails(e: EmailSequenceOutput, brief: CampaignInput, extra:
   const issues: Issue[] = [];
   const bt = briefToText(brief, extra);
   (Array.isArray(e.emails) ? e.emails : []).forEach((em, i) => {
+    if (!em || typeof em !== "object") return;
     for (const [field, subj] of [["subject_line", em.subject_line], ["subject_line_variant_b", em.subject_line_variant_b]] as const) {
       if (String(subj ?? "").length > LIMITS.email_subject)
         issues.push({ level: "warn", field: `emails.${i}.${field}`, message: `Email ${i + 1} subject is ${String(subj ?? "").length} chars — keep under ${LIMITS.email_subject} so phones don't cut it.` });
     }
     if (String(em?.preview_text ?? "").length > LIMITS.email_preview)
       issues.push({ level: "warn", field: `emails.${i}.preview_text`, message: `Email ${i + 1} preview is over ${LIMITS.email_preview} chars.` });
-    checkText(`${em.subject_line} ${em.body} ${em.cta}`, `emails.${i}`, bt, issues);
+    checkText(`${em.subject_line ?? ""} ${em.body ?? ""} ${em.cta ?? ""}`, `emails.${i}`, bt, issues);
   });
   return issues;
 }

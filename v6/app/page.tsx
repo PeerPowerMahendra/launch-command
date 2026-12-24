@@ -159,7 +159,7 @@ export default function LandingPage() {
                 ))}
               </ul>
               <Button asChild variant={p.highlight ? "primary" : "ghost"} className="mt-7 w-full">
-                <Link href="/app">{p.price === 0 ? "Start free" : "Join the waitlist"}</Link>
+                {p.price === 0 ? <Link href="/app">Start free</Link> : <a href={`mailto:mahendra@peerpowerfoundation.org?subject=Launch Command ${p.name} waitlist`}>Join the waitlist</a>}
               </Button>
             </div>
           ))}

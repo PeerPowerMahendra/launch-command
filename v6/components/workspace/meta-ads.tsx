@@ -94,7 +94,7 @@ export function MetaAdSets({
                   </div>
 
                   <div className="px-3 pb-2 text-xs text-ink-muted">
-                    <EditableCounted value={ad.primary_text} max={META_LIMITS.primary_text} label="Primary text" onCommit={(t) => onEditAd(si, ai, "primary_text", t)} />
+                    <EditableCounted value={ad.primary_text} max={META_LIMITS.primary_text} label="Primary text" measure={(t) => t.split("\n")[0].length} counterLabel="first line" overMessage="Meta hides text past ~125 — put the hook in the first line" onCommit={(t) => onEditAd(si, ai, "primary_text", t)} />
                   </div>
 
                   <div className="flex h-14 items-center justify-center border-t border-line bg-gradient-to-br from-accent/5 to-accent-cyan/10 font-mono text-[10px] uppercase tracking-wider text-ink-faint">

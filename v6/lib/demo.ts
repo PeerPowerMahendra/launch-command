@@ -45,9 +45,9 @@ export function buildDemoOutput(pageType: PageType, c: CampaignInput): unknown {
           audience: `${who.charAt(0).toUpperCase()}${who.slice(1)} — the problem costs them time or money every week.`,
           targeting: "US · 4-5 interests near your category · Facebook + Instagram feeds",
           ads: [
-            { angle: "Hook", primary_text: `Still dealing with this: ${lc(problem)}? ${short} was built for the moment you decide you're done.`, headline: "Stop tolerating it. Fix it.", description: "The fix that holds up.", cta: "Learn More", visual_idea: "Close crop of the exact moment the problem strikes, product entering from the side." },
-            { angle: "Story", primary_text: `"I'd tried every ${lc(category)} before ${short}. Two weeks in, I stopped thinking about the problem." Real relief, no gimmicks.`, headline: "It finally just worked", description: "From a skeptic like you.", cta: "See the story", visual_idea: "[ADD: real customer photo] — until then, honest before/after of the daily routine." },
-            { angle: "Offer", primary_text: `Launch week only: ${offer}. If you've waited for the right moment to fix this, it's now.`, headline: "Launch offer ends soon", description: "Claim it before it's gone.", cta: "Get the offer", visual_idea: "Product on a clean pedestal, offer text as large type beside it." },
+            { angle: "Hook", primary_text: `Still dealing with this: ${lc(problem)}?\n${short} was built for the moment you decide you're done.`, headline: "Stop tolerating it. Fix it.", description: "The fix that holds up.", cta: "Learn More", visual_idea: "Close crop of the exact moment the problem strikes, product entering from the side." },
+            { angle: "Story", primary_text: `"I'd tried every ${lc(category)} before ${short}."\nTwo weeks in, I stopped thinking about the problem. Real relief, no gimmicks.`, headline: "It finally just worked", description: "From a skeptic like you.", cta: "See the story", visual_idea: "[ADD: real customer photo] — until then, honest before/after of the daily routine." },
+            { angle: "Offer", primary_text: `Launch week only: ${offer}.\nIf you've waited for the right moment to fix this, it's now.`, headline: "Launch offer ends soon", description: "Claim it before it's gone.", cta: "Get the offer", visual_idea: "Product on a clean pedestal, offer text as large type beside it." },
           ],
         },
         {
@@ -55,9 +55,9 @@ export function buildDemoOutput(pageType: PageType, c: CampaignInput): unknown {
           audience: "People close to someone with the problem — they buy the fix as a gift or send the link.",
           targeting: "US · gifting, your category, life events · Facebook + Instagram feeds",
           ads: [
-            { angle: "Hook", primary_text: `Know someone still fighting ${lc(problem)}? ${short} is the gift that actually ends it.`, headline: "The gift that fixes it", description: "They'll thank you weekly.", cta: "Learn More", visual_idea: "Gift-wrapped product mid-unwrap, recipient's surprised face out of focus." },
-            { angle: "Story", primary_text: `"I sent ${short} to my sister. She stopped complaining about ${lc(category)} in a week." Be that person.`, headline: "Be the one who fixed it", description: "Loved by recipients.", cta: "See the story", visual_idea: "[ADD: real recipient photo] — two phones side by side showing the thank-you text." },
-            { angle: "Offer", primary_text: `${offer} — send it to someone who needs it before the window closes.`, headline: "Gift the launch offer", description: "Ends this week.", cta: "Get the offer", visual_idea: "Product beside a handwritten gift note, warm light." },
+            { angle: "Hook", primary_text: `Know someone still fighting ${lc(problem)}?\n${short} is the gift that actually ends it.`, headline: "The gift that fixes it", description: "They'll thank you weekly.", cta: "Learn More", visual_idea: "Gift-wrapped product mid-unwrap, recipient's surprised face out of focus." },
+            { angle: "Story", primary_text: `"I sent ${short} to my sister. She stopped complaining in a week."\nBe that person.`, headline: "Be the one who fixed it", description: "Loved by recipients.", cta: "See the story", visual_idea: "[ADD: real recipient photo] — two phones side by side showing the thank-you text." },
+            { angle: "Offer", primary_text: `${offer}.\nSend it to someone who needs it before the window closes.`, headline: "Gift the launch offer", description: "Ends this week.", cta: "Get the offer", visual_idea: "Product beside a handwritten gift note, warm light." },
           ],
         },
       ],
@@ -104,6 +104,44 @@ export function buildDemoOutput(pageType: PageType, c: CampaignInput): unknown {
         { q: "How fast will I see a difference?", a: "Most people notice from the first use." },
       ],
       final_cta: { headline: "Stop patching the problem. Fix it.", cta_text: "Get started" },
+    };
+  }
+
+  if (pageType === "social_pillars") {
+    return {
+      pillars: [
+        { name: "Teach the fix", promise: `Show exactly how ${lc(mechanism)} solves ${lc(problem)} — one concrete lesson per post.`, example_topics: ["The mistake most people make first", "What actually causes the problem", "A 30-second check you can do today"] },
+        { name: "Real people, real proof", promise: "Community voices and honest results — never invented.", example_topics: ["[ADD: a real customer story — never invent one]", "[ADD: a before/after from a real user]", "Answer the week's most-asked question"] },
+        { name: "Behind the product", promise: `Why ${short} exists and how it's made — credibility through openness.`, example_topics: ["Why we built it this way", "What it costs to make honestly", "The feature we said no to"] },
+      ],
+    };
+  }
+
+  if (pageType === "social_calendar") {
+    const FORMATS = ["Reel", "Carousel", "Post", "Story"];
+    const PILLARS = ["Teach the fix", "Real people, real proof", "Behind the product"];
+    const DAYS = ["Mon", "Wed", "Fri"];
+    const posts = [];
+    for (let w = 1; w <= 4; w++) {
+      for (let d = 0; d < 3; d++) {
+        const i = (w - 1) * 3 + d;
+        posts.push({
+          day: `Week ${w} · ${DAYS[d]}`,
+          pillar: PILLARS[i % 3],
+          hook: i % 3 === 0 ? `Still fighting ${lc(problem)}? Here's why.` : i % 3 === 1 ? "[ADD: real customer moment to feature]" : `The decision behind ${short} nobody asked about`,
+          format: FORMATS[i % 4],
+          visual_direction: i % 2 === 0 ? "Close-up of the problem moment, text overlay with the hook" : "Simple talking-head or product-in-hand, natural light",
+        });
+      }
+    }
+    return { posts };
+  }
+
+  if (pageType === "social_post") {
+    return {
+      on_screen_text: `Still dealing with ${lc(problem)}?`,
+      caption: `${short} exists because ${lc(problem)} shouldn't be normal. ${mechanism}. ${offer ? `Right now: ${offer}.` : ""} Comment "HOW" and we'll send the details. #${short.replace(/[^a-zA-Z0-9]/g, "")} #launch`,
+      image_prompt: `Clean product shot of ${short} beside a visual metaphor for the problem it solves, warm natural light, no text in image`,
     };
   }
 

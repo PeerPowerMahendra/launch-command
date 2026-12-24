@@ -4,6 +4,7 @@ import { getGenerator } from "@/lib/generators";
 import { BRAND_TONES } from "@/lib/generators/types";
 import { runGenerator, mapAnthropicError, generationMode, repairLines } from "@/lib/anthropic";
 import { checkCampaign, checkLanding, checkEmails, adLength, LIMITS, type Issue } from "@/lib/checks";
+import { buildSchedule } from "@/lib/schedule";
 import type { CampaignWorkspaceOutput, LandingPageOutput, EmailSequenceOutput } from "@/lib/generators/schemas";
 import { buildDemoOutput } from "@/lib/demo";
 import { createClient } from "@/lib/supabase/server";
@@ -19,13 +20,13 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 const campaignSchema = z.object({
-  product_name: z.string().min(1),
-  category: z.string().min(1),
-  price: z.string().min(1),
-  offer: z.string().optional().default(""),
-  core_problem: z.string().min(1),
-  usp: z.string().min(1),
-  target_audience: z.string().optional().default(""),
+  product_name: z.string().min(1).max(200),
+  category: z.string().min(1).max(300),
+  price: z.string().min(1).max(200),
+  offer: z.string().max(600).nullish().transform((v) => v ?? ""),
+  core_problem: z.string().min(1).max(2000),
+  usp: z.string().min(1).max(2000),
+  target_audience: z.string().max(1000).nullish().transform((v) => v ?? ""),
   // Accept any tone string (it's prompt guidance, not a gate); default to the
   // first preset if empty so a blank never rejects the whole request.
   brand_tone: z.string().optional().default(BRAND_TONES[0]),
@@ -33,8 +34,9 @@ const campaignSchema = z.object({
 
 const bodySchema = z.object({
   pageType: z.string(),
+  pilot_code: z.string().max(100).optional(),
   campaign: campaignSchema,
-  extra: z.record(z.string(), z.string()).optional().default({}),
+  extra: z.record(z.string(), z.string().max(20000)).optional().default({}),
 });
 
 const FIELD_LABELS: Record<string, string> = {
@@ -67,6 +69,13 @@ export async function POST(req: Request) {
 
   const generator = getGenerator(body.pageType);
   if (!generator) return NextResponse.json({ error: `Unknown generator: ${body.pageType}` }, { status: 400 });
+
+  // Pilot gate: with PILOT_CODE set in the environment, real generation is
+  // invite-only. Demo mode stays open (it costs nothing).
+  const pilotCode = process.env.PILOT_CODE;
+  if (pilotCode && generationMode() !== "demo" && body.pilot_code !== pilotCode) {
+    return NextResponse.json({ error: "pilot_code_required" }, { status: 401 });
+  }
 
   // Demo mode: no AI connected → return static sample data instantly.
   if (generationMode() === "demo") {
@@ -134,6 +143,10 @@ export async function POST(req: Request) {
       // Advisory layer only — log and ship the generation without issues.
       console.error(`[generate] checks failed for ${body.pageType}:`, checkErr);
       issues = [];
+    }
+    if (body.extra.promotion_start && body.extra.launch_date) {
+      const sched = buildSchedule(body.extra.promotion_start, body.extra.launch_date);
+      if (sched.warning) issues.unshift({ level: "warn", field: "dates", message: sched.warning });
     }
 
     await incrementUsage(supabase, userId);

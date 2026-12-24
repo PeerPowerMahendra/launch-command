@@ -89,31 +89,39 @@ export function EditableCounted({
   max,
   label,
   className,
+  measure,
+  overMessage,
+  counterLabel,
 }: {
   value: string;
   onCommit: (text: string) => void;
   max: number;
   label?: string;
   className?: string;
+  /** Custom length rule (e.g. Meta primary text counts only the FIRST line). */
+  measure?: (t: string) => number;
+  overMessage?: string;
+  counterLabel?: string;
 }) {
-  const [len, setLen] = useState(value.length);
+  const m = measure || ((t: string) => t.length);
+  const [len, setLen] = useState(m(value));
   // Resync after regeneration: the index-keyed instance survives, the text doesn't.
-  useEffect(() => setLen(value.length), [value]);
+  useEffect(() => setLen(m(value)), [value]); // eslint-disable-line react-hooks/exhaustive-deps
   const counterId = useId();
   const over = len > max;
   return (
     <div>
       <Editable
         value={value}
-        onCommit={(t) => { setLen(t.length); onCommit(t); }}
-        onLive={(t) => setLen(t.length)}
+        onCommit={(t) => { setLen(m(t)); onCommit(t); }}
+        onLive={(t) => setLen(m(t))}
         className={className}
         label={label}
         describedBy={counterId}
       />
       <div id={counterId} className={`mt-0.5 text-right font-mono text-[11px] tracking-wider ${over ? "text-amber-700" : "text-ink-faint"}`}>
-        <b className={over ? "text-amber-700" : "text-emerald-700"}>{len}</b>/{max}
-        {over ? " — over the limit, it will be cut off" : ""}
+        <b className={over ? "text-amber-700" : "text-emerald-700"}>{len}</b>/{max}{counterLabel ? ` ${counterLabel}` : ""}
+        {over ? ` — ${overMessage || "over the limit, it will be cut off"}` : ""}
       </div>
     </div>
   );

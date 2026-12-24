@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { VersionToggle } from "@/components/version-toggle";
 
 const geist = localFont({
   src: "./fonts/GeistVF.woff",
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Your Entire Marketing Campaign. One Form. 60 Seconds.",
+    title: "Your Entire Marketing Campaign. One Brief. Every Channel.",
     description:
       "AI-generated personas, ads, landing pages, and email sequences — consistent across every channel.",
     siteName: "Launch Command",
@@ -41,7 +40,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body className={`${geist.variable} font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <VersionToggle />
           {children}
         </ThemeProvider>
       </body>

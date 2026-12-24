@@ -209,7 +209,7 @@ export default function AppPage() {
     const res = await fetch("/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pageType, campaign: campaignInput(), extra }),
+      body: JSON.stringify({ pageType, campaign: campaignInput(), extra, pilot_code: localStorage.getItem("lc:pilot") || undefined }),
     });
     let data: { output?: unknown; demo?: boolean; error?: string; issues?: Issue[] } | null = null;
     try {
@@ -221,7 +221,9 @@ export default function AppPage() {
       throw new Error(
         data?.error === "limit_reached"
           ? "You've hit your free plan limit — upgrade to keep generating."
-          : data?.error || `Generation failed (HTTP ${res.status}). Your previous work is untouched — try again.`
+          : data?.error === "pilot_code_required"
+            ? "PILOT_GATE"
+            : data?.error || `Generation failed (HTTP ${res.status}). Your previous work is untouched — try again.`
       );
     }
     return { output: data.output, demo: !!data.demo, issues: data.issues || [] };
@@ -252,34 +254,39 @@ export default function AppPage() {
 
   const STYLE_KEYS: StyleKey[] = ["doubts", "edited", "classic"];
 
-  async function generateLanding() {
+  // Default = ONE style (the blind-test winner) — a third of the cost.
+  // The compare button fills in the other styles on demand.
+  async function generateLanding(keys: StyleKey[] = ["doubts"]) {
     setBusy("landing");
     setError(null);
     try {
       const base = { seo_keywords: brief.seo_keywords || "", page_goal: brief.page_goal || PAGE_GOALS[0], ...dateExtra() };
-      const results = await Promise.allSettled(STYLE_KEYS.map((style) => callGenerate("landing_page", { ...base, style })));
-      const styles: Partial<Record<StyleKey, LandingPageOutput>> = {};
+      const results = await Promise.allSettled(keys.map((style) => callGenerate("landing_page", { ...base, style })));
+      const fresh: Partial<Record<StyleKey, LandingPageOutput>> = {};
       let demoFlag = false;
-      let issues: Issue[] = [];
+      let issues: Issue[] | null = null;
       results.forEach((r, i) => {
         if (r.status === "fulfilled") {
-          styles[STYLE_KEYS[i]] = r.value.output as LandingPageOutput;
+          fresh[keys[i]] = r.value.output as LandingPageOutput;
           demoFlag = demoFlag || r.value.demo;
-          if (STYLE_KEYS[i] === "doubts") issues = r.value.issues;
+          if (issues === null) issues = r.value.issues;
         }
       });
-      const ok = STYLE_KEYS.filter((k) => styles[k]);
+      const ok = keys.filter((k) => fresh[k]);
       if (!ok.length) throw (results[0] as PromiseRejectedResult).reason;
-      const pick = (styles.doubts ? "doubts" : ok[0]) as StyleKey; // "doubts" won the blind test 10/12
-      setC((s) => ({
-        ...s,
-        landing: styles[pick]!,
-        styles: { ...s.styles, landing: styles },
-        chosen: { ...s.chosen, landing: pick },
-        demo: { ...s.demo, landing: demoFlag },
-        issues: { ...s.issues, landing: issues },
-      }));
-      if (ok.length < 3) setError(`${3 - ok.length} of 3 styles failed to generate — the others are ready. Try again for the rest.`);
+      setC((s) => {
+        const merged = { ...s.styles.landing, ...fresh };
+        const chosen = s.chosen.landing && merged[s.chosen.landing] ? s.chosen.landing : (merged.doubts ? "doubts" : ok[0]);
+        return {
+          ...s,
+          landing: merged[chosen]!,
+          styles: { ...s.styles, landing: merged },
+          chosen: { ...s.chosen, landing: chosen },
+          demo: { ...s.demo, landing: demoFlag },
+          issues: { ...s.issues, landing: issues || s.issues.landing },
+        };
+      });
+      if (ok.length < keys.length) setError(`${keys.length - ok.length} of ${keys.length} styles failed — the others are ready. Try again for the rest.`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Generation failed.");
     } finally {
@@ -287,34 +294,37 @@ export default function AppPage() {
     }
   }
 
-  async function generateEmails() {
+  async function generateEmails(keys: StyleKey[] = ["edited"]) {
     setBusy("emails");
     setError(null);
     try {
       const base = { sequence_type: brief.sequence_type || SEQUENCE_TYPES[0], email_count: brief.email_count || "3", tone: brief.tone || "", ...dateExtra() };
-      const results = await Promise.allSettled(STYLE_KEYS.map((style) => callGenerate("email_sequence", { ...base, style })));
-      const styles: Partial<Record<StyleKey, EmailSequenceOutput>> = {};
+      const results = await Promise.allSettled(keys.map((style) => callGenerate("email_sequence", { ...base, style })));
+      const fresh: Partial<Record<StyleKey, EmailSequenceOutput>> = {};
       let demoFlag = false;
-      let issues: Issue[] = [];
+      let issues: Issue[] | null = null;
       results.forEach((r, i) => {
         if (r.status === "fulfilled") {
-          styles[STYLE_KEYS[i]] = r.value.output as EmailSequenceOutput;
+          fresh[keys[i]] = r.value.output as EmailSequenceOutput;
           demoFlag = demoFlag || r.value.demo;
-          if (STYLE_KEYS[i] === "edited") issues = r.value.issues;
+          if (issues === null) issues = r.value.issues;
         }
       });
-      const ok = STYLE_KEYS.filter((k) => styles[k]);
+      const ok = keys.filter((k) => fresh[k]);
       if (!ok.length) throw (results[0] as PromiseRejectedResult).reason;
-      const pick = (styles.edited ? "edited" : ok[0]) as StyleKey; // "edited" won the blind test 9/12
-      setC((s) => ({
-        ...s,
-        emails: styles[pick]!,
-        styles: { ...s.styles, emails: styles },
-        chosen: { ...s.chosen, emails: pick },
-        demo: { ...s.demo, emails: demoFlag },
-        issues: { ...s.issues, emails: issues },
-      }));
-      if (ok.length < 3) setError(`${3 - ok.length} of 3 styles failed to generate — the others are ready. Try again for the rest.`);
+      setC((s) => {
+        const merged = { ...s.styles.emails, ...fresh };
+        const chosen = s.chosen.emails && merged[s.chosen.emails] ? s.chosen.emails : (merged.edited ? "edited" : ok[0]);
+        return {
+          ...s,
+          emails: merged[chosen]!,
+          styles: { ...s.styles, emails: merged },
+          chosen: { ...s.chosen, emails: chosen },
+          demo: { ...s.demo, emails: demoFlag },
+          issues: { ...s.issues, emails: issues || s.issues.emails },
+        };
+      });
+      if (ok.length < keys.length) setError(`${keys.length - ok.length} of ${keys.length} styles failed — the others are ready. Try again for the rest.`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Generation failed.");
     } finally {
@@ -424,7 +434,28 @@ export default function AppPage() {
 
         {/* Active module */}
         <main className="min-w-0">
-          {error && <div className="mb-4 rounded-xl border border-rose-500/50 bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</div>}
+          {error === "PILOT_GATE" ? (
+            <div className="mb-4 rounded-xl border border-amber-600/50 bg-amber-100/70 px-4 py-3 text-sm text-amber-800">
+              <p className="mb-2 font-semibold">This pilot is invite-only.</p>
+              <p className="mb-2">Enter your access code to generate (ask Mahendra for one). Examples and editing work without it.</p>
+              <form
+                className="flex gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const v = (new FormData(e.currentTarget).get("code") as string || "").trim();
+                  if (v) {
+                    localStorage.setItem("lc:pilot", v);
+                    setError(null);
+                  }
+                }}
+              >
+                <input name="code" placeholder="Access code" className={inputCls + " max-w-48"} />
+                <Button size="sm" type="submit">Save code</Button>
+              </form>
+            </div>
+          ) : error ? (
+            <div className="mb-4 rounded-xl border border-rose-500/50 bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</div>
+          ) : null}
           {demoHere && (
             <div className="mb-4 rounded-xl border border-amber-600/50 bg-amber-100/70 px-4 py-3 text-sm text-amber-800">
               <strong className="font-semibold">Sample copy</strong> — not written by AI for your brief yet. Go to{" "}
@@ -605,8 +636,8 @@ export default function AppPage() {
                     </select>
                   </Field>
                 </div>
-                <Button onClick={generateLanding} disabled={busy !== null || !requiredOk}>
-                  {busy === "landing" ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing 3 styles…</> : c.landing ? "Rewrite · 3 styles · 3 paid requests" : "Write the page · 3 styles · 3 paid requests"}
+                <Button onClick={() => generateLanding()} disabled={busy !== null || !requiredOk}>
+                  {busy === "landing" ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing…</> : c.landing ? "Rewrite · 1 paid request" : "Write the page · 1 paid request"}
                 </Button>
               </div>
               <PalettePicker brief={brief} setBrief={setBrief} />
@@ -619,6 +650,14 @@ export default function AppPage() {
                     chosen={c.chosen.landing}
                     onPick={(k) => setC((s) => (s.styles.landing[k] ? { ...s, landing: s.styles.landing[k]!, chosen: { ...s.chosen, landing: k } } : s))}
                   />
+                  {(() => {
+                    const missing = (["doubts", "edited", "classic"] as StyleKey[]).filter((k) => !c.styles.landing[k]);
+                    return missing.length > 0 && busy === null ? (
+                      <button onClick={() => generateLanding(missing)} className="mb-3 text-xs font-semibold text-accent hover:underline">
+                        Compare: write the other {missing.length} style{missing.length > 1 ? "s" : ""} · {missing.length} paid request{missing.length > 1 ? "s" : ""}
+                      </button>
+                    ) : null;
+                  })()}
                   <IssuesPanel issues={c.issues.landing} />
                   <LandingPreview html={renderLandingHTML(c.landing, brief.product_name, resolvePalette(brief.landing_palette, brief.landing_custom))} brandName={brief.product_name || "landing-page"} />
                 </>
@@ -664,8 +703,8 @@ export default function AppPage() {
                     />
                   </Field>
                 </div>
-                <Button onClick={generateEmails} disabled={busy !== null || !requiredOk}>
-                  {busy === "emails" ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing 3 styles…</> : c.emails ? "Rewrite · 3 styles · 3 paid requests" : "Write the emails · 3 styles · 3 paid requests"}
+                <Button onClick={() => generateEmails()} disabled={busy !== null || !requiredOk}>
+                  {busy === "emails" ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing…</> : c.emails ? "Rewrite · 1 paid request" : "Write the emails · 1 paid request"}
                 </Button>
               </div>
               {busy === "emails" ? (
@@ -677,6 +716,14 @@ export default function AppPage() {
                     chosen={c.chosen.emails}
                     onPick={(k) => setC((s) => (s.styles.emails[k] ? { ...s, emails: s.styles.emails[k]!, chosen: { ...s.chosen, emails: k } } : s))}
                   />
+                  {(() => {
+                    const missing = (["doubts", "edited", "classic"] as StyleKey[]).filter((k) => !c.styles.emails[k]);
+                    return missing.length > 0 && busy === null ? (
+                      <button onClick={() => generateEmails(missing)} className="mb-3 text-xs font-semibold text-accent hover:underline">
+                        Compare: write the other {missing.length} style{missing.length > 1 ? "s" : ""} · {missing.length} paid request{missing.length > 1 ? "s" : ""}
+                      </button>
+                    ) : null;
+                  })()}
                   <IssuesPanel issues={c.issues.emails} />
                   <EmailSequence
                     emails={c.emails.emails}

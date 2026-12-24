@@ -19,7 +19,7 @@ export const PLANS: Record<Plan, PlanDef> = {
     price: 0,
     monthlyGenerations: 3,
     blurb: "Kick the tyres. No card required.",
-    features: ["3 generations / month", "Campaign Workspace", "Editable outputs", "1 saved campaign"],
+    features: ["Pilot access during the beta", "Campaign Workspace", "Editable outputs", "Saves in your browser"],
   },
   pro: {
     id: "pro",
