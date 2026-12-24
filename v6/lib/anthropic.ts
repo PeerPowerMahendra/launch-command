@@ -58,7 +58,9 @@ export function generationMode(): EngineMode {
 
 /* ── engine 1: Anthropic API ──────────────────────────────────── */
 
-async function callViaApi(system: string, prompt: string): Promise<string> {
+type ModelReply = { text: string; inputTokens: number; outputTokens: number };
+
+async function callViaApi(system: string, prompt: string): Promise<ModelReply> {
   const res = await client().messages.create({
     model: MODEL,
     max_tokens: 8000,
@@ -68,12 +70,12 @@ async function callViaApi(system: string, prompt: string): Promise<string> {
   if (res.stop_reason === "max_tokens") throw new GenerationError("Generation was cut off. Try again.");
   const block = res.content.find((b) => b.type === "text");
   if (!block || block.type !== "text") throw new GenerationError("The model returned no text.");
-  return block.text;
+  return { text: block.text, inputTokens: res.usage?.input_tokens ?? 0, outputTokens: res.usage?.output_tokens ?? 0 };
 }
 
 /* ── engine 2: local Claude Code CLI ──────────────────────────── */
 
-function callViaClaudeCode(system: string, prompt: string): Promise<string> {
+function callViaClaudeCode(system: string, prompt: string): Promise<ModelReply> {
   const full = `${system}\n\n${prompt}`;
   const args = ["-p", full, "--output-format", "json"];
   if (process.env.CLAUDE_CODE_MODEL) args.push("--model", process.env.CLAUDE_CODE_MODEL);
@@ -88,11 +90,16 @@ function callViaClaudeCode(system: string, prompt: string): Promise<string> {
         return reject(new GenerationError(`Local Claude Code failed. ${(stderr || err.message).slice(0, 240)}`, 502));
       }
       try {
-        // `--output-format json` wraps the answer as { result: "<text>", ... }
+        // `--output-format json` wraps the answer as { result: "<text>", usage: {...} }
         const envelope = JSON.parse(stdout);
-        resolve(typeof envelope.result === "string" ? envelope.result : stdout);
+        const u = envelope.usage || {};
+        resolve({
+          text: typeof envelope.result === "string" ? envelope.result : stdout,
+          inputTokens: Number(u.input_tokens) || 0,
+          outputTokens: Number(u.output_tokens) || 0,
+        });
       } catch {
-        resolve(stdout);
+        resolve({ text: stdout, inputTokens: 0, outputTokens: 0 });
       }
     });
   });
@@ -100,7 +107,7 @@ function callViaClaudeCode(system: string, prompt: string): Promise<string> {
 
 /* ── unified call ─────────────────────────────────────────────── */
 
-async function callModel(system: string, prompt: string): Promise<string> {
+async function callModel(system: string, prompt: string): Promise<ModelReply> {
   const sys = `${system}\n\nRespond with ONLY a single valid JSON object. No markdown fences, no prose before or after.`;
   const mode = generationMode();
   // demo is handled at the route level before we ever reach a live engine
@@ -117,15 +124,18 @@ export async function runGenerator<T>(
   cfg: GeneratorConfig<T>,
   campaign: CampaignInput,
   extra: Record<string, string> = {}
-): Promise<{ output: T; tokensUsed: number }> {
+): Promise<{ output: T; tokensUsed: number; tokens: { input: number; output: number } }> {
   const prompt = cfg.buildPrompt(campaign, extra);
   const schema = cfg.schema as z.ZodType<T>;
+  const used = { input: 0, output: 0 };
 
   // One model call → recover a JSON object (throws only if there's none) →
   // validate. `valid` is the schema-coerced result, or null if it didn't fit.
   const attempt = async (note = ""): Promise<{ obj: unknown; valid: T | null }> => {
-    const raw = await callModel(cfg.system, prompt + note);
-    const obj = parseLooseJson(raw);
+    const reply = await callModel(cfg.system, prompt + note);
+    used.input += reply.inputTokens;
+    used.output += reply.outputTokens;
+    const obj = parseLooseJson(reply.text);
     const res = schema.safeParse(obj);
     return { obj, valid: res.success ? res.data : null };
   };
@@ -135,7 +145,7 @@ export async function runGenerator<T>(
   // Attempt 1.
   try {
     const { obj, valid } = await attempt();
-    if (valid !== null) return { output: valid, tokensUsed: 0 };
+    if (valid !== null) return { output: valid, tokensUsed: used.input + used.output, tokens: { ...used } };
     lastObj = obj;
   } catch (err) {
     if (err instanceof GenerationError) throw err;
@@ -147,7 +157,7 @@ export async function runGenerator<T>(
     const { obj, valid } = await attempt(
       "\n\nYour previous response was not valid JSON matching the schema. Return ONLY the corrected JSON object — every field present, nothing before or after."
     );
-    if (valid !== null) return { output: valid, tokensUsed: 0 };
+    if (valid !== null) return { output: valid, tokensUsed: used.input + used.output, tokens: { ...used } };
     lastObj = obj ?? lastObj;
   } catch (err) {
     if (err instanceof GenerationError) throw err;
@@ -157,7 +167,7 @@ export async function runGenerator<T>(
   // schema so defaults fill any gaps, and render it rather than failing.
   if (lastObj && typeof lastObj === "object") {
     const res = schema.safeParse(lastObj);
-    return { output: res.success ? res.data : (lastObj as T), tokensUsed: 0 };
+    return { output: res.success ? res.data : (lastObj as T), tokensUsed: used.input + used.output, tokens: { ...used } };
   }
 
   throw new GenerationError("The model did not return usable JSON after a retry. Please try again.");
@@ -167,24 +177,29 @@ export async function runGenerator<T>(
  *  app's repair.js): a single cheap request shortens every over-limit line
  *  without changing what it promises. Fail-soft — on any error the original
  *  lines are returned and the UI's checks still flag them. */
-export async function repairLines(lines: Array<{ text: string; limit: number }>): Promise<string[]> {
-  if (!lines.length) return [];
+export async function repairLines(lines: Array<{ text: string; limit: number }>): Promise<{ lines: string[]; tokens: { input: number; output: number } }> {
+  if (!lines.length) return { lines: [], tokens: { input: 0, output: 0 } };
   try {
     const sys =
       "You shorten ad lines without changing what they promise. Rewrite each line to fit its limit, counting spaces. Aim for a few characters under. Keep the meaning, add no new claims, and use whole words.";
     const prompt =
       "Shorten each line to its limit. Return ONLY a JSON array of the rewritten lines, same order, same length as the input.\n" +
       lines.map((l, i) => `${i + 1}. (limit ${l.limit}) ${l.text}`).join("\n");
-    const raw = await callModel(sys, prompt);
+    const reply = await callModel(sys, prompt);
+    const raw = reply.text;
+    const tokens = { input: reply.inputTokens, output: reply.outputTokens };
     const parsed = parseLooseJson(raw.trim().startsWith("[") ? `{"a":${raw}}` : raw) as { a?: unknown } | unknown[];
     const arr = Array.isArray(parsed) ? parsed : (parsed as { a?: unknown }).a;
-    if (!Array.isArray(arr) || arr.length !== lines.length) return lines.map((l) => l.text);
-    return arr.map((v, i) => {
-      const t = String(v ?? "").trim();
-      return t && t.length <= lines[i].limit ? t : lines[i].text;
-    });
+    if (!Array.isArray(arr) || arr.length !== lines.length) return { lines: lines.map((l) => l.text), tokens };
+    return {
+      lines: arr.map((v, i) => {
+        const t = String(v ?? "").trim();
+        return t && t.length <= lines[i].limit ? t : lines[i].text;
+      }),
+      tokens,
+    };
   } catch {
-    return lines.map((l) => l.text);
+    return { lines: lines.map((l) => l.text), tokens: { input: 0, output: 0 } };
   }
 }
 

@@ -12,6 +12,7 @@ import { renderLandingHTML } from "@/lib/landing-html";
 import { CampaignState, EMPTY_CAMPAIGN, loadCampaign, saveCampaign, assetCount, selectedAdCount, type StyleKey } from "@/lib/workspace-store";
 import { STYLE_META } from "@/lib/generators/prompt-shared";
 import { buildSchedule } from "@/lib/schedule";
+import { PALETTES, DEFAULT_PALETTE, resolvePalette } from "@/lib/palettes";
 import type { Issue } from "@/lib/checks";
 import { campaignToMarkdown } from "@/lib/export-md";
 import { CopyButton } from "@/components/workspace/editable";
@@ -608,6 +609,7 @@ export default function AppPage() {
                   {busy === "landing" ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing 3 styles…</> : c.landing ? "Rewrite · 3 styles · 3 paid requests" : "Write the page · 3 styles · 3 paid requests"}
                 </Button>
               </div>
+              <PalettePicker brief={brief} setBrief={setBrief} />
               {busy === "landing" ? (
                 <GenerationProgress engine={engine} />
               ) : c.landing ? (
@@ -618,7 +620,7 @@ export default function AppPage() {
                     onPick={(k) => setC((s) => (s.styles.landing[k] ? { ...s, landing: s.styles.landing[k]!, chosen: { ...s.chosen, landing: k } } : s))}
                   />
                   <IssuesPanel issues={c.issues.landing} />
-                  <LandingPreview html={renderLandingHTML(c.landing, brief.product_name)} brandName={brief.product_name || "landing-page"} />
+                  <LandingPreview html={renderLandingHTML(c.landing, brief.product_name, resolvePalette(brief.landing_palette, brief.landing_custom))} brandName={brief.product_name || "landing-page"} />
                 </>
               ) : (
                 <p className="px-1 text-sm text-ink-faint">Generates a complete, downloadable landing page from the same brief{requiredOk ? "" : " — fill the brief first"}.</p>
@@ -847,6 +849,75 @@ function LaunchBoard({ c, onTick }: { c: CampaignState; onTick: (k: string) => v
           </label>
         );
       })}
+    </div>
+  );
+}
+
+function PalettePicker({ brief, setBrief }: { brief: Record<string, string>; setBrief: (k: string, v: string) => void }) {
+  const chosen = brief.landing_palette || "warm";
+  let custom: Record<string, string> = {};
+  try {
+    custom = JSON.parse(brief.landing_custom || "{}") as Record<string, string>;
+  } catch {
+    /* bad JSON — start fresh */
+  }
+  const setCustom = (k: string, v: string) => setBrief("landing_custom", JSON.stringify({ ...custom, [k]: v }));
+  const CUSTOM_FIELDS = [
+    ["paper", "Background"],
+    ["ink", "Text"],
+    ["action", "Buttons"],
+    ["band", "Offer band"],
+  ] as const;
+  return (
+    <div className="glass rounded-2xl p-4">
+      <p className="mb-1 font-mono text-[10px] uppercase tracking-widest text-ink-faint">Page colors</p>
+      <p className="mb-3 text-xs text-ink-muted">Pick the feeling your website should give. Colors apply instantly — switching never costs a generation.</p>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        {PALETTES.map((p) => (
+          <button
+            key={p.id}
+            onClick={() => setBrief("landing_palette", p.id)}
+            aria-pressed={chosen === p.id}
+            className={`rounded-xl border p-2.5 text-left transition-colors ${chosen === p.id ? "border-accent bg-accent/5" : "border-line hover:border-ink/30"}`}
+          >
+            <span className="mb-1.5 flex gap-1">
+              {[p.paper, p.action, p.band, p.footer].map((col, i) => (
+                <span key={i} className="h-4 w-4 rounded-full border border-ink/15" style={{ background: col }} />
+              ))}
+            </span>
+            <span className="block text-xs font-bold">{p.name}{chosen === p.id ? " ✓" : ""}</span>
+            <span className="block text-[10.5px] leading-snug text-ink-faint">{p.feel}</span>
+          </button>
+        ))}
+        <button
+          onClick={() => setBrief("landing_palette", "custom")}
+          aria-pressed={chosen === "custom"}
+          className={`rounded-xl border p-2.5 text-left transition-colors ${chosen === "custom" ? "border-accent bg-accent/5" : "border-line hover:border-ink/30"}`}
+        >
+          <span className="mb-1.5 flex gap-1">
+            {CUSTOM_FIELDS.map(([k], i) => (
+              <span key={i} className="h-4 w-4 rounded-full border border-dashed border-ink/30" style={{ background: custom[k] || "transparent" }} />
+            ))}
+          </span>
+          <span className="block text-xs font-bold">Your own colors{chosen === "custom" ? " ✓" : ""}</span>
+          <span className="block text-[10.5px] leading-snug text-ink-faint">Pick 4 — we fill in the rest, readable by default</span>
+        </button>
+      </div>
+      {chosen === "custom" && (
+        <div className="mt-3 flex flex-wrap gap-4">
+          {CUSTOM_FIELDS.map(([k, label]) => (
+            <label key={k} className="flex items-center gap-2 text-xs text-ink-muted">
+              <input
+                type="color"
+                value={custom[k] || DEFAULT_PALETTE[k]}
+                onChange={(e) => setCustom(k, e.target.value)}
+                className="h-8 w-10 cursor-pointer rounded border border-line bg-transparent"
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

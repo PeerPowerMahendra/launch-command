@@ -97,7 +97,9 @@ export async function POST(req: Request) {
   }
 
   try {
-    const { output, tokensUsed } = await runGenerator(generator, body.campaign, body.extra);
+    const { output, tokensUsed, tokens } = await runGenerator(generator, body.campaign, body.extra);
+    void tokensUsed;
+    const used = { ...tokens };
     const final: unknown = output;
     let issues: Issue[] = [];
 
@@ -109,9 +111,11 @@ export async function POST(req: Request) {
       (w.google_ads?.descriptions || []).forEach((d, i) => { if (adLength(d) > LIMITS.google_description) over.push({ text: d, limit: LIMITS.google_description, kind: "d", idx: i }); });
       if (over.length) {
         const fixed = await repairLines(over.map(({ text, limit }) => ({ text, limit })));
+        used.input += fixed.tokens.input;
+        used.output += fixed.tokens.output;
         over.forEach((o, k) => {
-          if (o.kind === "h") w.google_ads.headlines[o.idx] = fixed[k];
-          else w.google_ads.descriptions[o.idx] = fixed[k];
+          if (o.kind === "h") w.google_ads.headlines[o.idx] = fixed.lines[k];
+          else w.google_ads.descriptions[o.idx] = fixed.lines[k];
         });
       }
       issues = checkCampaign(w, body.campaign, body.extra);
@@ -127,8 +131,8 @@ export async function POST(req: Request) {
     }
 
     await incrementUsage(supabase, userId);
-    await capture(identity, "generation_completed", { pageType: body.pageType, tokensUsed });
-    return NextResponse.json({ pageType: body.pageType, output: final, issues });
+    await capture(identity, "generation_completed", { pageType: body.pageType, tokensUsed: used.input + used.output });
+    return NextResponse.json({ pageType: body.pageType, output: final, issues, tokens: used });
   } catch (err) {
     const mapped = mapAnthropicError(err);
     return NextResponse.json({ error: mapped.message }, { status: mapped.status });

@@ -1,4 +1,5 @@
 import type { LandingPageOutput } from "./generators/schemas";
+import { DEFAULT_PALETTE, type Palette } from "./palettes";
 
 /**
  * Turn a landing_page generation into a complete, standalone webpage — styled
@@ -30,7 +31,7 @@ function photoSlot(label: string, cls = ""): string {
   return `<figure class="photo ${cls}" role="img" aria-label="${esc(label)} placeholder"><span>📷 ${esc(label)}</span></figure>`;
 }
 
-export function renderLandingHTML(raw: unknown, brandName?: string): string {
+export function renderLandingHTML(raw: unknown, brandName?: string, palette: Palette = DEFAULT_PALETTE): string {
   const d = (raw ?? {}) as Partial<LandingPageOutput>;
   const hero = d.hero ?? ({} as NonNullable<LandingPageOutput["hero"]>);
   const solution = d.solution ?? ({} as NonNullable<LandingPageOutput["solution"]>);
@@ -50,21 +51,23 @@ export function renderLandingHTML(raw: unknown, brandName?: string): string {
 <title>${esc(brand)}${hero.h1 ? " — " + esc(hero.h1) : ""}</title>
 <style>
   :root{
-    --ink:#1f1e1c; --muted:#625f59; --line:#e8e6e1; --soft:#f3f1ec; --paper:#fbfaf7;
-    --blue:#2563d9; --orange:#f0a24e; --peach:#f3c6a3; --brown:#3b2115; --gap:#fff0bd;
+    --ink:${palette.ink}; --muted:${palette.muted}; --line:${palette.line}; --soft:${palette.soft}; --paper:${palette.paper};
+    --action:${palette.action}; --action-ink:${palette.actionInk}; --band:${palette.band}; --band-ink:${palette.bandInk};
+    --footer:${palette.footer}; --footer-ink:${palette.footerInk}; --photo-a:${palette.photoA}; --photo-b:${palette.photoB};
+    --gap:#fff0bd;
   }
   *{box-sizing:border-box;margin:0}
   body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
     background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
   mark.gap{background:var(--gap);padding:1px 6px;border-radius:5px;font-style:normal;color:var(--ink)}
-  .btn{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:14px 28px;
+  .btn{display:inline-block;background:var(--action);color:var(--action-ink);border-radius:999px;padding:14px 28px;
     font-weight:700;font-size:16px;text-decoration:none;min-height:48px;border:none;cursor:pointer}
   .btn:active{transform:scale(.98)}
-  .btn.light{background:#fdf8f0;color:var(--brown)}
+  .btn.light{background:var(--footer-ink);color:var(--footer)}
   .photo{display:flex;align-items:center;justify-content:center;background:
-    linear-gradient(135deg,var(--peach),#f7ddc6 60%,var(--soft));border:2px dashed rgba(59,33,21,.25);
-    border-radius:18px;color:var(--brown);font-size:14px;font-weight:600;min-height:220px;text-align:center;padding:16px}
+    linear-gradient(135deg,var(--photo-a),var(--photo-b));border:2px dashed var(--muted);
+    border-radius:18px;color:var(--ink);font-size:14px;font-weight:600;min-height:220px;text-align:center;padding:16px}
   nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
   nav .brand{font-weight:800;font-size:19px;letter-spacing:-.01em}
   nav .btn{padding:10px 20px;min-height:0;font-size:14px}
@@ -73,7 +76,7 @@ export function renderLandingHTML(raw: unknown, brandName?: string): string {
   .hero p.sub{margin:18px 0 26px;font-size:19px;color:var(--muted);max-width:50ch}
   .hero .micro{margin-top:12px;font-size:14px;color:var(--muted)}
   .band{background:var(--soft);padding:56px 0}
-  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--brown);margin-bottom:10px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--action);margin-bottom:10px}
   h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;line-height:1.15;font-weight:800;text-wrap:balance}
   .problem p{max-width:62ch;margin-top:14px;font-size:18px;color:var(--muted)}
   .solution{padding:64px 0}
@@ -82,21 +85,21 @@ export function renderLandingHTML(raw: unknown, brandName?: string): string {
   ul.benefits{list-style:none;padding:0;display:grid;gap:12px}
   ul.benefits li{padding-left:34px;position:relative;font-size:17px}
   ul.benefits li::before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;
-    background:var(--orange);color:var(--brown);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
-  .offer{background:var(--orange);padding:60px 0}
+    background:var(--band);color:var(--band-ink);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .offer{background:var(--band);padding:60px 0}
   .offer .inner{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
-  .offer h2,.offer p{color:var(--brown)}
+  .offer h2,.offer p{color:var(--band-ink)}
   .offer p{font-size:18px;margin:12px 0 24px;font-weight:500}
-  .offer .btn{background:var(--brown)}
+  .offer .btn{background:var(--band-ink);color:var(--band)}
   .proof{padding:64px 0;text-align:center}
   .proof blockquote{font-size:20px;max-width:56ch;margin:16px auto 0;font-weight:500}
   .faq{background:var(--soft);padding:60px 0}
   .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:12px}
   .faq summary{font-weight:700;cursor:pointer;font-size:17px}
   .faq details p{margin-top:10px;color:var(--muted)}
-  .cta{background:var(--brown);color:#fdf8f0;padding:72px 0;text-align:center}
-  .cta h2{color:#fdf8f0;max-width:24ch;margin:0 auto 26px}
-  footer{background:var(--brown);color:#cbb7a8;padding:26px 0;border-top:1px solid rgba(253,248,240,.15);font-size:14px}
+  .cta{background:var(--footer);color:var(--footer-ink);padding:72px 0;text-align:center}
+  .cta h2{color:var(--footer-ink);max-width:24ch;margin:0 auto 26px}
+  footer{background:var(--footer);color:var(--footer-ink);padding:26px 0;border-top:1px solid color-mix(in srgb,var(--footer-ink) 20%,transparent);opacity:.98;font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   @media (max-width:760px){
     .hero,.solution .grid,.offer .inner{grid-template-columns:1fr}
