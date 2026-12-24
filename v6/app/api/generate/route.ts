@@ -103,6 +103,7 @@ export async function POST(req: Request) {
     const final: unknown = output;
     let issues: Issue[] = [];
 
+    try {
     if (body.pageType === "campaign_workspace") {
       const w = final as CampaignWorkspaceOutput;
       // One-shot repair: shorten over-limit Google lines before the user sees them.
@@ -122,12 +123,17 @@ export async function POST(req: Request) {
     } else if (body.pageType === "landing_page") {
       const l = final as LandingPageOutput;
       // Hard guard: a testimonial that isn't an [ADD:] placeholder was invented.
-      if (l.social_proof_placeholder && !l.social_proof_placeholder.includes("[ADD:")) {
+      if (typeof l.social_proof_placeholder === "string" && l.social_proof_placeholder && !l.social_proof_placeholder.includes("[ADD:")) {
         l.social_proof_placeholder = "[ADD: a real customer quote — the generated one was removed because it was not from the brief]";
       }
       issues = checkLanding(l, body.campaign, body.extra);
     } else if (body.pageType === "email_sequence") {
       issues = checkEmails(final as EmailSequenceOutput, body.campaign, body.extra);
+    }
+    } catch (checkErr) {
+      // Advisory layer only — log and ship the generation without issues.
+      console.error(`[generate] checks failed for ${body.pageType}:`, checkErr);
+      issues = [];
     }
 
     await incrementUsage(supabase, userId);

@@ -52,8 +52,10 @@ function addTodos(text: string, field: string, issues: Issue[]) {
   for (const a of adds) issues.push({ level: "todo", field, message: `To fill in: ${a}` });
 }
 
-function checkText(text: string, field: string, briefText: string, issues: Issue[]) {
-  if (!text) return;
+function checkText(text: unknown, field: string, briefText: string, issues: Issue[]) {
+  // Best-effort outputs can carry non-string fields — checks are advisory and
+  // must never throw on them.
+  if (typeof text !== "string" || !text) return;
   for (const claim of RISKY_CLAIMS) {
     if (text.toLowerCase().includes(claim) && !briefText.toLowerCase().includes(claim)) {
       issues.push({ level: "warn", field, message: `Risky claim "${claim}" — not supported by the brief. Remove it or add proof to the brief.` });
@@ -75,8 +77,8 @@ export function checkCampaign(w: CampaignWorkspaceOutput, brief: CampaignInput, 
   const issues: Issue[] = [];
   const bt = briefToText(brief, extra);
 
-  const hs = w.google_ads?.headlines || [];
-  const ds = w.google_ads?.descriptions || [];
+  const hs = (Array.isArray(w.google_ads?.headlines) ? w.google_ads.headlines : []).filter((x): x is string => typeof x === "string");
+  const ds = (Array.isArray(w.google_ads?.descriptions) ? w.google_ads.descriptions : []).filter((x): x is string => typeof x === "string");
   hs.forEach((h, i) => {
     if (adLength(h) > LIMITS.google_headline)
       issues.push({ level: "error", field: `google_ads.headlines.${i}`, message: `Google headline ${i + 1} is ${adLength(h)} chars — Google rejects over ${LIMITS.google_headline}.` });
@@ -89,14 +91,14 @@ export function checkCampaign(w: CampaignWorkspaceOutput, brief: CampaignInput, 
   const dupes = hs.filter((h, i) => hs.findIndex((x) => x.trim().toLowerCase() === h.trim().toLowerCase()) !== i);
   if (dupes.length) issues.push({ level: "warn", field: "google_ads.headlines", message: `Duplicate Google headline${dupes.length > 1 ? "s" : ""}: "${dupes[0]}".` });
 
-  (w.meta_ad_sets || []).forEach((set, si) => {
-    (set.ads || []).forEach((ad, ai) => {
-      const firstLine = (ad.primary_text || "").split("\n")[0];
+  (Array.isArray(w.meta_ad_sets) ? w.meta_ad_sets : []).forEach((set, si) => {
+    (Array.isArray(set?.ads) ? set.ads : []).forEach((ad, ai) => {
+      const firstLine = String(ad?.primary_text ?? "").split("\n")[0];
       if (firstLine.length > LIMITS.meta_primary_first_line)
         issues.push({ level: "warn", field: `meta.${si}.${ai}.primary_text`, message: `Ad set ${si + 1}, ad ${ai + 1}: opening line is ${firstLine.length} chars — Meta hides text after ~${LIMITS.meta_primary_first_line}.` });
-      if ((ad.headline || "").length > LIMITS.meta_headline)
+      if (String(ad?.headline ?? "").length > LIMITS.meta_headline)
         issues.push({ level: "warn", field: `meta.${si}.${ai}.headline`, message: `Ad set ${si + 1}, ad ${ai + 1}: headline over ${LIMITS.meta_headline} chars — Meta will cut it off.` });
-      if ((ad.description || "").length > LIMITS.meta_description)
+      if (String(ad?.description ?? "").length > LIMITS.meta_description)
         issues.push({ level: "warn", field: `meta.${si}.${ai}.description`, message: `Ad set ${si + 1}, ad ${ai + 1}: description over ${LIMITS.meta_description} chars — Meta will cut it off.` });
       checkText(`${ad.primary_text} ${ad.headline} ${ad.description}`, `meta.${si}.${ai}`, bt, issues);
     });
@@ -107,6 +109,10 @@ export function checkCampaign(w: CampaignWorkspaceOutput, brief: CampaignInput, 
   return issues;
 }
 
+function safeArr<T>(v: unknown): T[] {
+  return Array.isArray(v) ? (v as T[]) : [];
+}
+
 export function checkLanding(l: LandingPageOutput, brief: CampaignInput, extra: Record<string, string> = {}): Issue[] {
   const issues: Issue[] = [];
   const bt = briefToText(brief, extra);
@@ -114,9 +120,9 @@ export function checkLanding(l: LandingPageOutput, brief: CampaignInput, extra: 
   checkText(l.hero?.subheadline || "", "hero.subheadline", bt, issues);
   checkText(l.problem || "", "problem", bt, issues);
   checkText(l.solution?.intro || "", "solution.intro", bt, issues);
-  (l.solution?.bullet_benefits || []).forEach((b, i) => checkText(b, `benefits.${i}`, bt, issues));
+  safeArr<string>(l.solution?.bullet_benefits).forEach((b, i) => checkText(b, `benefits.${i}`, bt, issues));
   checkText(l.offer || "", "offer", bt, issues);
-  (l.faq || []).forEach((f, i) => checkText(`${f.q} ${f.a}`, `faq.${i}`, bt, issues));
+  safeArr<{ q?: unknown; a?: unknown }>(l.faq).forEach((f, i) => checkText(`${f?.q ?? ""} ${f?.a ?? ""}`, `faq.${i}`, bt, issues));
   checkText(l.social_proof_placeholder || "", "social_proof", bt, issues);
   return issues;
 }
@@ -124,12 +130,12 @@ export function checkLanding(l: LandingPageOutput, brief: CampaignInput, extra: 
 export function checkEmails(e: EmailSequenceOutput, brief: CampaignInput, extra: Record<string, string> = {}): Issue[] {
   const issues: Issue[] = [];
   const bt = briefToText(brief, extra);
-  (e.emails || []).forEach((em, i) => {
+  (Array.isArray(e.emails) ? e.emails : []).forEach((em, i) => {
     for (const [field, subj] of [["subject_line", em.subject_line], ["subject_line_variant_b", em.subject_line_variant_b]] as const) {
-      if ((subj || "").length > LIMITS.email_subject)
-        issues.push({ level: "warn", field: `emails.${i}.${field}`, message: `Email ${i + 1} subject is ${subj.length} chars — keep under ${LIMITS.email_subject} so phones don't cut it.` });
+      if (String(subj ?? "").length > LIMITS.email_subject)
+        issues.push({ level: "warn", field: `emails.${i}.${field}`, message: `Email ${i + 1} subject is ${String(subj ?? "").length} chars — keep under ${LIMITS.email_subject} so phones don't cut it.` });
     }
-    if ((em.preview_text || "").length > LIMITS.email_preview)
+    if (String(em?.preview_text ?? "").length > LIMITS.email_preview)
       issues.push({ level: "warn", field: `emails.${i}.preview_text`, message: `Email ${i + 1} preview is over ${LIMITS.email_preview} chars.` });
     checkText(`${em.subject_line} ${em.body} ${em.cta}`, `emails.${i}`, bt, issues);
   });

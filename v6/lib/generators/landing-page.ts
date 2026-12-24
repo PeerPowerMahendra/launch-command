@@ -42,7 +42,10 @@ OUTPUT RULES
 - offer: plain terms, a reason to act now using only real deadlines.
 - faq: at least 3 real objections with honest answers.
 - final_cta: closing headline + button text.
-- Match the brand tone; keep sentences short and scannable.`;
+- Match the brand tone; keep sentences short and scannable.
+
+Return a JSON object with EXACTLY these keys and types:
+{"hero": {"h1": string, "subheadline": string, "cta_text": string, "microcopy": string}, "problem": string, "solution": {"intro": string, "bullet_benefits": [string]}, "social_proof_placeholder": string, "offer": string, "faq": [{"q": string, "a": string}], "final_cta": {"headline": string, "cta_text": string}}`;
   },
   schema: landingPageSchema,
 };

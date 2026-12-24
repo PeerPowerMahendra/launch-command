@@ -173,6 +173,7 @@ export async function runGenerator<T>(
   // schema so defaults fill any gaps, and render it rather than failing.
   if (lastObj && typeof lastObj === "object") {
     const res = schema.safeParse(lastObj);
+    if (!res.success) console.warn(`[generate] best-effort output for ${cfg.id}; keys: ${Object.keys(lastObj as object).join(",")}`);
     return { output: res.success ? res.data : (lastObj as T), tokensUsed: used.input + used.output, tokens: { ...used } };
   }
 
