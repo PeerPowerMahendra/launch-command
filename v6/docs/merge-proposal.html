@@ -1,0 +1,484 @@
+<title>Launch Command — V4 × V5 Merge Proposal</title>
+<style>
+  :root{
+    --bg:#0a0a0f; --soft:#101018; --raised:#15151f; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+    --ink:#edf1fa; --muted:#a2a8bd; --faint:#5c6274;
+    --accent:#7c5cff; --accent-ink:#a99bff; --cyan:#3ee6db; --cyan-ink:#3ee6db;
+    --meta:#4d8df2; --meta-soft:rgba(77,141,242,.14); --google:#f0b43c; --google-soft:rgba(240,180,60,.12);
+    --good:#4ade80; --good-soft:rgba(74,222,128,.12); --warn:#fbbf24; --warn-soft:rgba(251,191,36,.12);
+    --rose:#f87171; --rose-soft:rgba(248,113,113,.12);
+    --acc-wash:rgba(124,92,255,.14); --cyan-wash:rgba(62,230,219,.10);
+    --inset:0 1px 0 rgba(255,255,255,.05) inset;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f6f6fb; --soft:#ffffff; --raised:#ffffff; --line:rgba(21,21,31,.10); --line2:rgba(21,21,31,.22);
+      --ink:#15151f; --muted:#5c6274; --faint:#8b90a3;
+      --accent:#6947f0; --accent-ink:#5a38e0; --cyan:#0ca59b; --cyan-ink:#0a8c84;
+      --meta:#2f6fd8; --meta-soft:rgba(47,111,216,.10); --google:#a97812; --google-soft:rgba(169,120,18,.10);
+      --good:#15803d; --good-soft:rgba(21,128,61,.10); --warn:#b45309; --warn-soft:rgba(180,83,9,.10);
+      --rose:#dc2626; --rose-soft:rgba(220,38,38,.08);
+      --acc-wash:rgba(105,71,240,.08); --cyan-wash:rgba(12,165,155,.08); --inset:none;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0a0a0f; --soft:#101018; --raised:#15151f; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+    --ink:#edf1fa; --muted:#a2a8bd; --faint:#5c6274;
+    --accent:#7c5cff; --accent-ink:#a99bff; --cyan:#3ee6db; --cyan-ink:#3ee6db;
+    --meta:#4d8df2; --meta-soft:rgba(77,141,242,.14); --google:#f0b43c; --google-soft:rgba(240,180,60,.12);
+    --good:#4ade80; --good-soft:rgba(74,222,128,.12); --warn:#fbbf24; --warn-soft:rgba(251,191,36,.12);
+    --rose:#f87171; --rose-soft:rgba(248,113,113,.12);
+    --acc-wash:rgba(124,92,255,.14); --cyan-wash:rgba(62,230,219,.10); --inset:0 1px 0 rgba(255,255,255,.05) inset;
+  }
+  :root[data-theme="light"]{
+    --bg:#f6f6fb; --soft:#ffffff; --raised:#ffffff; --line:rgba(21,21,31,.10); --line2:rgba(21,21,31,.22);
+    --ink:#15151f; --muted:#5c6274; --faint:#8b90a3;
+    --accent:#6947f0; --accent-ink:#5a38e0; --cyan:#0ca59b; --cyan-ink:#0a8c84;
+    --meta:#2f6fd8; --meta-soft:rgba(47,111,216,.10); --google:#a97812; --google-soft:rgba(169,120,18,.10);
+    --good:#15803d; --good-soft:rgba(21,128,61,.10); --warn:#b45309; --warn-soft:rgba(180,83,9,.10);
+    --rose:#dc2626; --rose-soft:rgba(220,38,38,.08);
+    --acc-wash:rgba(105,71,240,.08); --cyan-wash:rgba(12,165,155,.08); --inset:none;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+  .mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 100px}
+  .eyebrow{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:16px}
+  h1{font-size:clamp(30px,5.2vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.022em;margin:0 0 16px;text-wrap:balance}
+  h1 .dim{color:var(--faint)}
+  .lede{font-size:17px;color:var(--muted);max-width:64ch;margin:0 0 10px}
+  .lede strong{color:var(--ink)}
+  h2{font-size:23px;font-weight:760;letter-spacing:-.015em;margin:72px 0 6px;text-wrap:balance}
+  h3{font-size:16px;font-weight:720;margin:28px 0 8px}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 20px;max-width:70ch}
+  .sub b{color:var(--ink)}
+
+  .chip{display:inline-block;font-size:11.5px;font-weight:650;border-radius:999px;padding:2px 10px;white-space:nowrap;vertical-align:1px}
+  .chip.good{color:var(--good);background:var(--good-soft)}
+  .chip.warn{color:var(--warn);background:var(--warn-soft)}
+  .chip.acc{color:var(--accent-ink);background:var(--acc-wash)}
+  .chip.meta{color:var(--meta);background:var(--meta-soft)}
+  .chip.google{color:var(--google);background:var(--google-soft)}
+  .chip.rose{color:var(--rose);background:var(--rose-soft)}
+  .chip.cyan{color:var(--cyan-ink);background:var(--cyan-wash)}
+
+  .card{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--inset);margin:14px 0}
+
+  /* ---------- hero pipeline demo ---------- */
+  .hero-demo{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--inset);margin:30px 0 8px}
+  .hd-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .hd-title{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:650}
+  .pipe-track{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .pseg{position:relative;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--soft);overflow:hidden}
+  .pseg .pl{font-size:12.5px;font-weight:650;position:relative;z-index:1}
+  .pseg .ps{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);position:relative;z-index:1}
+  .pseg .fill{position:absolute;inset:0;background:var(--acc-wash);transform:scaleX(0);transform-origin:left}
+  .pseg.done .fill{transform:scaleX(1);transition:transform .5s ease}
+  .pseg.done{border-color:var(--accent)}
+  .pseg.done .ps{color:var(--accent-ink)}
+  .hd-result{display:none;margin-top:14px;border:1px solid var(--good);background:var(--good-soft);border-radius:10px;padding:14px 16px}
+  .hd-result.show{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .hd-result .t{font-weight:700;font-size:14.5px;color:var(--good)}
+  .hd-result .d{font-size:13px;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;border-radius:9px;padding:9px 16px;font-size:13.5px;font-weight:700;font-family:inherit}
+  .btn.primary{color:#fff;background:linear-gradient(100deg,var(--accent),#5a8df0);box-shadow:0 0 24px rgba(124,92,255,.35)}
+  .btn.quiet{color:var(--ink);background:var(--soft);border:1px solid var(--line)}
+  .btn.ghostlink{color:var(--good);background:transparent;border:1px solid var(--good);text-decoration:none}
+  @media (max-width:640px){.pipe-track{grid-template-columns:1fr 1fr}}
+
+  /* ---------- flow strip ---------- */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+  .flow .f{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--inset)}
+  .flow .fn{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;color:var(--cyan-ink);font-weight:700;text-transform:uppercase}
+  .flow .ft{font-weight:760;font-size:17px;margin:4px 0 6px}
+  .flow .fd{font-size:13.5px;color:var(--muted)}
+  @media (max-width:720px){.flow{grid-template-columns:1fr}}
+
+  /* ---------- workspace mockup ---------- */
+  .mock{border:1px solid var(--line2);border-radius:16px;background:var(--soft);overflow:hidden;margin:18px 0}
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--raised)}
+  .mock-bar .dot{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+  .mock-bar .addr{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--faint);margin-left:8px}
+  .ws{display:grid;grid-template-columns:200px 1fr;min-height:420px}
+  @media (max-width:760px){.ws{grid-template-columns:1fr}.rail{display:flex;flex-direction:row!important;overflow-x:auto;border-right:none!important;border-bottom:1px solid var(--line)}}
+  .rail{display:flex;flex-direction:column;gap:2px;padding:14px 10px;border-right:1px solid var(--line);background:var(--raised)}
+  .rail .r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+  .rail .r .n{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--faint)}
+  .rail .r.on{background:var(--acc-wash);color:var(--ink);font-weight:650}
+  .rail .r.on .n{color:var(--accent-ink)}
+  .rail .meta-info{margin-top:auto;padding:10px;font-size:11px;color:var(--faint);border-top:1px solid var(--line)}
+  .rail .meta-info .mono{font-size:10px}
+  .ws-main{padding:18px 20px 90px;position:relative}
+  .ws-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .ws-h .t{font-weight:740;font-size:16px}
+  .tabs{display:flex;gap:6px}
+  .tab{font-size:12px;font-weight:650;border-radius:999px;padding:4px 12px;border:1px solid var(--line);color:var(--muted);background:transparent}
+  .tab.on.m{color:var(--meta);border-color:var(--meta);background:var(--meta-soft)}
+  .tab.g{color:var(--muted)}
+
+  /* ad set + fb ad preview */
+  .adset{border:1px solid var(--line);border-radius:12px;background:var(--raised);padding:14px;margin-bottom:12px}
+  .adset-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .adset-h .nm{font-weight:700;font-size:14px}
+  .adset-h .tg{font-size:12px;color:var(--muted)}
+  .adgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .fbad{border:1px solid var(--line);border-radius:12px;background:var(--soft);overflow:hidden;font-size:13px}
+  .fbad .hd{display:flex;align-items:center;gap:8px;padding:10px 12px}
+  .fbad .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(120deg,var(--accent),var(--cyan));color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .fbad .bn{font-weight:700;font-size:12.5px;line-height:1.2}
+  .fbad .sp{font-size:10.5px;color:var(--faint)}
+  .fbad .ptxt{padding:0 12px 10px;color:var(--muted);font-size:12.5px}
+  .fbad .img{height:96px;background:linear-gradient(120deg,var(--acc-wash),var(--cyan-wash));display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:11px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .fbad .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+  .fbad .hl{font-weight:700;font-size:13px;line-height:1.25}
+  .fbad .ds{font-size:11.5px;color:var(--faint)}
+  .fbad .cta{font-size:11.5px;font-weight:700;border:1px solid var(--line2);border-radius:7px;padding:4px 10px;white-space:nowrap}
+  .cc{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--faint);text-align:right;padding:0 12px 8px}
+  .cc b{color:var(--good);font-weight:650}
+  .cc.over b{color:var(--warn)}
+  .editable{outline:1px dashed transparent;border-radius:4px;transition:outline-color .15s}
+  .fbad:hover .editable{outline-color:var(--line2)}
+  .sel{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:11px}
+  .fbad{position:relative}
+  .fbad.checked .sel{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* SERP mock */
+  .serp{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:16px;margin-top:4px}
+  .serp .ad-tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;margin-right:8px}
+  .serp .url{font-size:12px;color:var(--good)}
+  .serp .h{color:var(--meta);font-size:16.5px;font-weight:600;margin:2px 0;line-height:1.3}
+  .serp .d{font-size:13px;color:var(--muted)}
+
+  /* deploy bar */
+  .dbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);background:var(--raised)}
+  .dbar .ct{font-size:12.5px;color:var(--muted)}
+  .dbar .ct b{color:var(--ink)}
+  .dbar .right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .dbar input{width:76px;background:var(--soft);border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:12.5px;padding:6px 8px;font-family:inherit}
+  .saved{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+
+  /* preflight sheet */
+  .sheet{border:1px solid var(--accent);border-radius:16px;background:var(--raised);padding:22px;max-width:560px;margin:18px auto;box-shadow:0 0 60px rgba(124,92,255,.18)}
+  .sheet .st{font-weight:760;font-size:17px;margin-bottom:2px}
+  .sheet .ss{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .krow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .krow:last-of-type{border-bottom:none}
+  .krow .k{color:var(--faint)}
+  .krow .v{text-align:right;font-weight:600}
+  .krow .v small{display:block;font-weight:400;color:var(--faint);font-size:11.5px}
+  .pausenote{margin:14px 0;border-left:3px solid var(--good);background:var(--good-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:13.5px}
+  .pausenote b{color:var(--good)}
+  .sheet .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+
+  /* loading narrative */
+  .loadmock{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:720px){.loadmock{grid-template-columns:1fr}}
+  .skel{height:10px;border-radius:5px;background:var(--line);margin:8px 0}
+  .skel.w60{width:60%}.skel.w80{width:80%}.skel.w40{width:40%}
+  .phase{font-size:13.5px;font-weight:650;color:var(--accent-ink)}
+  .elapsed{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--faint)}
+
+  /* tables */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--raised);margin:14px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+  th{text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);font-weight:650;padding:12px 16px;border-bottom:1px solid var(--line)}
+  td{padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.name{font-weight:650;white-space:nowrap}
+  td .why{color:var(--muted);font-size:13px}
+
+  /* phases */
+  .steps{counter-reset:s;list-style:none;margin:18px 0 0;padding:0}
+  .steps li{counter-increment:s;display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(s,upper-alpha);flex:0 0 30px;height:30px;border-radius:999px;background:var(--acc-wash);color:var(--accent-ink);font-weight:750;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .steps h4{margin:0 0 4px;font-size:15.5px;font-weight:720}
+  .steps p{margin:0;font-size:14px;color:var(--muted);max-width:70ch}
+  .inline-code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1.5px 6px;white-space:nowrap}
+
+  .qs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  @media (max-width:720px){.qs{grid-template-columns:1fr}}
+  .q{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--inset)}
+  .q .qt{font-weight:700;font-size:14.5px;margin-bottom:4px}
+  .q .qd{font-size:13.5px;color:var(--muted)}
+  .q .qd b{color:var(--cyan-ink)}
+
+  footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--faint);max-width:80ch}
+  @media (prefers-reduced-motion: reduce){ .pseg.done .fill{transition:none} }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Design proposal · Launch Command · merge of V4 × V5 · Dec 21, 2026 · nothing built yet — awaiting your approval</div>
+  <h1>One brief in. A full campaign out.<br><span class="dim">And one click later — live in your Meta Ads Manager, paused.</span></h1>
+  <p class="lede">
+    The merge takes <strong>V5's modern chassis</strong> (Next.js on Vercel, the Claude engine, Supabase) and gives it
+    <strong>V4's soul</strong>: ads you can see and edit like real ads, and the only feature that turns a copy generator into a
+    launch tool — the <strong>real Meta Marketing API deploy</strong>, where everything is created <strong>PAUSED</strong> so nothing ever spends without your say-so.
+  </p>
+
+  <!-- ======= interactive hero demo ======= -->
+  <div class="hero-demo">
+    <div class="hd-top">
+      <span class="hd-title">The missing click, demonstrated — press it</span>
+      <button class="btn primary" id="deployBtn" onclick="runDeploy()">Deploy to Meta (paused)</button>
+    </div>
+    <div class="pipe-track" id="pipe">
+      <div class="pseg"><div class="fill"></div><div class="pl">Creating campaign</div><div class="ps">paused</div></div>
+      <div class="pseg"><div class="fill"></div><div class="pl">Creating ad sets</div><div class="ps">one per audience</div></div>
+      <div class="pseg"><div class="fill"></div><div class="pl">Uploading creatives</div><div class="ps">copy + image</div></div>
+      <div class="pseg"><div class="fill"></div><div class="pl">Done</div><div class="ps">paused · no spend</div></div>
+    </div>
+    <div class="hd-result" id="pipeResult">
+      <div>
+        <div class="t">✓ Created in your Meta ad account — paused for your review</div>
+        <div class="d">Campaign · 2 ad sets · 6 ads · $50/day budget (not spending — everything is paused)</div>
+      </div>
+      <a class="btn ghostlink" href="javascript:void(0)">Open in Ads Manager ↗</a>
+    </div>
+  </div>
+  <p class="sub" style="font-size:13px">This exact flow already works in V4 against the real Meta Graph API (a real paused launch exists in the project's data files as proof). V5 simply never got the button. The merge gives it one — with the safety upgrades listed below.</p>
+
+  <h2>The product in three stages</h2>
+  <p class="sub">Today V5 presents three sibling generators and a dead end: output appears as read-only JSON and there is nothing to click next. The merged app has one spine that matches how people actually work — <b>write it, check it, ship it.</b></p>
+  <div class="flow">
+    <div class="f"><div class="fn">Stage 1 · Brief</div><div class="ft">Tell it once</div><div class="fd">One form (V5's brief + example briefs). Pick how many Meta ad sets you want (1–5, from V4). Anonymous visitors get instant demo output; sign-in unlocks real generation.</div></div>
+    <div class="f"><div class="fn">Stage 2 · Review</div><div class="ft">See it like users will</div><div class="fd">Generated assets render as platform-native previews — Meta feed cards, a Google search result, an email timeline, the landing-page iframe. Every field editable inline with live character counters. Autosaves to your account.</div></div>
+    <div class="f"><div class="fn">Stage 3 · Launch</div><div class="ft">Ship it, paused</div><div class="fd">Select ads → set budget → preflight check → one click creates the campaign in your real Meta account, 100% paused → “Open in Ads Manager ↗”. Export everything else as Markdown/HTML.</div></div>
+  </div>
+
+  <h2>Screen 1 — the merged workspace</h2>
+  <p class="sub">V4's numbered module rail (as <b>navigation, not a wizard</b> — you can jump anywhere) wrapped around V5's engine. The three V5 generators stop being separate tools and become sections of <b>one campaign</b>, all fed by the same brief and persona. Below: the Ads module with two Meta ad sets, exactly as it should render.</p>
+
+  <div class="mock">
+    <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="addr">launchcommand.app/app/campaign/driftwell</span></div>
+    <div class="ws">
+      <div class="rail">
+        <div class="r"><span class="n">00</span> Brief</div>
+        <div class="r"><span class="n">01</span> Strategy</div>
+        <div class="r on"><span class="n">02</span> Ads</div>
+        <div class="r"><span class="n">03</span> Landing page</div>
+        <div class="r"><span class="n">04</span> Emails</div>
+        <div class="r"><span class="n">05</span> Launch</div>
+        <div class="meta-info">Active campaign<br><b style="color:var(--ink)">Driftwell</b><br><span class="mono">engine · api · 2 of 3 free left</span></div>
+      </div>
+      <div class="ws-main">
+        <div class="ws-h">
+          <span class="t">Platform ads</span>
+          <div class="tabs"><span class="tab on m">Meta · 2 sets</span><span class="tab g">Google · 1 RSA</span></div>
+        </div>
+
+        <div class="adset">
+          <div class="adset-h">
+            <span class="chip meta">Ad Set 1</span>
+            <span class="nm editable">Stressed professionals 28–45</span>
+            <span class="tg editable">US · interests: sleep, wellness apps · Facebook + Instagram</span>
+            <span class="chip acc" style="margin-left:auto">Copy set</span>
+          </div>
+          <div class="adgrid">
+            <div class="fbad checked">
+              <div class="sel">✓</div>
+              <div class="hd"><div class="av">D</div><div><div class="bn">Driftwell</div><div class="sp">Sponsored</div></div></div>
+              <div class="ptxt editable">Your brain doesn't have an off switch. Driftwell does. The weighted sleep mask that quiets racing thoughts in minutes.</div>
+              <div class="cc"><b>118</b>/125</div>
+              <div class="img">creative · OG image or upload</div>
+              <div class="ft">
+                <div><div class="hl editable">The off switch for busy minds</div><div class="ds editable">Try it for 60 nights</div></div>
+                <span class="cta">Shop Now</span>
+              </div>
+              <div class="cc"><b>28</b>/40 · <b>21</b>/30 <span class="chip cyan" style="margin-left:6px">Hook</span></div>
+            </div>
+            <div class="fbad checked">
+              <div class="sel">✓</div>
+              <div class="hd"><div class="av">D</div><div><div class="bn">Driftwell</div><div class="sp">Sponsored</div></div></div>
+              <div class="ptxt editable">I used to lie awake replaying every meeting. Three weeks with Driftwell and my average sleep is up 74 minutes a night.</div>
+              <div class="cc"><b>121</b>/125</div>
+              <div class="img">creative · OG image or upload</div>
+              <div class="ft">
+                <div><div class="hl editable">From 1am thoughts to 11pm sleep</div><div class="ds editable">60-night guarantee</div></div>
+                <span class="cta">Learn More</span>
+              </div>
+              <div class="cc over"><b>31</b>/40 · <b>18</b>/30</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="adset">
+          <div class="adset-h">
+            <span class="chip meta">Ad Set 2</span>
+            <span class="nm editable">New parents 25–38</span>
+            <span class="tg editable">US · interests: parenting, baby sleep · Facebook + Instagram</span>
+            <span class="chip acc" style="margin-left:auto">Copy set</span>
+          </div>
+          <div class="adgrid">
+            <div class="fbad">
+              <div class="sel"></div>
+              <div class="hd"><div class="av">D</div><div><div class="bn">Driftwell</div><div class="sp">Sponsored</div></div></div>
+              <div class="ptxt editable">The baby finally sleeps. Now it's your turn. Driftwell helps exhausted parents fall asleep in the minutes they actually get.</div>
+              <div class="cc"><b>122</b>/125</div>
+              <div class="img">creative · OG image or upload</div>
+              <div class="ft">
+                <div><div class="hl editable">Sleep in the gaps. Deeply.</div><div class="ds editable">Loved by 4,000 parents</div></div>
+                <span class="cta">Shop Now</span>
+              </div>
+              <div class="cc"><b>25</b>/40 · <b>22</b>/30</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dbar">
+          <span class="ct"><b>3 of 6 ads selected</b> · 12 assets generated · <span class="saved">Saved ✓</span></span>
+          <div class="right">
+            <span class="ct">Daily budget $</span><input value="50" readonly>
+            <span class="btn quiet">Export ⌄</span>
+            <span class="btn primary">Deploy to Meta (paused) →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sub" style="font-size:13px">Details that matter: every dashed-on-hover field is editable in place (char counters go amber when over the real platform limit — the second ad's 31/40 headline would be flagged before deploy, not rejected by Meta after). Checkbox on each ad selects it for launch. The bottom bar is persistent across modules: asset count, autosave state, Export, Deploy.</p>
+
+  <h3>The Google tab — teach, don't just show <span class="chip google">kept from V4</span></h3>
+  <div class="serp">
+    <div><span class="ad-tag">Ad</span><span class="url">driftwell.com/sleep-mask</span></div>
+    <div class="h" id="serpH">The Off Switch For Busy Minds | Weighted Sleep Mask | 60-Night Trial</div>
+    <div class="d" id="serpD">Fall asleep faster with gentle pressure therapy. Free shipping, 60-night guarantee.</div>
+    <div style="margin-top:10px"><button class="btn quiet" onclick="shuffleSerp()">⟳ Shuffle combination</button>
+    <span style="font-size:12px;color:var(--faint)"> Google assembles your 12 headlines + 4 descriptions automatically — shuffle previews real rotations. (Try it — this button works.)</span></div>
+  </div>
+
+  <h2>Screen 2 — the preflight sheet <span class="chip acc">new · neither version has it</span></h2>
+  <p class="sub">The one moment that must feel like a cockpit checklist. Deploy touches a <b>real ad account</b>, so before anything is created the user confirms exactly what will exist — and reads the sentence that removes all fear. The two bolded rows are <b>new requirements from the review</b>: without a destination URL and an image, Meta ads are broken on arrival.</p>
+
+  <div class="sheet">
+    <div class="st">Review before deploy</div>
+    <div class="ss">This creates a paused campaign in your Meta ad account. Nothing runs yet.</div>
+    <div class="krow"><span class="k">Ad account</span><span class="v">Driftwell Media · act_7729104 <small>verified · USD · active</small></span></div>
+    <div class="krow"><span class="k">Facebook page</span><span class="v">Driftwell</span></div>
+    <div class="krow"><span class="k"><b>Destination URL</b></span><span class="v">driftwell.com/sleep-mask <small>required — where every ad clicks to</small></span></div>
+    <div class="krow"><span class="k"><b>Ad image</b></span><span class="v">og-image.jpg · from your site <small>auto-pulled · replaceable per ad</small></span></div>
+    <div class="krow"><span class="k">Structure</span><span class="v">1 campaign · 2 ad sets · 3 ads <small>each ad set keeps its own audience targeting</small></span></div>
+    <div class="krow"><span class="k">Daily budget</span><span class="v">$50 <small>split across ad sets · server-enforced ceiling $200/day</small></span></div>
+    <div class="pausenote"><b>Everything is created PAUSED.</b> Nothing spends a single rupee or dollar until you switch it on inside Meta Ads Manager. If creation fails midway, we automatically remove the partial campaign — your account is never left with debris.</div>
+    <div class="actions"><span class="btn quiet">Back</span><span class="btn primary">Create paused campaign →</span></div>
+  </div>
+
+  <h2>Screen 3 — the wait, finally honest</h2>
+  <p class="sub">A generation takes 60–120 seconds. V5 shows one bare spinner — users assume it's hung, refresh, and lose everything. The merged app keeps the brief visible, renders <b>skeletons in the final layout</b>, narrates progress, and never blanks old work on failure (it marks it “Stale” instead — V4's rule).</p>
+  <div class="card">
+    <div class="loadmock">
+      <div>
+        <div class="phase">Writing Meta ad sets…</div>
+        <div class="elapsed">1:42 elapsed · usually 1–2 minutes · safe to keep this tab open</div>
+        <div class="skel w80"></div><div class="skel w60"></div><div class="skel w80"></div><div class="skel w40"></div>
+      </div>
+      <div>
+        <div class="phase" style="color:var(--faint)">Up next: Google ads · emails</div>
+        <div class="elapsed">&nbsp;</div>
+        <div class="skel w60"></div><div class="skel w80"></div><div class="skel w40"></div><div class="skel w60"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Every feature in the merge — and where it comes from</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Feature</th><th>Source</th><th>Notes</th></tr>
+    <tr><td class="name">Next.js 14 + Vercel + Supabase chassis</td><td><span class="chip good">V5 · keep</span></td><td class="why">Already live at launch-command-v5.vercel.app; schema with row-level security already written.</td></tr>
+    <tr><td class="name">Claude engine: config-driven generators, lenient schemas, auto-retry</td><td><span class="chip good">V5 · keep</span></td><td class="why">Partial output renders instead of erroring; a 4th asset type stays a one-file change.</td></tr>
+    <tr><td class="name">Demo mode + 5 example briefs</td><td><span class="chip good">V5 · keep</span></td><td class="why">Anonymous visitors get instant sample output — the top of the funnel, and zero Claude cost.</td></tr>
+    <tr><td class="name">Landing-page generator with iframe preview + HTML download</td><td><span class="chip good">V5 · keep</span></td><td class="why">Strictly better than anything in V4. Untouched.</td></tr>
+    <tr><td class="name">Numbered module rail (00–05) over one campaign</td><td><span class="chip meta">V4 · port</span></td><td class="why">As anchor navigation, not a locked wizard — sells "whole campaign," costs no state machinery.</td></tr>
+    <tr><td class="name">Platform-native previews: Meta feed card · SERP + shuffle · email timeline</td><td><span class="chip meta">V4 · port</span></td><td class="why">A non-marketer can judge an ad they can see; they can't judge JSON.</td></tr>
+    <tr><td class="name">Inline editing + live char counters vs real limits (125/40/30 · 30/90)</td><td><span class="chip meta">V4 · port</span></td><td class="why">Plus NEW server-side limit validation at preflight so Meta never rejects your copy.</td></tr>
+    <tr><td class="name">Autosave ("Saved ✓") + campaign persistence + history</td><td><span class="chip meta">V4 · port</span></td><td class="why">To Supabase instead of local JSON files. A refresh never costs 2 minutes of generation again.</td></tr>
+    <tr><td class="name">Markdown export + per-asset copy buttons</td><td><span class="chip meta">V4 · port</span></td><td class="why">The whole campaign to clipboard, or any single ad/email/insight.</td></tr>
+    <tr><td class="name">Loading narrative: skeletons, phases, elapsed timer, stale-on-failure</td><td><span class="chip meta">V4 · port</span></td><td class="why">The 60–120s wait is survivable when it's narrated.</td></tr>
+    <tr><td class="name"><b>Meta deploy: campaign → ad sets → ads, all PAUSED, deep link to Ads Manager</b></td><td><span class="chip meta">V4 · port</span></td><td class="why">The Graph API module ports nearly verbatim into a Next.js API route. Your #1 ask.</td></tr>
+    <tr><td class="name">Account connect card with live verification (name · ID · currency)</td><td><span class="chip meta">V4 · port</span></td><td class="why">Deploy button stays locked as "Connect Meta first" until verified. No silent simulation, ever.</td></tr>
+    <tr><td class="name">Preflight confirmation sheet</td><td><span class="chip acc">New</span></td><td class="why">Account, URL, image, structure, budget, and the paused guarantee — one screen before money-adjacent action.</td></tr>
+    <tr><td class="name">Destination URL + ad image (OG auto-pull or upload)</td><td><span class="chip acc">New</span></td><td class="why">CEO-review catch: without these, deployed ads are broken in Ads Manager.</td></tr>
+    <tr><td class="name">Per-ad-set targeting actually sent to Meta</td><td><span class="chip warn">Bug fix</span></td><td class="why">V4 generated audience ad sets but deployed everything into ONE hardcoded India/Facebook set. The merge maps each generated set to a real Meta ad set.</td></tr>
+    <tr><td class="name">Delete-on-failure cleanup + idempotent deploys</td><td><span class="chip acc">New</span></td><td class="why">A half-created campaign is auto-removed. Never leaves debris in a real ad account.</td></tr>
+    <tr><td class="name">Fix: switching generators shows stale output through wrong renderer</td><td><span class="chip warn">Bug fix</span></td><td class="why">Today in V5, generating a campaign then clicking "Landing Page" renders a hollow fake page. One-line fix, high embarrassment value.</td></tr>
+    <tr><td class="name">Auth: sign-in (magic link) required for real generation + deploy; demo stays anonymous</td><td><span class="chip acc">New</span></td><td class="why">Deploy touches real ad accounts — needs identity. Demo-before-signup protects the funnel.</td></tr>
+    <tr><td class="name">Honesty pass: remove fake "12,000+ campaigns" stat, fix "60 seconds" claim, de-jargon ("Google search ad," not "RSA")</td><td><span class="chip acc">New</span></td><td class="why">V4's best cultural trait applied everywhere: fake data never impersonates real data.</td></tr>
+    <tr><td class="name">Live usage meter ("2 of 3 free left") + upgrade link on the limit error</td><td><span class="chip acc">New</span></td><td class="why">Today's "Free · 3/month" label is static and nothing is actually metered.</td></tr>
+  </table></div>
+
+  <h3>Deliberately cut — and why</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Cut</th><th>Reason</th></tr>
+    <tr><td class="name">Simulated Google/TikTok launch pipelines</td><td class="why">Fake deploys next to a real-money Meta deploy destroys the trust the paused-by-default design earns. Google/TikTok stay as copy output + export until their real APIs are worth building.</td></tr>
+    <tr><td class="name">Simulated analytics / ROAS dashboards</td><td class="why">Fabricated ROAS one click from real spend is a trust bomb. The success screen's job is one link: Ads Manager, where the real numbers live.</td></tr>
+    <tr><td class="name">KPI targets module · distribution log</td><td class="why">Low-usage V4 modules; nothing in the demo arc needs them. Can return later if users ask.</td></tr>
+    <tr><td class="name">V2 Kanban board</td><td class="why">Scope creep from two generations ago. The dnd-kit packages can finally be uninstalled.</td></tr>
+    <tr><td class="name">Meta OAuth (for now)</td><td class="why">Meta app review takes weeks. V1 ships "pilot accounts" — we hand-connect your ad account server-side (token never touches the browser), with a server-enforced daily-budget ceiling. OAuth is Phase D.</td></tr>
+  </table></div>
+
+  <h2>Build plan — four phases, each independently shippable</h2>
+  <ol class="steps">
+    <li><div><h4>The merged workspace</h4><p>Module rail + one campaign object; platform-native previews with inline editing + counters; save-on-blur to Supabase + campaign history; loading narrative; the stale-output and honesty fixes. <i>V5 users feel the upgrade immediately, before any Meta work lands.</i></p></div></li>
+    <li><div><h4>Meta deploy, end to end</h4><p>Port <span class="inline-code">meta-ads.js</span> → Next API routes; auth (magic link); connect + verify card; selection + budget; preflight sheet with destination URL + OG image; per-set targeting; delete-on-failure; success card + Ads Manager deep link; launch history. Pilot-account framing.</p></div></li>
+    <li><div><h4>Export & polish</h4><p>Markdown export + per-asset copy everywhere; mobile nav + responsive workspace; a11y pass (tablist semantics, focus management, reduced motion in framer variants); stale badges; live usage meter.</p></div></li>
+    <li><div><h4>Later — only when pulled by users</h4><p>Meta OAuth + app review; Stripe billing; Google Ads API; TikTok; one-click landing-page hosting (closes the loop: the ad's destination URL becomes a page we host — a genuine killer-feature candidate).</p></div></li>
+  </ol>
+
+  <h2>Four decisions I need from you</h2>
+  <div class="qs">
+    <div class="q"><div class="qt">1 · Meta deploy as "pilot accounts" first?</div><div class="qd">No OAuth in V1 — your ad account (and early users') is connected server-side by us; token never in the browser; budget ceiling enforced. <b>Recommended: yes</b> — OAuth + Meta app review would delay the whole merge by weeks.</div></div>
+    <div class="q"><div class="qt">2 · Sign-in gate placement?</div><div class="qd">Anonymous → instant demo output. Sign-in (email magic link) → real generation, saving, deploy. <b>Recommended: yes</b> — deploy needs identity; demo keeps the funnel open.</div></div>
+    <div class="q"><div class="qt">3 · Confirm the cut list?</div><div class="qd">Simulated pipelines, fake analytics, KPI targets, distribution log, kanban — all out of V1. <b>Recommended: cut all five.</b> Say the word if any must stay.</div></div>
+    <div class="q"><div class="qt">4 · Branding?</div><div class="qd">Ship the merge as the new V5 at launch-command-v5.vercel.app (quiet upgrade), or christen it V6 with its own announcement moment. <b>Recommended: quiet V5 upgrade</b> — version theater spends attention the product should earn.</div></div>
+  </div>
+
+  <footer>
+    Prepared from a full read of both codebases by three audit agents (legacy V1–V4 + Meta Graph API integration · V5 Next.js app · design comparison), synthesized and pressure-tested with a CEO-lens review ("ship with fixes" — all four fixes incorporated above). Sample copy in mockups uses the Driftwell example brief that ships with both versions. No code has been changed; this proposal awaits your approval.
+  </footer>
+</div>
+
+<script>
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function runDeploy(){
+    var segs = document.querySelectorAll("#pipe .pseg");
+    var result = document.getElementById("pipeResult");
+    var btn = document.getElementById("deployBtn");
+    btn.disabled = true; btn.style.opacity = .55;
+    result.classList.remove("show");
+    segs.forEach(function(s){ s.classList.remove("done"); });
+    if (reduced){
+      segs.forEach(function(s){ s.classList.add("done"); });
+      result.classList.add("show");
+      btn.disabled = false; btn.style.opacity = 1;
+      return;
+    }
+    var i = 0;
+    var t = setInterval(function(){
+      if (i < segs.length){ segs[i].classList.add("done"); i++; }
+      else {
+        clearInterval(t);
+        result.classList.add("show");
+        btn.disabled = false; btn.style.opacity = 1;
+      }
+    }, 600);
+  }
+  var H = [
+    "The Off Switch For Busy Minds | Weighted Sleep Mask | 60-Night Trial",
+    "Fall Asleep In Minutes | Driftwell Sleep Mask | Free Shipping",
+    "Racing Thoughts At 1am? | The Off Switch For Busy Minds | Shop Driftwell",
+    "Weighted Sleep Mask | Loved By 4,000 Sleepers | 60-Night Guarantee",
+    "Sleep Deeper Tonight | Driftwell Pressure Therapy | Try Risk-Free"
+  ];
+  var D = [
+    "Fall asleep faster with gentle pressure therapy. Free shipping, 60-night guarantee.",
+    "The weighted mask that quiets racing thoughts. Join 4,000 rested sleepers.",
+    "Doctor-designed pressure therapy for busy minds. Ships free, returns free.",
+    "Your brain has no off switch. Driftwell does. 60 nights to decide."
+  ];
+  var hi = 0, di = 0;
+  function shuffleSerp(){
+    hi = (hi + 1 + Math.floor(H.length/2)) % H.length;
+    di = (di + 1) % D.length;
+    document.getElementById("serpH").textContent = H[hi];
+    document.getElementById("serpD").textContent = D[di];
+  }
+</script>

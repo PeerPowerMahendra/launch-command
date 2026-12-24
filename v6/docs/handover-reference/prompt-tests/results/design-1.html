@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solvéra Skin Invisible Shield SPF 50 PA++++</title>
+<style>
+:root{
+  --t0:#2b110a; --t1:#3d1a10; --t2:#57291a; --t3:#77412a; --t4:#98593a; --t5:#b97c53; --t6:#dca67d; --t7:#efcfb3;
+  --chalk:#e5e1e8; --sun:#ffbd17; --light:#fff4ea;
+  --pad:clamp(22px,6vw,104px);
+  --gap:clamp(28px,6vw,96px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Avenir Next",Avenir,"Segoe UI Variable Text","Segoe UI","Noto Sans",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:clamp(17px,.35vw + 15.5px,20px);line-height:1.6;color:var(--t0);background:var(--t1);overflow-wrap:break-word}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.5vw,6rem);line-height:.98;letter-spacing:-.045em}
+h2{font-size:clamp(2.1rem,4.5vw,4.6rem)}
+h3{font-size:clamp(1.75rem,3.2vw,3.2rem)}
+p{max-width:36em}
+p+p{margin-top:1.1em}
+strong{font-weight:700}
+svg{display:block}
+.nb{white-space:nowrap}
+.wrap{max-width:1500px;margin-inline:auto;padding-inline:var(--pad)}
+
+.btn{display:inline-block;background:var(--sun);color:var(--t0);font-weight:700;font-size:1.1rem;line-height:1.25;text-decoration:none;padding:1.1em 1.6em;border-radius:14px 14px 40px 40px;text-align:center;transition:background .15s}
+.btn:hover{background:#ffd462}
+.btn:focus-visible{outline:4px solid #fff;outline-offset:5px}
+
+.add{background:#fff2a0;color:#2b110a;border:2px dashed #7d4a00;border-radius:6px;padding:.12em .45em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.75}
+
+/* Hero: the deepest tone holds the words, the other tones hold the gel */
+.hero{display:grid;background:var(--t1);color:var(--light)}
+.hero-text{padding:26px var(--pad) 44px;display:flex;flex-direction:column}
+.brand{font-weight:600;font-size:1.15rem;letter-spacing:-.01em;margin-bottom:clamp(36px,8vh,90px)}
+.hero h1+p{margin-top:1.4em;font-size:1.1em}
+.hero .btn{margin-top:1.7em;align-self:flex-start}
+.hero .note{margin-top:1.1em;font-size:.95rem;color:#f3d8c4;max-width:27em}
+.art{position:relative;height:105vw;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* Problem: the only chalky place on the page */
+.problem{background:var(--chalk)}
+.strip{height:clamp(190px,25vw,400px);width:100%}
+.problem .wrap{padding-block:clamp(48px,7vw,110px);display:grid;gap:var(--gap)}
+
+.solution{background:var(--t6)}
+.solution .wrap{padding-block:clamp(60px,9vw,140px);display:grid;gap:var(--gap)}
+.solution h2{margin-bottom:.65em}
+.specs{list-style:none;padding:0;margin-top:2.2em;border-top:2px solid var(--t0)}
+.specs li{padding:.7em 0;border-bottom:1px solid rgba(43,17,10,.45);font-weight:600;font-size:1.12em;line-height:1.35}
+.mirror{align-self:center;justify-self:center;width:min(100%,460px);aspect-ratio:3/4.3;border-radius:999px;background:linear-gradient(118deg,#f0cdb0 0 34%,#f8dfca 34% 43%,#f0cdb0 43% 48%,#f8dfca 48% 51%,#f0cdb0 51%);border:10px solid var(--t1);display:grid;place-items:center;text-align:center;padding:14%}
+.mirror p{font-size:1rem;line-height:1.45;font-weight:600}
+
+.benefit{display:grid}
+.benefit .txt{padding:clamp(48px,7vw,120px) var(--pad);align-self:center}
+.benefit h3{margin-bottom:.65em}
+.benefit .pic{height:62vw;overflow:hidden}
+.benefit .pic svg{width:100%;height:100%}
+.b1{background:#c98e64}
+.b2{background:var(--t3);color:var(--light)}
+.b3{background:var(--t2);color:var(--light)}
+
+.quotes{background:var(--t0);color:var(--light)}
+.quotes .wrap{padding-block:clamp(64px,9vw,150px)}
+.quotes h2{max-width:12em}
+.voices{margin-top:clamp(36px,5vw,76px);display:grid;gap:clamp(30px,4vw,56px)}
+.voices p{margin:0;max-width:33em;font-size:1.12em}
+
+.offer{background:var(--sun);overflow:hidden}
+.offer .wrap{display:grid;gap:36px;padding-block:clamp(60px,8vw,130px)}
+.offer h2{font-size:clamp(2.6rem,6.2vw,6.4rem);margin-bottom:.55em;letter-spacing:-.045em;line-height:.98}
+.offer p{font-size:1.1em}
+.code{display:inline-block;border:2px dashed var(--t0);border-radius:8px;padding:.05em .5em;letter-spacing:.04em}
+.offer .small{font-size:.9rem;margin-top:2.2em;padding-top:1.2em;border-top:1px solid var(--t0)}
+.offer-tube{justify-self:center;width:min(52vw,250px);color:var(--t0)}
+.offer-tube svg{width:100%;height:auto}
+
+.faq{background:var(--t7)}
+.faq .wrap{padding-block:clamp(56px,8vw,120px)}
+.qa{display:grid;gap:.6em;padding:clamp(24px,2.6vw,38px) 0;border-top:1px solid rgba(43,17,10,.5)}
+.qa:first-child{border-top:0}
+.qa h2{font-size:clamp(1.3rem,1.9vw,1.75rem);letter-spacing:-.018em;line-height:1.2}
+
+.final{display:grid;background:var(--t1);color:var(--light)}
+.final .txt{padding:clamp(56px,8vw,130px) var(--pad);align-self:center}
+.final h2{font-size:clamp(2.6rem,6vw,6.2rem);letter-spacing:-.045em;line-height:.98;margin-bottom:.55em}
+.final p{font-size:1.12em}
+.final .btn{margin-top:1.9em}
+.bare{height:46vw;display:flex}
+.bare i{flex:1}
+
+@media (min-width:760px){
+  .hero{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:clamp(640px,46vw,1200px)}
+  .hero-text{padding-block:34px 56px;padding-right:clamp(28px,4vw,72px)}
+  .brand{margin-bottom:auto;padding-bottom:48px}
+  .hero .note{margin-bottom:auto}
+  .art{height:auto}
+  .problem .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .solution .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .benefit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .benefit .pic{height:auto;min-height:clamp(400px,42vw,820px);position:relative}
+  .benefit .pic svg{position:absolute;inset:0}
+  .b2 .pic{order:2}
+  .voices p:nth-child(2){margin-left:18%}
+  .voices p:nth-child(3){margin-left:36%}
+  .offer .wrap{grid-template-columns:minmax(0,1fr) clamp(190px,24vw,350px);gap:var(--gap);align-items:center}
+  .offer-tube{width:100%;transform:rotate(9deg)}
+  .qa{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--gap)}
+  .final{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:clamp(560px,44vw,1100px)}
+  .bare{height:auto}
+}
+@media (max-width:480px){.btn{display:block;width:100%}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="brand">Solvéra Skin</p>
+    <h1>The sunscreen you won't see on your face</h1>
+    <p>Invisible Shield is a transparent <span class="nb">SPF 50</span> <span class="nb">PA++++</span> gel designed for Indian skin tones and hot, humid weather. <strong>No visible white cast. No greasy residue.</strong> Just light, broad-spectrum protection you can wear every day.</p>
+    <a class="btn" href="#">Buy Invisible Shield for ₹599</a>
+    <p class="note">The gel is transparent, so there is no white cast to blend away. One tube ships free.</p>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 720 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a clear tube of Invisible Shield and a swipe of transparent gel across five skin tones. Every tone shows through unchanged.">
+      <defs>
+        <path id="smear" d="M50 640C40 560 150 560 240 500S420 380 520 380S660 300 760 240V420C670 450 620 520 520 530S360 600 270 660S120 750 80 722C60 710 52 680 50 640Z"/>
+        <g id="streaks" fill="none" stroke-linecap="round">
+          <path d="M92 632C130 590 180 600 256 546S430 428 526 424S670 352 760 296"/>
+          <path d="M84 672C140 640 190 640 262 590S430 474 526 468S680 400 760 346"/>
+          <path d="M110 706C170 690 210 670 272 628S440 516 530 502S690 440 760 392"/>
+        </g>
+        <linearGradient id="gel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".2"/>
+          <stop offset=".4" stop-color="#fff" stop-opacity=".03"/>
+          <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity=".42"/>
+          <stop offset=".16" stop-color="#fff" stop-opacity=".08"/>
+          <stop offset=".8" stop-color="#fff" stop-opacity=".04"/>
+          <stop offset="1" stop-color="#fff" stop-opacity=".3"/>
+        </linearGradient>
+        <symbol id="tube" viewBox="0 0 220 560">
+          <path d="M12 6H208V34H12Z" fill="#fff" fill-opacity=".3" stroke="currentColor" stroke-width="2"/>
+          <path d="M30 8V32M50 8V32M70 8V32M90 8V32M110 8V32M130 8V32M150 8V32M170 8V32M190 8V32" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>
+          <path d="M12 34H208C207 190 198 330 184 452H36C22 330 13 190 12 34Z" fill="url(#glass)" stroke="currentColor" stroke-width="2"/>
+          <path d="M32 58C34 190 40 310 52 428" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/>
+          <path d="M42 452H178V536Q178 554 160 554H60Q42 554 42 536Z" fill="#ffbd17" stroke="currentColor" stroke-width="2"/>
+          <path d="M62 468V538M82 468V538M102 468V538M122 468V538M142 468V538M160 468V538" stroke="#7d4a00" stroke-opacity=".45" stroke-width="2"/>
+          <g fill="currentColor" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif">
+            <text x="114" y="120" font-size="17" font-weight="600">Solvéra Skin</text>
+            <text x="114" y="212" font-size="29" font-weight="600" letter-spacing="-.8">Invisible</text>
+            <text x="114" y="244" font-size="29" font-weight="600" letter-spacing="-.8">Shield</text>
+            <text x="114" y="318" font-size="21" font-weight="700">SPF 50</text>
+            <text x="114" y="344" font-size="21" font-weight="700">PA++++</text>
+            <text x="114" y="412" font-size="15" font-weight="600">50 ml</text>
+          </g>
+        </symbol>
+      </defs>
+      <path fill="#57291a" d="M0 0h146v900H0z"/>
+      <path fill="#77412a" d="M144 0h146v900H144z"/>
+      <path fill="#98593a" d="M288 0h146v900H288z"/>
+      <path fill="#b97c53" d="M432 0h146v900H432z"/>
+      <path fill="#dca67d" d="M576 0h144v900H576z"/>
+      <use href="#smear" fill="url(#gel)" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/>
+      <use href="#streaks" stroke="#fff" stroke-opacity=".28" stroke-width="4"/>
+      <path d="M78 606C120 574 180 572 250 520" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="7" stroke-linecap="round"/>
+      <path d="M520 400C590 388 640 340 690 306" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="7" stroke-linecap="round"/>
+      <use href="#tube" x="180" y="170" width="220" height="560" color="#fff"/>
+    </svg>
+  </div>
+</section>
+
+<section class="problem">
+  <svg class="strip" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: the same skin tones with an ordinary sunscreen smeared across them, leaving a chalky white cast.">
+    <path fill="#3d1a10" d="M0 0h146v320H0zM1296 0h144v320h-144z"/>
+    <path fill="#57291a" d="M144 0h146v320H144zM1152 0h146v320h-146z"/>
+    <path fill="#77412a" d="M288 0h146v320H288zM1008 0h146v320h-146z"/>
+    <path fill="#98593a" d="M432 0h146v320H432zM864 0h146v320H864z"/>
+    <path fill="#b97c53" d="M576 0h146v320H576zM720 0h146v320H720z"/>
+    <path fill="#e5e1e8" fill-opacity=".86" d="M-20 150C120 70 260 130 400 92S680 60 800 98S1080 60 1210 84S1380 60 1460 40V330H-20Z"/>
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".75">
+      <path stroke-width="9" d="M-20 190C130 120 270 170 410 134S690 106 800 140S1080 106 1210 128S1380 106 1460 88"/>
+      <path stroke-width="5" d="M60 212C200 170 300 200 430 172S680 150 790 178S1080 150 1300 158"/>
+    </g>
+    <g fill="none" stroke="#77412a" stroke-linecap="round" stroke-opacity=".28" stroke-width="4">
+      <path d="M20 160C140 108 270 148 404 114S640 88 720 100"/>
+      <path d="M760 158C880 172 1060 134 1220 146"/>
+      <path d="M240 230C380 226 480 206 640 200"/>
+    </g>
+    <path fill="#e5e1e8" d="M-20 262C200 226 420 262 640 240S1100 262 1460 224V330H-20Z"/>
+  </svg>
+  <div class="wrap">
+    <h2>You own a sunscreen. It's still on the shelf.</h2>
+    <div>
+      <p>It's 8:40 am and you're almost out of the door. You put on sunscreen, look in the mirror, and your face is a shade lighter than your neck. You rub it in. Now it's shiny as well, and it's already humid outside.</p>
+      <p>So tomorrow you skip it. The day after, too.</p>
+      <p>That isn't laziness. <strong>It's hard to keep up a habit you don't like wearing.</strong> But a sunscreen left on the shelf protects nothing, and you've already paid for it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="solution">
+  <div class="wrap">
+    <div>
+      <h2>Same mirror, same rush, no white cast</h2>
+      <p>Invisible Shield is a gel that goes on transparent. You apply it, check the mirror, and see your own skin tone. There's no greasy film to blot before you leave, and you can put makeup on over it.</p>
+      <p>We designed it around two things you deal with daily: <strong>Indian skin tones and hot, humid weather</strong>.</p>
+      <ul class="specs">
+        <li>Broad-spectrum SPF 50 PA++++</li>
+        <li>Transparent gel with no visible white cast</li>
+        <li>Lightweight, with no greasy residue</li>
+        <li>Sits comfortably under makeup</li>
+        <li>Fragrance-free</li>
+        <li>50 ml, made for daily use on the face</li>
+      </ul>
+    </div>
+    <div class="mirror"><p>Photo space: a person with a medium or deep skin tone checking their face in a bathroom mirror in morning daylight, gel already applied</p></div>
+  </div>
+</section>
+
+<section aria-label="Benefits">
+  <div class="benefit b1">
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 720 720" preserveAspectRatio="xMidYMid slice">
+        <path fill="#98593a" d="M0 0h720v720H0z"/>
+        <path fill="#77412a" fill-opacity=".5" d="M0 430C130 610 330 640 480 560C600 500 660 380 720 210V720H0Z"/>
+        <path fill="#98593a" d="M0 470C130 640 350 670 500 585C620 520 680 400 720 270V720H0Z"/>
+        <g transform="translate(0 -60)">
+          <use href="#smear" fill="url(#gel)" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/>
+          <use href="#streaks" stroke="#fff" stroke-opacity=".28" stroke-width="4"/>
+          <path d="M78 606C120 574 180 572 250 520" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <h3>Your face stays the colour it is</h3>
+      <p>White cast shows up most when a sunscreen isn't made with your skin tone in mind. This one is <strong>a transparent gel designed for Indian skin tones</strong>, and it leaves no visible white cast. Your face and neck still match.</p>
+    </div>
+  </div>
+
+  <div class="benefit b2">
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 720 720" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <symbol id="drop" viewBox="0 0 100 120" overflow="visible">
+            <path d="M50 6C78 6 94 30 94 62S76 114 50 114S6 94 6 62S22 6 50 6Z" fill="url(#gel)" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+            <path d="M24 56C24 40 30 28 42 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+            <path d="M72 88C68 94 62 98 56 100" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+          </symbol>
+        </defs>
+        <path fill="#b97c53" d="M0 0h720v720H0z"/>
+        <use href="#drop" x="90" y="110" width="150" height="180"/>
+        <use href="#drop" x="330" y="60" width="70" height="84"/>
+        <use href="#drop" x="470" y="130" width="110" height="132"/>
+        <use href="#drop" x="290" y="250" width="210" height="252"/>
+        <use href="#drop" x="110" y="390" width="90" height="108"/>
+        <use href="#drop" x="560" y="350" width="80" height="96"/>
+        <use href="#drop" x="190" y="540" width="120" height="144"/>
+        <use href="#drop" x="500" y="530" width="140" height="168"/>
+        <use href="#drop" x="395" y="560" width="50" height="60"/>
+        <use href="#drop" x="40" y="300" width="44" height="53"/>
+        <use href="#drop" x="620" y="60" width="54" height="65"/>
+        <use href="#drop" x="60" y="590" width="60" height="72"/>
+      </svg>
+    </div>
+    <div class="txt">
+      <h3>Light enough for a humid commute</h3>
+      <p>If your last sunscreen felt sticky before you reached the station, texture was the problem. Invisible Shield is <strong>a lightweight gel that leaves no greasy residue</strong>, designed for hot, humid weather like yours.</p>
+    </div>
+  </div>
+
+  <div class="benefit b3">
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 720 720" preserveAspectRatio="xMidYMid slice">
+        <path fill="#77412a" d="M0 0h720v720H0z"/>
+        <g transform="translate(0 -110)">
+          <use href="#smear" fill="url(#gel)" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/>
+          <use href="#streaks" stroke="#fff" stroke-opacity=".28" stroke-width="4"/>
+          <path d="M78 606C120 574 180 572 250 520" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <path fill="#98593a" d="M330 150C350 120 420 124 446 160C500 270 520 400 590 540C606 584 560 612 520 600C480 596 456 580 440 540C400 420 350 290 326 200C322 180 322 164 330 150Z"/>
+        <g fill="none" stroke="#b97c53" stroke-width="5" stroke-linecap="round" stroke-opacity=".75">
+          <path d="M362 170C390 290 440 420 484 556"/>
+          <path d="M394 164C424 280 476 410 520 562"/>
+          <path d="M424 178C452 290 500 410 554 548"/>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <h3>₹599 for a sunscreen you'll want to wear</h3>
+      <p>A cheaper tube you avoid isn't much of a saving. For ₹599 you get 50 ml of <span class="nb">SPF 50</span> <span class="nb">PA++++</span> that solves the usual reasons for skipping it: the cast, the grease and the trouble under makeup. <strong>One product, one step</strong>, whether you wear it alone or under foundation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quotes">
+  <div class="wrap">
+    <h2>Don't just take a new brand's word for it</h2>
+    <div class="voices">
+      <p><mark class="add">[ADD: quote from a customer with a medium or deep skin tone, with their city, on whether they saw any white cast in daylight]</mark></p>
+      <p><mark class="add">[ADD: quote from a daily commuter in a humid city such as Chennai or Mumbai, on how their face felt by the afternoon]</mark></p>
+      <p><mark class="add">[ADD: quote from a makeup wearer who was unsure about a new brand at ₹599, on how it sat under foundation and whether they would buy it again]</mark></p>
+    </div>
+  </div>
+</section>
+
+<section class="offer">
+  <div class="wrap">
+    <div>
+      <h2>One 50 ml tube, ₹599 at launch</h2>
+      <p>You get one 50 ml Invisible Shield <span class="nb">SPF 50</span> <span class="nb">PA++++</span> for <strong>₹599 instead of ₹799</strong>. Shipping is free, because the order is above ₹499.</p>
+      <p>First time buying from us? Enter <strong class="code">HELLOSUN10</strong> at checkout for an extra 10% off. That brings one tube to about ₹539.</p>
+      <p class="small">Launch price of ₹599 (25% off ₹799, rounded) is valid for seven days from launch. Free shipping on orders above ₹499. Code HELLOSUN10 gives an extra 10% off your first purchase, with no minimum purchase.</p>
+    </div>
+    <div class="offer-tube" aria-hidden="true"><svg viewBox="0 0 220 560"><use href="#tube" width="220" height="560"/></svg></div>
+  </div>
+</section>
+
+<section class="faq" aria-label="Frequently asked questions">
+  <div class="wrap">
+    <div class="qa">
+      <h2>Is it okay to wear every day?</h2>
+      <p>Yes, it's designed as a daily face sunscreen. It's a lightweight, fragrance-free gel, so it fits into a simple morning routine.</p>
+    </div>
+    <div class="qa">
+      <h2>What do SPF 50 and PA++++ actually mean?</h2>
+      <p>SPF tells you about protection from UVB rays, the main cause of sunburn. PA tells you about protection from UVA rays, which are linked to tanning and skin ageing, and ++++ is the highest PA grade. Broad-spectrum means the sunscreen covers both.</p>
+    </div>
+    <div class="qa">
+      <h2>How much do I use, and when do I reapply?</h2>
+      <p><mark class="add">[ADD: directions from the product label, including the amount for the face, how long before going out to apply it, and how often to reapply]</mark></p>
+    </div>
+    <div class="qa">
+      <h2>Will it suit oily, sensitive or acne-prone skin?</h2>
+      <p>It's fragrance-free and leaves no greasy residue. <mark class="add">[ADD: skin types it has been tested on, and any patch-test advice.]</mark> If you have a skin condition, check the ingredients with your dermatologist first.</p>
+    </div>
+    <div class="qa">
+      <h2>What's in it?</h2>
+      <p><mark class="add">[ADD: full ingredient list, including the UV filters]</mark></p>
+    </div>
+    <div class="qa">
+      <h2>When will it reach me, and can I pay cash on delivery?</h2>
+      <p><mark class="add">[ADD: delivery times for major cities and elsewhere, and accepted payment methods including whether COD is available]</mark></p>
+    </div>
+    <div class="qa">
+      <h2>What if it doesn't work for me?</h2>
+      <p><mark class="add">[ADD: returns and refund policy, including opened tubes, and how to contact support]</mark></p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="bare" aria-hidden="true">
+    <i style="background:#dca67d"></i><i style="background:#b97c53"></i><i style="background:#98593a"></i><i style="background:#77412a"></i><i style="background:#57291a"></i>
+  </div>
+  <div class="txt">
+    <h2>Tomorrow, <span class="nb">8:40 am</span></h2>
+    <p>You put on your sunscreen and look in the mirror. <strong>It's just your face.</strong> No pale patch at the jaw, nothing greasy to wipe off. You pick up your keys and go.</p>
+    <a class="btn" href="#">Buy my tube for ₹599</a>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

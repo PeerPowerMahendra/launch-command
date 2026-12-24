@@ -1,0 +1,209 @@
+{
+  "inputs": {},
+  "versions": {
+    "doubts": {
+      "output": {
+        "emails": [
+          {
+            "id": "teaser",
+            "subjects": [
+              "What's stopping you wearing sunscreen daily?",
+              "SPF 50 without the pale face",
+              "The tube at the back of your shelf"
+            ],
+            "previewText": "If it's the white cast, we've been working on that.",
+            "body": "Hi {{First_Name}},\n\nYou probably own a sunscreen already. It's just not the thing you reach for at 8:30 in the morning.\n\nIf that's because it turns your face a shade lighter than your neck, you're the person we made this for.\n\nInvisible Shield is a transparent gel with broad-spectrum SPF 50 PA++++, designed for Indian skin tones. It leaves no visible white cast, so there's nothing to rub in twice.\n\nIt isn't on sale yet. It launches on 13 January.\n\nUntil then, tell us one thing: what made you stop using your last sunscreen? Reply to this email. We'll answer the common ones before launch day.\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "See what's coming"
+          },
+          {
+            "id": "preview",
+            "subjects": [
+              "Will it feel sticky by the time you reach work?",
+              "No greasy residue on humid days",
+              "The other reason people skip SPF"
+            ],
+            "previewText": "A look at the texture, before it goes on sale.",
+            "body": "Hi {{First_Name}},\n\nWhite cast is one reason people give up on sunscreen. The other shows up an hour later, when your face feels like it's wearing something.\n\nInvisible Shield is a lightweight gel, designed for hot, humid weather. It leaves no greasy residue, and it's fragrance-free.\n\nYou should be able to see that before you spend money on it:\n\n[ADD: a short clip or photos of the gel being applied, in daylight]\n\nIt goes on sale on 13 January at ₹599 for 50 ml. We'll write to you that morning.\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "Look at the texture"
+          },
+          {
+            "id": "announcement",
+            "subjects": [
+              "Ready to try a sunscreen you can't see?",
+              "Invisible Shield is here, at ₹599",
+              "No white cast. Check it in your own mirror."
+            ],
+            "previewText": "On sale today, at ₹599 instead of ₹799 for launch week.",
+            "body": "Hi {{First_Name}},\n\nYou can buy Invisible Shield from today.\n\nHere's the test we'd like you to give it. Put it on tomorrow morning, then look at your jaw and hairline, where white cast usually shows. It's a transparent gel with no visible white cast, so you should see your own skin.\n\nWhat you get: 50 ml of broad-spectrum SPF 50 PA++++ for ₹599 instead of ₹799. That price lasts for seven days from today.\n\nShipping is free on orders above ₹499. If it's your first order, HELLOSUN10 takes an extra 10% off.\n\nIf your current sunscreen already suits you, keep using it. If it's sitting unused, this is a good week to replace it.\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "Buy Invisible Shield"
+          },
+          {
+            "id": "deep-dive",
+            "subjects": [
+              "Why trust a sunscreen from a new brand?",
+              "Will it sit well under your makeup?",
+              "Three fair questions about Invisible Shield"
+            ],
+            "previewText": "You asked good questions. Here are straight answers.",
+            "body": "Hi {{First_Name}},\n\nBefore you put a new brand on your face, you should be able to ask it a few things.\n\n\"Why should I trust you?\" Please don't, until you've seen this:\n[ADD: SPF 50 and PA++++ test report]\n[ADD: a real customer's experience, with their skin tone and city, used with permission]\n\n\"Can I wear it under makeup?\" Yes. It sits comfortably underneath, so apply it before your base.\n\n\"Is it worth ₹599?\" Only if you'll use it. A cheaper tube you avoid isn't much of a saving. This one is made to fix the reasons people stop: the cast, the grease and the trouble under makeup.\n\nIf your question isn't here, reply and ask it.\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "Read more about it"
+          },
+          {
+            "id": "urgency",
+            "subjects": [
+              "Still deciding on Invisible Shield?",
+              "Last day at ₹599",
+              "Before the price goes back up"
+            ],
+            "previewText": "The launch price ends today. Here's a quick way to decide.",
+            "body": "Hi {{First_Name}},\n\nThe launch price ends today. Until [ADD: offer end time], Invisible Shield is ₹599. After that it goes back to ₹799.\n\nA quick way to decide: think of the last five mornings. If you wore sunscreen on all of them, you don't need us. If you skipped a few because of how it looks or feels, that's what this gel is for.\n\nIt's transparent, lightweight and fragrance-free, with SPF 50 PA++++.\n\nShipping is free on orders above ₹499, and HELLOSUN10 gives an extra 10% off a first purchase.\n\nNot sure about your skin type? Reply before you order and we'll help.\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "Get it for ₹599"
+          }
+        ],
+        "weakSpots": [
+          "The fourth email asks for trust and then shows a gap. Add the test report and a real customer's experience, or move that email until you have them.",
+          "The last email says the price goes back to ₹799. Send it only if that is true, and add the exact end time.",
+          "The second email needs a real clip or photos. Without them, it repeats the first one.",
+          "Check that HELLOSUN10 works on the ₹599 price before the third email goes out.",
+          "Several emails invite replies, so someone has to read that inbox every day during launch week."
+        ]
+      }
+    },
+    "edited": {
+      "output": {
+        "emails": [
+          {
+            "id": "teaser",
+            "subjects": [
+              "Do you skip sunscreen on most days?",
+              "A clear SPF 50 gel, coming 13 January",
+              "Why sunscreen ends up at the back of a shelf"
+            ],
+            "previewText": "It's rarely laziness. Usually it's the white cast.",
+            "body": "Hi {{First_Name}},\n\nBe honest: how many days last week did you wear sunscreen?\n\nIf it's fewer than you'd like, the usual reasons are a white cast, a sticky face, or makeup that won't sit right.\n\nWe made Invisible Shield around those three problems:\n\n- It's a transparent gel, with no visible white cast on Indian skin tones.\n- It's lightweight, with no greasy residue in humid weather.\n- It sits comfortably under makeup.\n\nIt launches on 13 January, so you can't buy it yet. We'll show you more before then.\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "See the gel"
+          },
+          {
+            "id": "preview",
+            "subjects": [
+              "Want to see it before you can buy it?",
+              "SPF 50 PA++++, in plain words",
+              "What's on our label, explained"
+            ],
+            "previewText": "What the numbers mean, and what the gel looks like on skin.",
+            "body": "Hi {{First_Name}},\n\nInvisible Shield goes on sale on 13 January. Here's what to know before then.\n\nWhat the label means: SPF 50 is about UVB rays, the ones that burn. PA++++ is about UVA rays. Broad-spectrum means it covers both.\n\nWhat it looks like on skin: [ADD: unretouched daylight photos on several Indian skin tones]\n\nWhat it costs: ₹599 for 50 ml in launch week. The original price is ₹799.\n\nIt's also fragrance-free.\n\nOne question for you: which matters more, how it looks or how it feels? Reply with one word, and we'll cover that first.\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "See it on skin"
+          },
+          {
+            "id": "announcement",
+            "subjects": [
+              "Looking for a sunscreen with no white cast?",
+              "Invisible Shield is on sale: ₹599",
+              "It's here, and you can barely tell"
+            ],
+            "previewText": "₹599 instead of ₹799 for seven days.",
+            "body": "Hi {{First_Name}},\n\nInvisible Shield is on sale now.\n\nThe product: a 50 ml transparent gel, broad-spectrum SPF 50 PA++++, fragrance-free. No visible white cast, no greasy residue.\n\nThe launch offer:\n\n- ₹599 instead of ₹799, for seven days from today\n- An extra 10% off your first purchase with HELLOSUN10\n- Free shipping on orders above ₹499, so one pack ships free\n\nDelivery takes [ADD: delivery time by city].\n\nIt's a good fit if you own a sunscreen you don't enjoy wearing. If you have a skin condition, check the ingredient list first: [ADD: link to ingredients].\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "Shop Invisible Shield"
+          },
+          {
+            "id": "deep-dive",
+            "subjects": [
+              "Which sunscreen problem is yours?",
+              "White cast, oil or makeup: one gel for all three",
+              "Find your reason in ten seconds"
+            ],
+            "previewText": "Pick the line that sounds like you.",
+            "body": "Hi {{First_Name}},\n\nFind the line that sounds like you.\n\n\"My face looks grey in photos.\" Invisible Shield goes on transparent and leaves no visible white cast.\n\n\"I'm oily by the time I reach work.\" It's a lightweight gel with no greasy residue, designed for hot, humid weather.\n\n\"My foundation slides around.\" It sits comfortably under makeup. Put it on first.\n\n\"I've never heard of you.\" Fair. See the results for yourself: [ADD: link to test report and daylight photos].\n\nIf none of those is you, you may not need to change your sunscreen.\n\nIf one is, the launch price is ₹599 until [ADD: offer end date].\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "See if it suits me"
+          },
+          {
+            "id": "urgency",
+            "subjects": [
+              "Do you still want it at ₹599?",
+              "The launch price ends today",
+              "One email, then we'll leave you alone"
+            ],
+            "previewText": "After today, Invisible Shield costs ₹799.",
+            "body": "Hi {{First_Name}},\n\nThis is the last day of the launch offer.\n\n- Today: ₹599, until [ADD: offer end time]\n- Tomorrow: ₹799\n\nHELLOSUN10 still takes an extra 10% off a first purchase, and shipping is free on orders above ₹499.\n\nYou're buying 50 ml of clear, fragrance-free SPF 50 PA++++ gel. No visible white cast, no greasy residue, and it's comfortable under makeup.\n\nIf something is holding you back, reply and tell us. A person will answer: [ADD: reply hours].\n\nThis is our last email about the launch.\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "Order at ₹599"
+          }
+        ],
+        "weakSpots": [
+          "Four emails have gaps for photos, delivery times, ingredients or end dates. Fill those first, because buyers look for them.",
+          "The last email promises it is the last one about the launch. Keep that promise.",
+          "The last email says the price is ₹799 tomorrow. Send it only if that is true.",
+          "The fourth email tells some readers they may not need the product. That builds trust, but check you are happy with it.",
+          "Confirm that HELLOSUN10 works on top of ₹599."
+        ]
+      }
+    },
+    "classic": {
+      "output": {
+        "emails": [
+          {
+            "id": "teaser",
+            "subjects": [
+              "Why is your sunscreen still in the drawer?",
+              "A sunscreen made for Indian skin and humid days",
+              "We made something you won't be able to see"
+            ],
+            "previewText": "White cast, sticky skin, patchy makeup. We've been working on all three.",
+            "body": "Hi {{First_Name}},\n\nMost of us own a sunscreen. Most of us also skip it.\n\nMaybe it leaves a pale layer that never quite rubs in. Maybe your face feels sticky before you've even left the house. Or maybe your makeup slides around on top of it.\n\nNone of that means you don't care about your skin. It means the sunscreen isn't comfortable enough to wear every day.\n\nSo we made one that is. Invisible Shield is a transparent, fragrance-free gel with broad-spectrum SPF 50 PA++++, designed for Indian skin tones and hot, humid weather.\n\nIt launches on 13 January. You can't buy it yet, but we'd love to hear from you before then.\n\nWhat puts you off wearing sunscreen? Hit reply and tell us.\n\nSee you soon,\nThe Solvéra Skin team",
+            "cta": "See What's Coming"
+          },
+          {
+            "id": "preview",
+            "subjects": [
+              "Want a first look at Invisible Shield?",
+              "How it goes on clear, step by step",
+              "A first look at a sunscreen you can't see"
+            ],
+            "previewText": "What the gel looks like on skin, and what SPF 50 PA++++ means.",
+            "body": "Hi {{First_Name}},\n\nYou shouldn't have to take our word for \"no visible white cast\". So here is what happens when you put Invisible Shield on.\n\nIt starts clear. It's a transparent gel, not a white cream, so there's no pale layer to rub away.\n\n[ADD: unretouched photos or a short clip on several Indian skin tones]\n\nIt feels light. There's no greasy residue, which matters most on the days when the air already feels heavy.\n\nIt works under makeup. Let it settle, then carry on with your usual routine.\n\nAnd the label, in plain words: SPF tells you about protection from UVB rays, the ones that burn. PA tells you about UVA rays, which reach deeper into skin. Invisible Shield is SPF 50 and PA++++, so it covers both.\n\nIt goes on sale on 13 January at a launch price of ₹599 for 50 ml. We'll email you that morning.\n\nSee you soon,\nThe Solvéra Skin team",
+            "cta": "Take a Closer Look"
+          },
+          {
+            "id": "announcement",
+            "subjects": [
+              "Ready for a sunscreen you'll actually wear?",
+              "It's here: SPF 50 with no visible white cast",
+              "The clear one is finally here"
+            ],
+            "previewText": "Invisible Shield is on sale today, at ₹599 instead of ₹799 for launch week.",
+            "body": "Hi {{First_Name}},\n\nInvisible Shield is here.\n\nIt's a lightweight, fragrance-free gel with broad-spectrum SPF 50 PA++++, and it's made for the reasons people skip sunscreen.\n\nWill it leave a white cast? It goes on transparent, with no visible white cast on Indian skin tones.\n\nWill my face feel oily? It leaves no greasy residue, even in humid weather.\n\nCan I wear it under makeup? Yes. It sits comfortably underneath.\n\nHere's the launch offer:\n\n- ₹599 instead of ₹799 for seven days from today\n- An extra 10% off your first purchase with code HELLOSUN10, with no minimum purchase\n- Free shipping on orders above ₹499\n\nIf there's a half-used sunscreen in your drawer that you never reach for, this is a good week to replace it.\n\nWith thanks,\nThe Solvéra Skin team",
+            "cta": "Shop Now"
+          },
+          {
+            "id": "deep-dive",
+            "subjects": [
+              "What makes a sunscreen easy to wear every day?",
+              "Clear, light and comfortable in the heat",
+              "The sunscreen test that happens at 2 pm"
+            ],
+            "previewText": "Three common complaints, and what we did about each one.",
+            "body": "Hi {{First_Name}},\n\nA sunscreen can look great on paper and still end up at the back of a shelf. What matters is whether you'll put it on tomorrow, and the day after.\n\nSo we started with the complaints.\n\n\"It makes me look pale.\" Invisible Shield is a transparent gel. There's no visible white cast to blend in or hide.\n\n\"It feels sticky by lunchtime.\" The gel is lightweight and leaves no greasy residue. It was designed for hot, humid weather, not for a cool, dry one.\n\n\"It ruins my makeup.\" It sits comfortably underneath, so you don't have to choose between the two.\n\nYou might also be asking why you should trust a new brand. That's fair. Here is what we can show you:\n\n[ADD: test report or certificate for SPF 50 PA++++]\n[ADD: a real customer quote, used with permission]\n\nThe launch price is still ₹599 for 50 ml, down from ₹799, for seven days from our launch on 13 January.\n\nTake care,\nThe Solvéra Skin team",
+            "cta": "Discover Your Everyday SPF"
+          },
+          {
+            "id": "urgency",
+            "subjects": [
+              "Still thinking about it?",
+              "Last day to get Invisible Shield for ₹599",
+              "Tomorrow, the price changes"
+            ],
+            "previewText": "The seven-day launch offer ends today.",
+            "body": "Hi {{First_Name}},\n\nA quick one: today is the last day of our launch offer.\n\nInvisible Shield is ₹599 instead of ₹799 until [ADD: offer end time]. If it's your first purchase, code HELLOSUN10 takes off an extra 10%. Shipping is free on orders above ₹499.\n\nIn case you missed the earlier emails, it's a clear, fragrance-free SPF 50 PA++++ gel with no visible white cast and no greasy residue. It's made for Indian skin tones and humid days, and it sits comfortably under makeup.\n\nIf you're not sure it's right for you, reply with your question before you order. We'd rather answer it now than have you guess.\n\nThanks for reading,\nThe Solvéra Skin team",
+            "cta": "Shop Now"
+          }
+        ],
+        "weakSpots": [
+          "You have no proof yet. Emails 2 and 4 lean on photos, a test report and a real quote. If you can't fill those gaps, cut the lines around them, because an empty trust section is worse than none.",
+          "The offer end time is missing. Seven days from 13 January could end on the night of the 19th or the morning of the 20th. Decide which one and use the same time on the website.",
+          "\"Tomorrow, the price changes\" is only true if the price really goes back to ₹799. If you plan to extend the offer, use another subject line.",
+          "Say whether HELLOSUN10 works on top of ₹599. Buyers will try it at checkout, and a refused code loses the sale.",
+          "Teasers go out seven days before launch. That is a short time to build interest if your email list is small, so plan another way to bring in sign-ups."
+        ]
+      }
+    }
+  }
+}

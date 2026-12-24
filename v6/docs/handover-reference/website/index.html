@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Command website</title>
+<meta name="claude:search" content="A clickable preview of the website for Launch Command, a tool that turns one campaign brief into ads, emails and landing pages. It has home, what we offer, about, contact, sign in, create account and forgot password pages. The account and contact forms are designs and send nothing. White, calm, Notion-like look with sunlit orange product pictures.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="note">Website preview. Sign in and contact are designs for now, and yellow spots are for you to fill in.</p>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#1f1e1c"/><path d="M7 5.5v11h8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Launch Command</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="#home">Home</a><a href="#offer">What we offer</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#sign-in">Sign in</a><a class="btn" href="#create-account">Create account</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div data-view="home" data-title="Home">
+  <section class="hero">
+    <div class="say">
+      <h1>Write one brief. Get your whole launch campaign.</h1>
+      <p class="lead">Launch Command turns the facts about your product into Meta ads, Google ads, emails and a landing page that all say the same thing.</p>
+      <div class="brief">
+        <div><label for="d-name">Your product</label><input id="d-name" maxlength="60" value="Invisible Shield Sunscreen"></div>
+        <div><label for="d-edge">What makes it different</label><textarea id="d-edge" rows="2" maxlength="160">A transparent SPF 50 gel with no visible white cast and no greasy residue.</textarea></div>
+      </div>
+      <p class="small" style="margin-top:12px">Change the words and watch the drafts change. The pictures show a sample product.</p>
+      <div class="acts"><a class="btn" href="#create-account">Create account</a><a class="btn line" href="#offer">See what you get</a></div>
+    </div>
+    <div class="stage"><div class="scene" role="group" aria-label="Draft landing page, Meta ad, Google ad and email">
+      <div class="pc web"><div class="chrome"><i></i><i></i><i></i><span>Your landing page</span></div><div class="pic"><img src="img/wide.jpg" alt="Sample sunscreen tube in window light"><div class="t"><b data-t="name"></b><p data-t="edge"></p><span class="buy">Buy now</span></div></div></div>
+      <div class="pc phone ad"><div class="who"><i></i><div><b data-t="name"></b><small>Sponsored</small></div></div><p data-t="edge"></p><img src="img/hook.jpg" alt="Sample sunscreen tube beside a smear of clear gel"><div class="cta"><b data-t="name"></b><span>Shop now</span></div></div>
+      <div class="pc ggl"><small>Sponsored, Google Search</small><b data-t="name"></b><p data-t="edge"></p></div>
+      <div class="pc eml"><img src="img/story.jpg" alt=""><div><small>Email</small><b><span data-t="name"></span> is here</b><p data-t="edge"></p></div></div>
+    </div></div>
+  </section>
+
+  <section class="band"><div class="wrap">
+    <h2>From brief to campaign in three steps</h2>
+    <ol class="steps">
+      <li><h3>Fill in one brief</h3><p>Your product, price, offer, buyer, tone, launch date and promotion date. You write it once, and every page uses it.</p></li>
+      <li><h3>Press Generate</h3><p>Claude, an AI made by Anthropic, writes the strategy, ads, email plan and social ideas. Full emails and landing pages have their own pages.</p></li>
+      <li><h3>Pick, edit and copy</h3><p>Compare versions, change any line, and ask for new ones when none feels right. Then use the copy wherever you run your campaign.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="band soft"><div class="wrap">
+    <h2>Three Meta ads, each with its own reason to buy</h2>
+    <p class="lead">People buy the same product for different reasons, so every campaign starts with three angles to test.</p>
+    <div class="ads" id="ads" tabindex="0" role="group" aria-label="Three sample ads"></div>
+    <p class="small" style="margin-top:22px">Sample copy for a sample product.</p>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>It checks the copy before you use it</h2>
+    <div class="checks">
+      <div id="counter"><h3>Google headlines that fit</h3><p>Google rejects headlines over 30 characters. Launch Command counts every one. Try yours:</p>
+        <input class="count" id="d-head" aria-label="Google headline" maxlength="80" value="Sunscreen Without White Cast"><div class="meter"><i></i></div><p class="verdict" role="status"></p>
+        <button class="link" id="long">Try one that is too long</button></div>
+      <div><h3>No made-up reviews</h3><p>If you haven't given a customer review, your landing page leaves a marked space for a real one. Numbers that aren't in your brief are flagged so you can check them.</p>
+        <div class="quote"><span class="gap">Add: a real review from someone who wears it every day</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="close"><div class="wrap"><div class="txt"><h2>Start with the product you're launching next</h2><p class="lead">All you need is what it does, who it's for and when it goes on sale.</p><div class="acts"><a class="btn" href="#create-account">Create account</a></div></div><img src="img/offer.jpg" alt="Sample sunscreen tube on an orange stand"></div></section>
+</div>
+
+<!-- WHAT WE OFFER -->
+<div data-view="offer" data-title="What we offer" hidden>
+  <section class="pagehead"><div class="wrap"><h1>Three tools that work from the same brief</h1><p class="lead">Plan the campaign, write the emails, then build the landing page. Your product, buyer, message and tone carry through all three.</p></div></section>
+
+  <section class="band peach"><div class="wrap two">
+    <div><h2>Campaign Workspace</h2><p class="lead">The whole launch on one page, ready to edit.</p>
+      <ul class="list"><li><b>Strategy and buyer:</b> who to speak to, what to say and what to measure</li><li><b>Meta ads:</b> three ads with a hook, a story and an offer</li><li><b>Google ads:</b> 15 headlines and 4 descriptions, checked for length</li><li><b>Email plan and social ideas</b> for the same launch</li><li><b>Launch board</b> to track what is left to do</li><li><b>Weak spots:</b> what could hold the campaign back, said directly</li></ul></div>
+    <div class="sheet"><h3>Invisible Shield, sample brief</h3><dl>
+      <div><dt>Price</dt><dd>₹599</dd></div><div><dt>Offer</dt><dd>25% off for seven days from launch</dd></div><div><dt>Problem it solves</dt><dd>Many sunscreens leave a white cast on Indian skin tones and feel sticky in humid weather.</dd></div><div><dt>What makes it different</dt><dd>A transparent, fragrance-free SPF 50 PA++++ gel.</dd></div><div><dt>What might stop them buying</dt><dd>Will it leave a white cast? Will my face feel oily?</dd></div><div><dt>Proof you can back up</dt><dd><span class="gap">Empty, so the copy can only make promises</span></dd></div></dl></div>
+  </div></section>
+
+  <section class="band"><div class="wrap two flip">
+    <div class="sheet"><div class="dates"><label class="field">Promotion starts<input type="date" id="d-promo"></label><label class="field">Product launches<input type="date" id="d-launch"></label></div><ol class="plan" id="plan" aria-live="polite"></ol></div>
+    <div><h2>Email Generator</h2><p class="lead">Full emails in three writing styles, side by side. For a launch, your two dates set the send dates. Change them here to see the plan move.</p>
+      <ul class="list"><li><b>Eight kinds of email:</b> product launch, welcome, educational, showed interest, abandoned cart, promotion, win back and newsletter</li><li><b>Three subject lines</b> for every email, plus preview text and a button</li><li><b>Three styles:</b> answers buyer doubts, sharp and edited, or classic</li></ul></div>
+  </div></section>
+
+  <section class="band soft"><div class="wrap two">
+    <div><h2>Landing Page Generator</h2><p class="lead">Three finished pages to compare, from one press of Generate.</p>
+      <ul class="list"><li><b>Three looks:</b> two with pictures and one plain</li><li><b>Your own photos</b> can replace the drawn pictures</li><li><b>Edit any line,</b> and check it on a phone before you use it</li><li><b>Download the page</b> as one file to put on your own website</li></ul></div>
+    <div><div class="seg" id="looks" role="group" aria-label="Landing page look"><button aria-pressed="true" data-look="bold">Bold and immersive</button><button aria-pressed="false" data-look="bright">Bright and illustrated</button><button aria-pressed="false" data-look="plainp">Plain</button></div><div class="shot"><div class="chrome" style="font-size:11px"><i></i><i></i><i></i><span>Sample landing page</span></div><div id="look"></div></div></div>
+  </div></section>
+
+  <section class="band"><div class="wrap"><h2>What comes next</h2><div class="soon">
+    <div><span class="tag">Coming soon</span><h3>Organic social page</h3><p>Content themes, a 30-day calendar, and captions written from the same brief.</p></div>
+    <div><span class="tag">Idea, not started</span><h3>Google Ads planner</h3><p>Keyword planning that feeds your search ads, with help on bidding and audiences.</p></div></div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap two top0"><h2>Good to know before you start</h2><div>
+    <details open><summary>Does it send emails or publish ads?</summary><p>No. You copy the emails and ads into the tools you already use, and download the landing page as a file.</p></details>
+    <details><summary>Can I use the copy exactly as it comes?</summary><p>Read it first. The checks catch long headlines, numbers that aren't in your brief and some risky phrases, but a person still has to confirm every claim.</p></details>
+    <details><summary>Can I get different versions?</summary><p>Yes. Ads, emails and landing pages each have a button for new ones, and you can say what should be different.</p></details>
+    <details><summary>What does it cost?</summary><p><span class="gap">To fill in: pricing hasn't been decided yet.</span></p></details>
+  </div></div></section>
+  <section class="close"><div class="wrap"><div class="txt"><h2>Bring one product and its launch date</h2><div class="acts"><a class="btn" href="#create-account">Create account</a><a class="btn line" href="#contact">Ask a question</a></div></div><img src="img/offer.jpg" alt="Sample sunscreen tube on an orange stand"></div></section>
+</div>
+
+<!-- ABOUT -->
+<div data-view="about" data-title="About" hidden>
+  <section class="pagehead"><div class="wrap"><h1>Launch Command keeps a launch saying one thing</h1><p class="lead">A launch needs ads, emails and a landing page. When each one is written separately, the message drifts. Launch Command starts them all from the same brief.</p></div></section>
+  <img class="wide" src="img/wide.jpg" alt="Sample sunscreen tube in window light">
+  <section class="band"><div class="wrap two top0"><h2>Why we built it</h2><div class="story">
+    <p>Planning a paid campaign with an AI chat usually means one prompt for the audience, another for Meta ads, another for Google ads, then more for the emails and the landing page.</p>
+    <p>Each prompt is written fresh, so nothing makes sure the buyer in your ads is the same buyer in your emails. Writing the prompts isn't the real problem. The problem is that no single strategy runs through all of them.</p>
+    <p>So we replaced the separate prompts with one form. You describe the product once. The instructions for the AI are already built in, and one buyer and one message carry through every ad, email and page.</p>
+  </div></div></section>
+  <section class="band soft"><div class="wrap two top0"><h2>Who it's for</h2><div class="story">
+    <p>Digital marketers planning a launch or a paid campaign who want the full picture before they work on any one channel.</p>
+    <p>Some days you only need one part of it. Go straight to the emails or the landing page, and your brief is already there.</p>
+  </div></div></section>
+  <section class="band"><div class="wrap two top0"><h2>Who is behind it</h2>
+    <div class="fill"><b>To fill in</b><p>Your name, what you do, and a photo if you'd like one here.</p></div>
+  </div></section>
+  <section class="band peach"><div class="wrap"><h2>What we hold on to</h2><div class="belief">
+    <div><h3>Real proof or a blank space</h3><p>We don't write fake reviews or results. Where proof is missing, you see a space to fill.</p></div>
+    <div><h3>You make the choice</h3><p>You see more than one version, and every line stays yours to change.</p></div>
+    <div><h3>Honest about weak spots</h3><p>If your offer is unclear or you sound like your competitors, the tool tells you.</p></div>
+    <div><h3>Limits are counted, not guessed</h3><p>The AI is asked to keep headlines short. Then ordinary code counts the characters to make sure.</p></div>
+  </div></div></section>
+  <section class="band"><div class="wrap two"><h2>See what it makes from a single brief</h2><div class="acts" style="margin:0"><a class="btn" href="#offer">What we offer</a><a class="btn line" href="#contact">Contact us</a></div></div></section>
+</div>
+
+<!-- CONTACT -->
+<div data-view="contact" data-title="Contact" hidden>
+  <section class="band"><div class="wrap two top0"><div><h1>Ask us anything about Launch Command</h1><p class="lead">Tell us what you're launching and where you're stuck.</p><p style="margin-top:28px"><span class="gap">To fill in: your contact email</span></p></div>
+    <form class="form" id="f-contact" novalidate>
+      <label class="field">Your name<input id="c-name" autocomplete="name" required></label>
+      <label class="field">Email<input id="c-email" type="email" autocomplete="email" required></label>
+      <label class="field">Message<textarea id="c-text" rows="5" required></textarea></label>
+      <button class="btn">Send message</button><p class="msg" role="status" hidden>Your message was not sent. This form is a design for now, and it will work once there is an email address for it to reach.</p>
+    </form></div></section>
+</div>
+
+<!-- ACCOUNT PAGES. Designs only: password boxes hold sample dots, can't be typed in, and nothing is saved or sent. -->
+<div data-view="sign-in" data-title="Sign in" hidden><div class="acct"><div class="in"><h1>Welcome back</h1><p class="mut">Sign in to open your campaigns.</p>
+  <form class="form" id="f-in" novalidate autocomplete="off"><label class="field">Email<input id="i-email" type="email" required></label>
+  <div class="pw"><label class="field">Password<input id="i-password" type="password" value="sample-only" readonly autocomplete="off"></label><button type="button" data-show="i-password">Show</button></div>
+  <button class="btn">Sign in</button><div class="between"><a href="#forgot-password">Forgot password?</a></div><p class="msg" role="status" hidden>You'd now be in your workspace. Accounts aren't switched on yet, so nothing was checked or saved. <a href="https://claude.ai/artifact/Jd9MipGEDCpWgFy8ScucXw#play-Main" target="_blank" rel="noopener">Open the workspace preview</a></p></form>
+  <p>New here? <a href="#create-account">Create an account</a></p></div><div class="art" style="background-image:url(img/wide.jpg);background-position:78% 50%"></div></div></div>
+
+<div data-view="create-account" data-title="Create account" hidden><div class="acct"><div class="in"><h1>Create your account</h1><p class="mut">Then start your first brief.</p>
+  <form class="form" id="f-up" novalidate autocomplete="off"><label class="field">Your name<input id="u-name" required></label><label class="field">Email<input id="u-email" type="email" required></label>
+  <div class="pw"><label class="field">Password<input id="u-password" type="password" value="sample-only" readonly autocomplete="off"></label><button type="button" data-show="u-password">Show</button></div>
+  <button class="btn">Create account</button><p class="msg" role="status" hidden>You'd now start your first brief. Accounts aren't switched on yet, so no account was made and nothing was saved. <a href="https://claude.ai/artifact/Jd9MipGEDCpWgFy8ScucXw#play-Main" target="_blank" rel="noopener">Open the workspace preview</a></p></form>
+  <p>Already have an account? <a href="#sign-in">Sign in</a></p></div><div class="art" style="background-image:url(img/offer.jpg);background-position:80% 60%"></div></div></div>
+
+<div data-view="forgot-password" data-title="Forgot password" hidden><div class="acct"><div class="in"><h1>Reset your password</h1><p class="mut">Enter your email and we'll send you a link to choose a new one.</p>
+  <form class="form" id="f-forgot" novalidate autocomplete="off"><label class="field">Email<input id="r-email" type="email" required></label><button class="btn">Send reset link</button><p class="msg" role="status" hidden>You'd now see "Check your email". Accounts aren't switched on yet, so no email was sent.</p></form>
+  <p><a href="#sign-in">Back to sign in</a></p></div><div class="art" style="background-image:url(img/hook.jpg);background-position:70% 50%"></div></div></div>
+</main>
+
+<footer><div class="band"><div class="wrap">
+  <div><b>Launch Command</b><p>One campaign brief for your ads, emails and landing pages.</p></div>
+  <div><b>Product</b><ul><li><a href="#home">Home</a></li><li><a href="#offer">What we offer</a></li></ul></div>
+  <div><b>Company</b><ul><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><b>Account</b><ul><li><a href="#sign-in">Sign in</a></li><li><a href="#create-account">Create account</a></li><li><a href="#forgot-password">Forgot password</a></li></ul></div>
+</div></div></footer>
+<script src="site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

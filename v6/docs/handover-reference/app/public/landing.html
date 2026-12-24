@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing pages · Launch Command</title>
+<link rel="icon" href="/img/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app p-landing">
+  <aside class="side">
+    <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#1f1e1c"/><path d="M7 5.5v11h8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Launch Command</a>
+    <nav class="pages" aria-label="Pages">
+      <a href="/" data-page="campaign">Campaign</a>
+      <a href="/emails" data-page="emails">Emails</a>
+      <a href="/landing" data-page="landing" aria-current="page">Landing pages</a>
+    </nav>
+  </aside>
+
+  <section class="doc" aria-label="About the page">
+    <form id="landing-form" novalidate>
+      <div class="scroll">
+      <section id="shared-brief" aria-label="Your brief"></section>
+      <div class="doc-top"><h1>Landing page</h1><button type="button" id="example">See an example</button></div>
+      <label class="blk"><span>Goal of the page *</span><input name="goal" list="goals" maxlength="300" placeholder="Pick one or write your own"></label>
+      <datalist id="goals">
+        <option value="Buy the product"><option value="Sign up for a free trial"><option value="Join the waitlist before launch">
+        <option value="Book a call"><option value="Download a guide">
+      </datalist>
+      <label class="blk"><span>Target keywords for Google</span><textarea name="keywords" rows="1" placeholder="Separate with commas" maxlength="2000"></textarea><small class="hint">Starts with the keywords from your brief.</small></label>
+      <label class="blk"><span>Three benefits to focus on</span><textarea name="benefits" rows="1" placeholder="Leave empty and Claude picks them from your brief" maxlength="2000"></textarea></label>
+      <label class="blk"><span>Facts for the FAQ</span><textarea name="faqFacts" rows="1" placeholder="e.g. Delivery in 3 to 5 days. Returns within 14 days if unopened. Support by WhatsApp" maxlength="2000"></textarea><small class="hint">Without these, answers about delivery and returns come back as gaps to fill in.</small></label>
+      </div>
+      <div class="bar">
+        <button class="primary" id="generate">GENERATE</button>
+        <span class="hint">2 pages with pictures, 1 plain<br>5 paid requests</span>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <main class="stage work" id="stage">
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="empty" hidden aria-label="Nothing written yet">
+      <h2>Three pages will appear here</h2>
+      <div class="versions">
+        <div class="skeleton"><b>Bright and illustrated</b><div class="card"><i></i><i></i><i></i><i></i></div></div>
+        <div class="skeleton"><b>Bold and immersive</b><div class="card"><i></i><i></i><i></i><i></i></div></div>
+        <div class="skeleton"><b>Plain</b><div class="card"><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </section>
+    <section id="page" hidden aria-label="Your page"></section>
+  </main>
+</div>
+
+<script src="/launch-command.js"></script>
+<script type="module" src="/landing.js"></script>
+</body>
+</html>

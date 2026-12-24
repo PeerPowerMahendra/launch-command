@@ -1,0 +1,113 @@
+{
+  "inputs": {
+    "abandonedAt": "At the final shipping step",
+    "realDeadline": ""
+  },
+  "versions": {
+    "doubts": {
+      "output": {
+        "emails": [
+          {
+            "id": "cart-help",
+            "subjects": [
+              "Did something go wrong at checkout?",
+              "Your shipping is free, in case you wondered",
+              "You stopped at the shipping step"
+            ],
+            "previewText": "If a page froze or a PIN code didn't work, reply and tell us what happened.",
+            "body": "Hi {{First_Name}},\n\nYou got as far as the shipping step, and then the order didn't go through. Did something get in the way?\n\nHere's what was in your cart:\n{{Cart_Items_Summary}}\n\nIf the page froze, your address wasn't accepted or something else looked off, just reply to this email. Tell us what you saw and we'll help you sort it out.\n\nIf you were checking the delivery cost, that part is simple: shipping is free on orders above ₹499. One tube of Invisible Shield at the ₹599 launch price already qualifies.\n\nAnd if you just got busy, no problem. You can pick up from your cart below.\n\nTeam Solvéra Skin",
+            "cta": "Return to my cart"
+          },
+          {
+            "id": "cart-reminder",
+            "subjects": [
+              "Worried it'll leave a white cast?",
+              "SPF 50 that doesn't show on your face",
+              "The sunscreen you own but don't wear"
+            ],
+            "previewText": "Why this gel doesn't turn your face pale, and how long the ₹599 price lasts.",
+            "body": "Hi {{First_Name}},\n\nIf you've bought a sunscreen before, worn it twice and left it on the shelf, it makes sense to pause before buying another one.\n\nOften the reason is the white cast. You rub it in, and your face still looks paler than your neck.\n\nInvisible Shield is made to avoid exactly that. It's a transparent gel, designed for Indian skin tones, and it leaves no visible white cast. You still get broad-spectrum SPF 50 PA++++. It doesn't leave a greasy residue either, and it sits comfortably under makeup.\n\nThis is what you picked:\n{{Cart_Items_Summary}}\n\nOne thing to know about the price: ₹599 is our launch price, and it lasts seven days from launch, until [ADD: offer end date and time]. The original price is ₹799.\n\nIf this is your first order with us, the code HELLOSUN10 takes an extra 10% off at checkout.\n\nTeam Solvéra Skin",
+            "cta": "Finish my order"
+          }
+        ],
+        "weakSpots": [
+          "There is no proof for the white cast claim. Email 2 rests on it, and the reader doesn't know the brand yet. Add a daylight photo on a few Indian skin tones, a test result or a real customer quote.",
+          "The offer end date needs confirming. The brief says seven days from launch (13 January 2027) but the promotion starts on 6 January. Fill in the date in Email 2, and remove that paragraph from the automation once the launch price ends.",
+          "People left at the shipping step, but the brief has no delivery times, payment options or returns policy. If slow delivery or missing cash on delivery is the real reason, these emails can't answer it. Check your checkout data and add those facts to Email 1.",
+          "Email 1 invites replies, so it must come from a monitored inbox. A no-reply address or a slow answer would undo the email.",
+          "Check that the button opens the reader's saved cart, on any device. Also test that HELLOSUN10 works on top of the launch price, and exclude anyone who has already completed the order."
+        ]
+      }
+    },
+    "edited": {
+      "output": {
+        "emails": [
+          {
+            "id": "cart-help",
+            "subjects": [
+              "Did something go wrong at the shipping step?",
+              "Your SPF 50 gel ships free",
+              "You were one step away"
+            ],
+            "previewText": "Your cart is saved. If the page gave you trouble, reply and we'll help.",
+            "body": "Hi {{First_Name}},\n\nYou got as far as the shipping step and then stopped. If something on the page didn't work, we'd like to help you sort it out.\n\nThis is what's in your cart:\n{{Cart_Items_Summary}}\n\nA few things that may help:\n\n- If the page froze or wouldn't take your address, open your cart again with the button below. If it still doesn't work, reply and tell us what you saw on the screen.\n- If you were checking the shipping cost, it's free on orders above ₹499. One Invisible Shield at the ₹599 launch price qualifies.\n- If you wanted to know when it would arrive, delivery takes [ADD: delivery time by city].\n\nIf this is your first order with us, the code HELLOSUN10 takes an extra 10% off. There's no minimum purchase.\n\nAnd if you just got busy, no problem. You can pick up where you left off.\n\nWarmly,\nThe Solvéra Skin team\n[ADD: support email or phone number]",
+            "cta": "Return to my cart"
+          },
+          {
+            "id": "cart-reminder",
+            "subjects": [
+              "Worried it'll leave a white cast?",
+              "SPF 50 with no white cast or greasy feel",
+              "The sunscreen you own but don't wear"
+            ],
+            "previewText": "Invisible Shield is a clear gel, made for Indian skin tones and humid days.",
+            "body": "Hi {{First_Name}},\n\nMost of us have a sunscreen at home that we avoid. It leaves the face a bit grey, or it turns sticky before we've even reached work.\n\nSo if you paused yesterday because you thought this might be another one, that makes sense. Here's how Invisible Shield is different:\n\n- White cast: it's a transparent gel designed for Indian skin tones, and it leaves no visible white cast.\n- Oily feel: it's lightweight and leaves no greasy residue, even in hot, humid weather.\n- Makeup: it sits comfortably underneath, so put it on before your base.\n\nIt's also fragrance-free, with broad-spectrum SPF 50 PA++++.\n\nWe're a new brand, so please don't just take our word for it. You can see it on different skin tones here: [ADD: link to daylight photos or test results].\n\nYour cart still has:\n{{Cart_Items_Summary}}\n\nOne thing to know about the price: the 50 ml pack is ₹599 for seven days from launch. The original price is ₹799. The launch offer ends on [ADD: exact offer end date and time].\n\nShipping is free on orders above ₹499, and HELLOSUN10 takes an extra 10% off if it's your first purchase.\n\nStill have a question about your skin or your order? Reply and ask us.\n\nWarmly,\nThe Solvéra Skin team",
+            "cta": "Complete my order"
+          }
+        ],
+        "weakSpots": [
+          "The reminder asks people to trust a new brand without any proof to show them. Add a link to test results or daylight photos on several skin tones. If you have neither yet, delete that paragraph before sending.",
+          "The offer needs a real end date. Your brief starts the promotion on 6 January 2027 but counts the seven days from launch on 13 January. Settle this first, and remove the price deadline from the reminder for anyone who gets it after the offer ends.",
+          "You know people leave at the shipping step, but not why. Check that step for errors on a phone, for areas you don't deliver to, and for late surprises such as delivery times. An email can't fix a broken checkout.",
+          "Both emails invite replies, so they must come from an inbox that someone reads. If a person can't answer quickly, change that line to your support contact.",
+          "Test that HELLOSUN10 works on top of the ₹599 price. If it doesn't, both emails will send people back to a second problem at checkout."
+        ]
+      }
+    },
+    "classic": {
+      "output": {
+        "emails": [
+          {
+            "id": "cart-help",
+            "subjects": [
+              "Did something go wrong at checkout?",
+              "No white cast, no greasy feel",
+              "You were one step away"
+            ],
+            "previewText": "Your cart is saved. If the shipping step gave you trouble, here's some help.",
+            "body": "Hi {{First_Name}},\n\nYou got as far as the shipping step, then left. That's completely fine if you were just looking. But if something didn't work, we'd like to help you sort it out.\n\nHere's what you had in your cart:\n\n{{Cart_Items_Summary}}\n\nIf the page froze or your address wouldn't go through, try refreshing it or opening your cart in another browser. If it still won't work, reply to this email and tell us what you saw. [ADD: support phone or WhatsApp number, and reply hours]\n\nIf it was the shipping cost that made you pause, orders above ₹499 ship free. One Invisible Shield at the launch price of ₹599 is already over that.\n\nAnd if this is your first order with us, code HELLOSUN10 takes an extra 10% off. There's no minimum purchase.\n\nWhenever you're ready, you can pick up from your cart.\n\nTake care,\nThe Solvéra Skin team",
+            "cta": "Return to my cart"
+          },
+          {
+            "id": "cart-reminder",
+            "subjects": [
+              "Still wondering about white cast?",
+              "SPF 50 that doesn't show on your skin",
+              "About the sunscreen you keep skipping"
+            ],
+            "previewText": "A straight answer on how it looks and feels, plus when the launch price ends.",
+            "body": "Hi {{First_Name}},\n\nMaybe you already have a sunscreen at home that you hardly use. It leaves your face looking pale, or it feels sticky by the time you've stepped outside. So it's reasonable to wonder if this one will be any different.\n\nHere's what's different about Invisible Shield. It's a transparent gel, not a thick white cream, and it's designed for Indian skin tones. It leaves no visible white cast.\n\nIt's also lightweight and leaves no greasy residue, even though it's SPF 50 PA++++. We designed it for hot, humid weather. If you wear makeup, it sits comfortably underneath. And it's fragrance-free.\n\nWe're a new brand, so you don't have to take our word for it. [ADD: link to SPF and PA test results, or photos on different Indian skin tones]\n\nThis is still in your cart:\n\n{{Cart_Items_Summary}}\n\nOne thing to know about the price: Invisible Shield is ₹599 instead of ₹799 for seven days from our launch on 13 January 2027. After that, the 25% off ends.\n\nShipping is free on orders above ₹499, and HELLOSUN10 takes an extra 10% off your first purchase.\n\nIf you have a question we haven't answered, just reply and ask.\n\nTake care,\nThe Solvéra Skin team",
+            "cta": "Finish my order"
+          }
+        ],
+        "weakSpots": [
+          "The launch price is the only real deadline here. Counting launch day, it ends on 19 January 2027. Someone who leaves a cart on the last day will get Email 2 after it ends, so stop or swap the ₹599 lines in both emails once the offer is over.",
+          "There is no proof in the brief. Email 2 asks people to trust a new brand, so it needs the test results or skin tone photos in the placeholder. Keep evidence on file for the SPF, white cast and greasy residue claims too.",
+          "People left at the shipping step, but the brief gives no delivery times, delivery areas or payment options. Any of these could be the real reason. Check your checkout data and add the answer to Email 1.",
+          "Both emails invite replies. Use an address that someone reads, and fill in the support details before you switch the sequence on.",
+          "Confirm that HELLOSUN10 works on top of the launch price and shows clearly at checkout. Also show the code only to first-time buyers, since returning customers can't use it."
+        ]
+      }
+    }
+  }
+}

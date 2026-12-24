@@ -1,0 +1,73 @@
+{
+ "sunscreen-landing": {
+  "ranking": ["Y", "X", "Z"],
+  "margin": "narrow",
+  "why": "Y answers my actual doubts (white cast, oil, makeup, ₹599, new brand) head-on, asks for lab results and photos across skin tones, and tells me to keep my current sunscreen if I like it, which makes me believe the rest. X has the better story, hero and ending, and would hold my attention longer, but it never directly answers 'why trust you' or offers test proof. Z covers the same ground in flatter, more repetitive language.",
+  "best_lines": [
+   "Y: If you already have a sunscreen you're happy to use daily, keep using it. If yours sits unused because it looks chalky or feels sticky, this one was made to fix exactly that.",
+   "Y: Fair question, especially for something you put on your face. Here is what you can check before buying",
+   "X: You own a sunscreen. It's still on the shelf.",
+   "X: The sunscreen you won't see on your face",
+   "X: It's just your face. No pale patch at the jaw, nothing greasy to wipe off.",
+   "X: That brings one tube to about ₹539."
+  ],
+  "problems": {
+   "X": "No test-results or lab-proof slot, and 'why trust a new brand' is only a heading over empty quotes. FAQ is mostly gaps on a phone. Unsupported: 'White cast shows up most when a sunscreen isn't made with your skin tone in mind.' General SPF/PA explanation ('++++ is the highest PA grade', UVA 'linked to tanning and skin ageing') is also not in the brief.",
+   "Y": "Hero headline is keyword-led and less memorable; the FAQ is long and full of gaps; the final section is plain. Slight stretch: 'leaves no greasy residue, including in hot, humid weather' (brief says designed for that weather, not that the result was shown in it).",
+   "Z": "Says 'no visible white cast' and 'no greasy residue' in nearly every section, so it feels padded. Before/After block and 'Make tomorrow a sunscreen day' are generic. Unsupported: 'seven days from launch on 13 January 2027' (no date in this brief). Quote heading 'What people say after wearing it' depends wholly on missing quotes."
+  }
+ },
+ "sunscreen-email": {
+  "ranking": ["X", "Z", "Y"],
+  "margin": "narrow",
+  "why": "X is easiest to use on a phone: I can find my own reason for stopping (page fault, shipping cost, delivery time) at a glance, and email 2 answers cast, oil and makeup in three labelled lines plus a proof link. Z sounds the most human and its second email opens best, but it gives no reason to trust a new brand and leaves the code out of email 1. Y says much the same as X in denser paragraphs.",
+  "best_lines": [
+   "Z: If you've bought a sunscreen before, worn it twice and left it on the shelf, it makes sense to pause before buying another one.",
+   "Z: You rub it in, and your face still looks paler than your neck.",
+   "X: If you were checking the shipping cost, it's free on orders above ₹499. One Invisible Shield at the ₹599 launch price qualifies.",
+   "X: We're a new brand, so please don't just take our word for it.",
+   "Subject, X and Z: Worried it'll leave a white cast?"
+  ],
+  "problems": {
+   "X": "Email 1 reads a little like a support article; email 2 stacks price, deadline, shipping and code near the end. 'if you paused yesterday' assumes send timing. Slight stretch: 'leaves no greasy residue, even in hot, humid weather'.",
+   "Y": "Paragraph-heavy, and browser troubleshooting comes before the shipping-cost answer I care about. Subject 'No white cast, no greasy feel' does not match email 1. Unsupported: 'our launch on 13 January 2027' (no date in this brief).",
+   "Z": "'the order didn't go through' suggests a payment or system failure when I simply left. No proof or new-brand answer in email 2, no delivery time, no code in email 1, and fragrance-free is not mentioned."
+  }
+ },
+ "taskflow-landing": {
+  "ranking": ["Y", "Z", "X"],
+  "margin": "clear",
+  "why": "Y follows one brief from landing, to three messages, to a meeting, then replays it with the product and closes on it, so I see my own agency. It also takes on my real objections: software can't assign sensibly, it's another tool to feed, I'll lose visibility. Z is honest and has good demo framing but is quieter; X is competent but could be any project tool.",
+  "best_lines": [
+   "Y: It's 10am and nobody has touched client work yet",
+   "Y: You are paying them to pass messages between people who are also busy.",
+   "Y: Plenty of project tools give you a tidy place to do the admin yourself.",
+   "Y: Judge it in the demo on that point: count the steps your team would no longer do.",
+   "Y: The next brief lands at 10am. Who picks it up?",
+   "Z: Think of a recent week when one person was swamped, a deadline crept up or a status meeting ran long. Bring that week to the demo",
+   "X: Everyone stops working to talk about what they're working on."
+  ],
+  "problems": {
+   "X": "Generic before/after, and assign/track/report is restated in almost every section. No answer to 'one more tool'. Overstated: 'By late afternoon, the client work your account managers were hired to do still hasn't started.' Closing 'Stop chasing. Start running your agency.' is a stock line.",
+   "Y": "No FAQ on cost beyond a gap in the offer section. Unsupported: 'TaskFlow AI launches on 15 February 2027' (not in this brief), and it undercuts a customer-quotes section. The final 'Your account manager is already talking to the client' is an implied outcome, not a proven one.",
+   "Z": "Slower and wordier, with little tension; the hero support line is repetitive. Unsupported: 'TaskFlow AI launches on 15 February 2027' (not in this brief), which clashes with 'What agency teams say after using it'."
+  }
+ },
+ "taskflow-email": {
+  "ranking": ["Y", "X", "Z"],
+  "margin": "narrow",
+  "why": "Y's three yes/no questions about last week take seconds to answer, tell me whether I'm a fit, and lead straight into cost and an easy, specific reply. X has the sharper cost logic for someone who viewed pricing twice, but asks me to track a person for a week and then sends me back to the pricing page I already left. Z is sensible but the longest, and gives no price.",
+  "best_lines": [
+   "Y subject: Who on your team has room for one more task?",
+   "Y: Did you hold a meeting mainly to hear where things stood?",
+   "Y: If you said no to all of them, you probably don't need it.",
+   "X: If the count is low, you probably don't need us. If it's high, put a rough cost on those hours and compare it with the price",
+   "Z: You'll get a straight answer, even if that answer is that it's not the right fit."
+  ],
+  "problems": {
+   "X": "A week of counting is homework a busy founder won't do, and it delays the decision. The button returns to pricing and there is no demo step, although the goal is a booked demo. No unsupported product claim.",
+   "Y": "Button is 'Ask me a question', not a demo, so it misses the stated goal. The last paragraph asks me for several details at once. No unsupported product claim.",
+   "Z": "Too long for a phone, with a dense 'one more tool' paragraph. No price or price gap, despite the pricing-page trigger. Weak lead subject ('Can I help you decide on TaskFlow AI?') and no demo step. No clearly unsupported claim, though 'nobody has to ask around' is stated absolutely."
+  }
+ }
+}

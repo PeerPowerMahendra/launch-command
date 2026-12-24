@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emails · Launch Command</title>
+<link rel="icon" href="/img/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app p-emails">
+  <aside class="side">
+    <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#1f1e1c"/><path d="M7 5.5v11h8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Launch Command</a>
+    <nav class="pages" aria-label="Pages">
+      <a href="/" data-page="campaign">Campaign</a>
+      <a href="/emails" data-page="emails" aria-current="page">Emails</a>
+      <a href="/landing" data-page="landing">Landing pages</a>
+    </nav>
+  </aside>
+
+  <section class="doc" aria-label="What to write">
+    <form id="email-form" novalidate>
+      <div class="scroll">
+      <section id="shared-brief" aria-label="Your brief"></section>
+      <div class="doc-top"><h1>Emails</h1><button type="button" id="example">See an example</button></div>
+      <fieldset>
+        <legend class="sr">Kind of email</legend>
+        <div class="kinds" id="kinds"></div>
+      </fieldset>
+      <fieldset id="details">
+        <legend>Details</legend>
+        <div id="inputs"></div>
+      </fieldset>
+      <fieldset>
+        <legend>You get</legend>
+        <ol class="sends" id="sends"></ol>
+      </fieldset>
+      </div>
+      <div class="bar">
+        <button class="primary" id="generate">GENERATE</button>
+        <span class="hint">3 versions to choose from<br>3 paid requests</span>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <main class="stage work" id="stage">
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="empty" hidden aria-label="Nothing written yet">
+      <h2>Three versions will appear here</h2>
+      <div class="versions">
+        <div class="skeleton"><b>Answers buyer doubts</b><div class="card"><i></i><i></i><i></i><i></i></div></div>
+        <div class="skeleton"><b>Sharp and edited</b><div class="card"><i></i><i></i><i></i><i></i></div></div>
+        <div class="skeleton"><b>Classic</b><div class="card"><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </section>
+    <section id="emails" hidden aria-label="Your emails"></section>
+  </main>
+</div>
+
+<script src="/launch-command.js"></script>
+<script type="module" src="/emails.js"></script>
+</body>
+</html>

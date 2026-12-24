@@ -1,0 +1,741 @@
+{
+ "sunscreen-landing-insight": {
+  "hero": {
+   "headline": "The sunscreen you won't see on your face",
+   "subheadline": "Invisible Shield is a transparent SPF 50 PA++++ gel designed for Indian skin tones and hot, humid weather. **No visible white cast. No greasy residue.** Just light, broad-spectrum protection you can wear every day.",
+   "ctaButton": "Buy Invisible Shield for ₹599",
+   "microcopy": "The gel is transparent, so there is no white cast to blend away. One tube ships free."
+  },
+  "problem": {
+   "heading": "You own a sunscreen. It's still on the shelf.",
+   "body": "It's 8:40 am and you're almost out of the door. You put on sunscreen, look in the mirror, and your face is a shade lighter than your neck. You rub it in. Now it's shiny as well, and it's already humid outside.\n\nSo tomorrow you skip it. The day after, too.\n\nThat isn't laziness. **It's hard to keep up a habit you don't like wearing.** But a sunscreen left on the shelf protects nothing, and you've already paid for it."
+  },
+  "solution": {
+   "heading": "Same mirror, same rush, no white cast",
+   "body": "Invisible Shield is a gel that goes on transparent. You apply it, check the mirror, and see your own skin tone. There's no greasy film to blot before you leave, and you can put makeup on over it.\n\nWe designed it around two things you deal with daily: **Indian skin tones and hot, humid weather**.",
+   "bullets": [
+    "Broad-spectrum SPF 50 PA++++",
+    "Transparent gel with no visible white cast",
+    "Lightweight, with no greasy residue",
+    "Sits comfortably under makeup",
+    "Fragrance-free",
+    "50 ml, made for daily use on the face"
+   ]
+  },
+  "benefits": [
+   {
+    "heading": "Your face stays the colour it is",
+    "body": "White cast shows up most when a sunscreen isn't made with your skin tone in mind. This one is **a transparent gel designed for Indian skin tones**, and it leaves no visible white cast. Your face and neck still match."
+   },
+   {
+    "heading": "Light enough for a humid commute",
+    "body": "If your last sunscreen felt sticky before you reached the station, texture was the problem. Invisible Shield is **a lightweight gel that leaves no greasy residue**, designed for hot, humid weather like yours."
+   },
+   {
+    "heading": "₹599 for a sunscreen you'll want to wear",
+    "body": "A cheaper tube you avoid isn't much of a saving. For ₹599 you get 50 ml of SPF 50 PA++++ that solves the usual reasons for skipping it: the cast, the grease and the trouble under makeup. **One product, one step**, whether you wear it alone or under foundation."
+   }
+  ],
+  "socialProof": {
+   "heading": "Don't just take a new brand's word for it",
+   "testimonials": [
+    "[ADD: quote from a customer with a medium or deep skin tone, with their city, on whether they saw any white cast in daylight]",
+    "[ADD: quote from a daily commuter in a humid city such as Chennai or Mumbai, on how their face felt by the afternoon]",
+    "[ADD: quote from a makeup wearer who was unsure about a new brand at ₹599, on how it sat under foundation and whether they would buy it again]"
+   ]
+  },
+  "offer": {
+   "heading": "One 50 ml tube, ₹599 at launch",
+   "body": "You get one 50 ml Invisible Shield SPF 50 PA++++ for **₹599 instead of ₹799**. Shipping is free, because the order is above ₹499.\n\nFirst time buying from us? Enter **HELLOSUN10** at checkout for an extra 10% off. That brings one tube to about ₹539.",
+   "terms": "Launch price of ₹599 (25% off ₹799, rounded) is valid for seven days from launch. Free shipping on orders above ₹499. Code HELLOSUN10 gives an extra 10% off your first purchase, with no minimum purchase."
+  },
+  "faq": [
+   {
+    "question": "Is it okay to wear every day?",
+    "answer": "Yes, it's designed as a daily face sunscreen. It's a lightweight, fragrance-free gel, so it fits into a simple morning routine."
+   },
+   {
+    "question": "What do SPF 50 and PA++++ actually mean?",
+    "answer": "SPF tells you about protection from UVB rays, the main cause of sunburn. PA tells you about protection from UVA rays, which are linked to tanning and skin ageing, and ++++ is the highest PA grade. Broad-spectrum means the sunscreen covers both."
+   },
+   {
+    "question": "How much do I use, and when do I reapply?",
+    "answer": "[ADD: directions from the product label, including the amount for the face, how long before going out to apply it, and how often to reapply]"
+   },
+   {
+    "question": "Will it suit oily, sensitive or acne-prone skin?",
+    "answer": "It's fragrance-free and leaves no greasy residue. [ADD: skin types it has been tested on, and any patch-test advice.] If you have a skin condition, check the ingredients with your dermatologist first."
+   },
+   {
+    "question": "What's in it?",
+    "answer": "[ADD: full ingredient list, including the UV filters]"
+   },
+   {
+    "question": "When will it reach me, and can I pay cash on delivery?",
+    "answer": "[ADD: delivery times for major cities and elsewhere, and accepted payment methods including whether COD is available]"
+   },
+   {
+    "question": "What if it doesn't work for me?",
+    "answer": "[ADD: returns and refund policy, including opened tubes, and how to contact support]"
+   }
+  ],
+  "finalCta": {
+   "heading": "Tomorrow, 8:40 am",
+   "body": "You put on your sunscreen and look in the mirror. **It's just your face.** No pale patch at the jaw, nothing greasy to wipe off. You pick up your keys and go.",
+   "ctaButton": "Buy my tube for ₹599"
+  },
+  "seo": {
+   "title": "Sunscreen Without White Cast, SPF 50 | Solvéra Skin",
+   "description": "A lightweight, fragrance-free SPF 50 PA++++ gel for Indian skin and humid weather. No visible white cast or greasy residue. 50 ml for ₹599 at launch."
+  },
+  "weakSpots": [
+   "There is no proof on the page. A new brand is asking for ₹599 with no test results, reviews or credentials. Add SPF and PA test reports and before-and-after photos on several Indian skin tones in daylight. This matters more than any copy change.",
+   "The dates conflict. The promotion starts on 6 January 2027 but the product launches on 13 January, and the offer runs seven days from launch. Confirm whether 6 January is a pre-order or teaser period, then put the exact end date in the offer terms.",
+   "Delivery, payment and returns details are missing. A first-time buyer will look for all three, so fill in those FAQ placeholders before sending paid traffic here.",
+   "The ingredient list, directions and skin-type testing are missing. People comparing sunscreens check these, and those with sensitive or acne-prone skin may leave without them.",
+   "No real customer language was provided, so the 8:40 am mirror scene is an assumption. Check it against reviews of competing sunscreens or a few customer calls. Also confirm that HELLOSUN10 works on top of the launch price, because the page says one tube comes to about ₹539."
+  ]
+ },
+ "sunscreen-email-insight": {
+  "emails": [
+   {
+    "id": "cart-help",
+    "subjects": [
+     "Did something go wrong at checkout?",
+     "Your shipping is free, in case you wondered",
+     "You stopped at the shipping step"
+    ],
+    "previewText": "If a page froze or a PIN code didn't work, reply and tell us what happened.",
+    "body": "Hi {{First_Name}},\n\nYou got as far as the shipping step, and then the order didn't go through. Did something get in the way?\n\nHere's what was in your cart:\n{{Cart_Items_Summary}}\n\nIf the page froze, your address wasn't accepted or something else looked off, just reply to this email. Tell us what you saw and we'll help you sort it out.\n\nIf you were checking the delivery cost, that part is simple: shipping is free on orders above ₹499. One tube of Invisible Shield at the ₹599 launch price already qualifies.\n\nAnd if you just got busy, no problem. You can pick up from your cart below.\n\nTeam Solvéra Skin",
+    "cta": "Return to my cart"
+   },
+   {
+    "id": "cart-reminder",
+    "subjects": [
+     "Worried it'll leave a white cast?",
+     "SPF 50 that doesn't show on your face",
+     "The sunscreen you own but don't wear"
+    ],
+    "previewText": "Why this gel doesn't turn your face pale, and how long the ₹599 price lasts.",
+    "body": "Hi {{First_Name}},\n\nIf you've bought a sunscreen before, worn it twice and left it on the shelf, it makes sense to pause before buying another one.\n\nOften the reason is the white cast. You rub it in, and your face still looks paler than your neck.\n\nInvisible Shield is made to avoid exactly that. It's a transparent gel, designed for Indian skin tones, and it leaves no visible white cast. You still get broad-spectrum SPF 50 PA++++. It doesn't leave a greasy residue either, and it sits comfortably under makeup.\n\nThis is what you picked:\n{{Cart_Items_Summary}}\n\nOne thing to know about the price: ₹599 is our launch price, and it lasts seven days from launch, until [ADD: offer end date and time]. The original price is ₹799.\n\nIf this is your first order with us, the code HELLOSUN10 takes an extra 10% off at checkout.\n\nTeam Solvéra Skin",
+    "cta": "Finish my order"
+   }
+  ],
+  "weakSpots": [
+   "There is no proof for the white cast claim. Email 2 rests on it, and the reader doesn't know the brand yet. Add a daylight photo on a few Indian skin tones, a test result or a real customer quote.",
+   "The offer end date needs confirming. The brief says seven days from launch (13 January 2027) but the promotion starts on 6 January. Fill in the date in Email 2, and remove that paragraph from the automation once the launch price ends.",
+   "People left at the shipping step, but the brief has no delivery times, payment options or returns policy. If slow delivery or missing cash on delivery is the real reason, these emails can't answer it. Check your checkout data and add those facts to Email 1.",
+   "Email 1 invites replies, so it must come from a monitored inbox. A no-reply address or a slow answer would undo the email.",
+   "Check that the button opens the reader's saved cart, on any device. Also test that HELLOSUN10 works on top of the launch price, and exclude anyone who has already completed the order."
+  ]
+ },
+ "sunscreen-landing-editor": {
+  "hero": {
+   "headline": "Sunscreen without white cast, made for Indian skin tones",
+   "subheadline": "Invisible Shield is a **transparent SPF 50 PA++++ gel** for hot, humid days. It leaves no greasy residue and sits comfortably under makeup. A 50 ml pack is **₹599 at launch**, down from ₹799.",
+   "ctaButton": "Buy Invisible Shield for ₹599",
+   "microcopy": "One pack ships free, because it's over the ₹499 free shipping mark."
+  },
+  "problem": {
+   "heading": "You own a sunscreen. You just don't like wearing it.",
+   "body": "You put it on before leaving home, and your face looks a shade paler than your neck. By the time you've got through a humid commute, it feels sticky. If you wear makeup, the base won't sit right on top.\n\nSo it stays on the shelf most days. That's not laziness. **A sunscreen you don't like wearing is hard to wear daily.**"
+  },
+  "solution": {
+   "heading": "So we made one that disappears when you put it on",
+   "body": "Solvéra Skin Invisible Shield is a **lightweight gel**, and it's transparent. We designed it around two things many sunscreens get wrong here: Indian skin tones, and weather that's hot and humid.\n\nThe protection is still high. You get broad-spectrum SPF 50 PA++++ in a sunscreen meant for every day, not just beach days.",
+   "bullets": [
+    "Broad-spectrum SPF 50 PA++++",
+    "Transparent gel, not a heavy cream",
+    "Fragrance-free",
+    "For the face, for all genders",
+    "50 ml pack"
+   ]
+  },
+  "benefits": [
+   {
+    "heading": "Your face still matches your neck",
+    "body": "The gel goes on clear and leaves **no visible white cast** on Indian skin tones. You can put it on, look in the mirror and see your own skin colour."
+   },
+   {
+    "heading": "A sticky day doesn't get stickier",
+    "body": "A Chennai afternoon or a packed Mumbai train is uncomfortable enough. Invisible Shield is light on the skin and leaves **no greasy residue**, so your sunscreen isn't one more thing you want to wash off."
+   },
+   {
+    "heading": "Your makeup goes on over it",
+    "body": "It **sits comfortably under makeup**, so you don't have to choose between sun protection and your base. Not wearing any? Then the gel is all you need to put on for sun protection before you head out."
+   }
+  ],
+  "socialProof": {
+   "heading": "What it's like on real skin, in real weather",
+   "testimonials": [
+    "[ADD: quote from a customer with a medium or deep skin tone on how it looked in daylight, with their name, city and a photo if they agree]",
+    "[ADD: quote from a daily commuter in a humid city such as Chennai or Mumbai on how their face felt by the time they reached work]",
+    "[ADD: quote from a customer who wears makeup on how their base sat over the gel, naming the type of base they use]"
+   ]
+  },
+  "offer": {
+   "heading": "It's ₹599 for launch week, and shipping is free",
+   "body": "The usual price is ₹799. For **seven days from launch**, a 50 ml pack is ₹599.\n\nFirst time buying from us? Enter **HELLOSUN10** at checkout for an extra 10% off. You don't need to spend a minimum amount to use it.",
+   "terms": "25% off the original price of ₹799, rounded to ₹599, for seven days from launch. [ADD: exact offer start and end date and time]. Free shipping on orders above ₹499. Code HELLOSUN10 gives an extra 10% off a first purchase, with no minimum purchase."
+  },
+  "faq": [
+   {
+    "question": "You're a new brand. Why should I trust you?",
+    "answer": "Fair question, especially for something you put on your face. Here is what you can check before buying: [ADD: SPF and PA test results with the lab's name], [ADD: full ingredient list] and [ADD: manufacturing licence details]. If something isn't clear, ask us at [ADD: support email or phone number]."
+   },
+   {
+    "question": "Will it really leave no white cast on my skin?",
+    "answer": "It's a transparent gel made for Indian skin tones, and it leaves no visible white cast. To see it for yourself, look at these daylight photos: [ADD: before and after application photos on light, medium and deep Indian skin tones]."
+   },
+   {
+    "question": "Will my face feel oily?",
+    "answer": "The gel is lightweight and leaves no greasy residue, including in hot, humid weather. If your skin is already oily, read this too: [ADD: guidance for oily and acne-prone skin, based on testing]."
+   },
+   {
+    "question": "Is it worth ₹599?",
+    "answer": "At ₹599 for 50 ml, you pay about ₹12 per ml. The more useful question is whether you'll wear it. If you already have a sunscreen you're happy to use daily, keep using it. If yours sits unused because it looks chalky or feels sticky, this one was made to fix exactly that."
+   },
+   {
+    "question": "Can I wear it under makeup?",
+    "answer": "Yes. It's made to sit comfortably under makeup. Put the gel on first, then your base. [ADD: how long to wait before applying makeup]."
+   },
+   {
+    "question": "Is it right for my skin, every day?",
+    "answer": "It's designed for daily use and it's fragrance-free. If your skin is sensitive or you react to certain ingredients, check the full list first: [ADD: ingredient list and any patch test advice]."
+   },
+   {
+    "question": "When will it arrive, and what if it doesn't suit me?",
+    "answer": "Shipping is free on orders above ₹499, so one pack at ₹599 qualifies. Delivery takes [ADD: delivery time by city]. If it doesn't suit you, [ADD: returns and refund policy, including opened packs]."
+   }
+  ],
+  "finalCta": {
+   "heading": "Give your daily sunscreen another try",
+   "body": "If white cast, stickiness or patchy makeup put you off the last one, start with one 50 ml pack. It's **₹599 instead of ₹799** during launch week, and HELLOSUN10 takes an extra 10% off your first order.",
+   "ctaButton": "Buy Invisible Shield for ₹599"
+  },
+  "seo": {
+   "title": "Sunscreen Without White Cast, SPF 50 Gel | Solvéra Skin",
+   "description": "A lightweight, fragrance-free SPF 50 PA++++ gel for Indian skin tones and humid weather. No greasy residue. 50 ml for ₹599 at launch, with free shipping."
+  },
+  "weakSpots": [
+   "There is no proof on this page yet. SPF 50 PA++++, no white cast and no greasy residue are all claims, and a new brand needs evidence beside them. Add the lab report and daylight photos on several skin tones before you send paid traffic here.",
+   "Your dates clash. The promotion starts on 6 January 2027, but the product launches on 13 January and the offer runs for seven days from launch. Confirm whether people can buy, or only pre-order, from 6 January, then add the exact end date to the offer.",
+   "Delivery times, returns and support details are missing. Someone trying a new skincare brand will look for these before paying, so fill those placeholders first.",
+   "There is no ingredient list. Your buyers will want to check it, and without it the page can't properly answer questions about oily, sensitive or acne-prone skin.",
+   "Confirm that HELLOSUN10 works on top of the ₹599 launch price, and that an order still ships free after the discount. If it does, show the final price, because it is your strongest answer to 'Is it worth it?'"
+  ]
+ },
+ "sunscreen-email-editor": {
+  "emails": [
+   {
+    "id": "cart-help",
+    "subjects": [
+     "Did something go wrong at the shipping step?",
+     "Your SPF 50 gel ships free",
+     "You were one step away"
+    ],
+    "previewText": "Your cart is saved. If the page gave you trouble, reply and we'll help.",
+    "body": "Hi {{First_Name}},\n\nYou got as far as the shipping step and then stopped. If something on the page didn't work, we'd like to help you sort it out.\n\nThis is what's in your cart:\n{{Cart_Items_Summary}}\n\nA few things that may help:\n\n- If the page froze or wouldn't take your address, open your cart again with the button below. If it still doesn't work, reply and tell us what you saw on the screen.\n- If you were checking the shipping cost, it's free on orders above ₹499. One Invisible Shield at the ₹599 launch price qualifies.\n- If you wanted to know when it would arrive, delivery takes [ADD: delivery time by city].\n\nIf this is your first order with us, the code HELLOSUN10 takes an extra 10% off. There's no minimum purchase.\n\nAnd if you just got busy, no problem. You can pick up where you left off.\n\nWarmly,\nThe Solvéra Skin team\n[ADD: support email or phone number]",
+    "cta": "Return to my cart"
+   },
+   {
+    "id": "cart-reminder",
+    "subjects": [
+     "Worried it'll leave a white cast?",
+     "SPF 50 with no white cast or greasy feel",
+     "The sunscreen you own but don't wear"
+    ],
+    "previewText": "Invisible Shield is a clear gel, made for Indian skin tones and humid days.",
+    "body": "Hi {{First_Name}},\n\nMost of us have a sunscreen at home that we avoid. It leaves the face a bit grey, or it turns sticky before we've even reached work.\n\nSo if you paused yesterday because you thought this might be another one, that makes sense. Here's how Invisible Shield is different:\n\n- White cast: it's a transparent gel designed for Indian skin tones, and it leaves no visible white cast.\n- Oily feel: it's lightweight and leaves no greasy residue, even in hot, humid weather.\n- Makeup: it sits comfortably underneath, so put it on before your base.\n\nIt's also fragrance-free, with broad-spectrum SPF 50 PA++++.\n\nWe're a new brand, so please don't just take our word for it. You can see it on different skin tones here: [ADD: link to daylight photos or test results].\n\nYour cart still has:\n{{Cart_Items_Summary}}\n\nOne thing to know about the price: the 50 ml pack is ₹599 for seven days from launch. The original price is ₹799. The launch offer ends on [ADD: exact offer end date and time].\n\nShipping is free on orders above ₹499, and HELLOSUN10 takes an extra 10% off if it's your first purchase.\n\nStill have a question about your skin or your order? Reply and ask us.\n\nWarmly,\nThe Solvéra Skin team",
+    "cta": "Complete my order"
+   }
+  ],
+  "weakSpots": [
+   "The reminder asks people to trust a new brand without any proof to show them. Add a link to test results or daylight photos on several skin tones. If you have neither yet, delete that paragraph before sending.",
+   "The offer needs a real end date. Your brief starts the promotion on 6 January 2027 but counts the seven days from launch on 13 January. Settle this first, and remove the price deadline from the reminder for anyone who gets it after the offer ends.",
+   "You know people leave at the shipping step, but not why. Check that step for errors on a phone, for areas you don't deliver to, and for late surprises such as delivery times. An email can't fix a broken checkout.",
+   "Both emails invite replies, so they must come from an inbox that someone reads. If a person can't answer quickly, change that line to your support contact.",
+   "Test that HELLOSUN10 works on top of the ₹599 price. If it doesn't, both emails will send people back to a second problem at checkout."
+  ]
+ },
+ "sunscreen-landing-guide": {
+  "hero": {
+   "headline": "Wear sunscreen every day and still look like yourself",
+   "subheadline": "Invisible Shield is a transparent, lightweight gel with **SPF 50 PA++++**. It leaves **no visible white cast** and **no greasy residue**, and it's designed for Indian skin tones and humid weather.",
+   "ctaButton": "Get my sunscreen for ₹599",
+   "microcopy": "One 50 ml pack ships free, and code HELLOSUN10 takes an extra 10% off your first order."
+  },
+  "problem": {
+   "heading": "You own a sunscreen. You just don't like wearing it.",
+   "body": "You put it on before leaving home, and your face turns **a shade too pale**. You rub it in. It's still there along your jaw and hairline.\n\nThen you step outside. It's humid, you're already sweating, and your face feels **sticky before you've reached work or class**.\n\nIf you wear makeup, it's one more problem. The base you took time over won't sit right on top.\n\nSo the bottle goes back on the shelf. You mean to use it tomorrow. **Most days, you go out without any.**"
+  },
+  "solution": {
+   "heading": "A sunscreen for Indian skin that you can't see",
+   "body": "Skipping sunscreen isn't laziness. It's hard to keep up a habit that looks and feels bad.\n\nInvisible Shield is **a clear gel, made for the way you actually live**: hot commutes, humid afternoons, long days out.\n\n**Before:** rubbing in white patches, blotting your face, leaving the bottle at home.\n\n**With Invisible Shield:** apply it, see your own skin in the mirror, and get on with your day.",
+   "bullets": [
+    "Broad-spectrum SPF 50 PA++++",
+    "Transparent gel with no visible white cast",
+    "Lightweight, with no greasy residue",
+    "Sits comfortably under makeup",
+    "Fragrance-free",
+    "Designed for Indian skin tones and hot, humid weather"
+   ]
+  },
+  "benefits": [
+   {
+    "heading": "Your skin still looks like your skin",
+    "body": "The gel is transparent, so there's **no visible white cast** to rub away or hide. It was designed for Indian skin tones from the start. What you see in the mirror is you."
+   },
+   {
+    "heading": "Comfortable when the weather isn't",
+    "body": "Heat and humidity make a heavy sunscreen feel worse. This one is a **lightweight gel with no greasy residue**. It's designed for the kind of day when you'd normally skip sunscreen."
+   },
+   {
+    "heading": "Fits the routine you already have",
+    "body": "Keep things minimal? It's one simple step before you go out. Wear makeup? It **sits comfortably underneath**. It's also fragrance-free, so there's no added scent to think about."
+   }
+  ],
+  "socialProof": {
+   "heading": "What people say after wearing it",
+   "testimonials": [
+    "[ADD: quote from a real customer who worried about white cast. Ask them to mention their skin tone and how it looked in daylight.]",
+    "[ADD: quote from a real customer who commutes in a humid city such as Chennai or Mumbai. Ask how their face felt by the afternoon.]",
+    "[ADD: quote from a real customer who wears it under makeup, or who hesitated to buy from a new brand. Ask what changed their mind.]"
+   ]
+  },
+  "offer": {
+   "heading": "Launch week: ₹599 instead of ₹799",
+   "body": "You get one **50 ml Invisible Shield SPF 50 PA++++** at **25% off**.\n\n**Shipping is free**, because ₹599 is above our ₹499 free shipping mark.\n\nFirst time buying from us? Use code **HELLOSUN10** for an extra 10% off. There's no minimum purchase.\n\nThe 25% off runs for **seven days from launch**.",
+   "terms": "25% off the original price of ₹799, rounded to ₹599, for seven days from launch on 13 January 2027. Free shipping on orders above ₹499. Code HELLOSUN10 gives an extra 10% off a first purchase, with no minimum purchase."
+  },
+  "faq": [
+   {
+    "question": "Will it leave a white cast on my skin?",
+    "answer": "No visible white cast. The gel is transparent and designed for Indian skin tones. [ADD: photos of the gel on a range of Indian skin tones, in daylight]"
+   },
+   {
+    "question": "Will it make my face feel oily?",
+    "answer": "It's a lightweight gel that leaves no greasy residue. It's designed for hot, humid weather, when heavy sunscreens feel worst."
+   },
+   {
+    "question": "Can I wear it under makeup?",
+    "answer": "Yes. It sits comfortably under makeup, and because it's transparent it won't add a white layer beneath your base."
+   },
+   {
+    "question": "Is it worth ₹599?",
+    "answer": "Think about the sunscreen you already own. If you skip it most days, it isn't doing much for you. For ₹599 you get 50 ml of SPF 50 PA++++ gel, made to be comfortable enough for daily wear. Shipping is free at this price."
+   },
+   {
+    "question": "Why should I trust a new brand?",
+    "answer": "It's a fair question, and you should see the evidence before you decide. [ADD: SPF and PA test results, the full ingredient list, and who makes the product]"
+   },
+   {
+    "question": "Is it suitable for my skin type?",
+    "answer": "It's fragrance-free and made for simple daily use. [ADD: skin types it has been tested on, and advice for sensitive or acne-prone skin]"
+   },
+   {
+    "question": "How long is delivery, and can I return it?",
+    "answer": "[ADD: delivery time by city, return policy and how to contact support]"
+   }
+  ],
+  "finalCta": {
+   "heading": "Make tomorrow a sunscreen day",
+   "body": "**SPF 50 PA++++. No visible white cast. No greasy residue.** Just a light gel you can put on and forget about.\n\nIt's ₹599 with free shipping for seven days from launch.",
+   "ctaButton": "Get my sunscreen for ₹599"
+  },
+  "seo": {
+   "title": "Sunscreen Without White Cast, SPF 50 | Solvéra Skin",
+   "description": "A lightweight, non-greasy SPF 50 PA++++ gel sunscreen for Indian skin and humid weather. Fragrance-free, with no visible white cast. ₹599 at launch."
+  },
+  "weakSpots": [
+   "There is no proof on this page yet. SPF 50 PA++++, broad-spectrum, no white cast and no greasy residue all need test evidence on file. Showing it would also answer the hardest question, why trust a new brand.",
+   "No white cast is a visual claim, and words won't settle it. Add daylight photos or a short video on light, medium and deep Indian skin tones, close to the top of the page.",
+   "All three customer quotes are placeholders. Send samples to real people before 13 January 2027, or remove the section until you have quotes. Don't launch with the placeholders showing.",
+   "Delivery time, returns, payment methods, ingredients and skin type advice are missing. A first-time buyer will look for these before paying.",
+   "The launch price needs an end date. Counting launch day, seven days ends on 19 January 2027, so confirm that and change every ₹599 mention when it ends. Also confirm that HELLOSUN10 works on top of the 25% off."
+  ]
+ },
+ "sunscreen-email-guide": {
+  "emails": [
+   {
+    "id": "cart-help",
+    "subjects": [
+     "Did something go wrong at checkout?",
+     "No white cast, no greasy feel",
+     "You were one step away"
+    ],
+    "previewText": "Your cart is saved. If the shipping step gave you trouble, here's some help.",
+    "body": "Hi {{First_Name}},\n\nYou got as far as the shipping step, then left. That's completely fine if you were just looking. But if something didn't work, we'd like to help you sort it out.\n\nHere's what you had in your cart:\n\n{{Cart_Items_Summary}}\n\nIf the page froze or your address wouldn't go through, try refreshing it or opening your cart in another browser. If it still won't work, reply to this email and tell us what you saw. [ADD: support phone or WhatsApp number, and reply hours]\n\nIf it was the shipping cost that made you pause, orders above ₹499 ship free. One Invisible Shield at the launch price of ₹599 is already over that.\n\nAnd if this is your first order with us, code HELLOSUN10 takes an extra 10% off. There's no minimum purchase.\n\nWhenever you're ready, you can pick up from your cart.\n\nTake care,\nThe Solvéra Skin team",
+    "cta": "Return to my cart"
+   },
+   {
+    "id": "cart-reminder",
+    "subjects": [
+     "Still wondering about white cast?",
+     "SPF 50 that doesn't show on your skin",
+     "About the sunscreen you keep skipping"
+    ],
+    "previewText": "A straight answer on how it looks and feels, plus when the launch price ends.",
+    "body": "Hi {{First_Name}},\n\nMaybe you already have a sunscreen at home that you hardly use. It leaves your face looking pale, or it feels sticky by the time you've stepped outside. So it's reasonable to wonder if this one will be any different.\n\nHere's what's different about Invisible Shield. It's a transparent gel, not a thick white cream, and it's designed for Indian skin tones. It leaves no visible white cast.\n\nIt's also lightweight and leaves no greasy residue, even though it's SPF 50 PA++++. We designed it for hot, humid weather. If you wear makeup, it sits comfortably underneath. And it's fragrance-free.\n\nWe're a new brand, so you don't have to take our word for it. [ADD: link to SPF and PA test results, or photos on different Indian skin tones]\n\nThis is still in your cart:\n\n{{Cart_Items_Summary}}\n\nOne thing to know about the price: Invisible Shield is ₹599 instead of ₹799 for seven days from our launch on 13 January 2027. After that, the 25% off ends.\n\nShipping is free on orders above ₹499, and HELLOSUN10 takes an extra 10% off your first purchase.\n\nIf you have a question we haven't answered, just reply and ask.\n\nTake care,\nThe Solvéra Skin team",
+    "cta": "Finish my order"
+   }
+  ],
+  "weakSpots": [
+   "The launch price is the only real deadline here. Counting launch day, it ends on 19 January 2027. Someone who leaves a cart on the last day will get Email 2 after it ends, so stop or swap the ₹599 lines in both emails once the offer is over.",
+   "There is no proof in the brief. Email 2 asks people to trust a new brand, so it needs the test results or skin tone photos in the placeholder. Keep evidence on file for the SPF, white cast and greasy residue claims too.",
+   "People left at the shipping step, but the brief gives no delivery times, delivery areas or payment options. Any of these could be the real reason. Check your checkout data and add the answer to Email 1.",
+   "Both emails invite replies. Use an address that someone reads, and fill in the support details before you switch the sequence on.",
+   "Confirm that HELLOSUN10 works on top of the launch price and shows clearly at checkout. Also show the code only to first-time buyers, since returning customers can't use it."
+  ]
+ },
+ "taskflow-landing-guide": {
+  "hero": {
+   "headline": "Run your agency without chasing everyone in it",
+   "subheadline": "TaskFlow AI assigns tasks by current workload, tracks every deadline and writes your status reports automatically. Your account managers get to manage accounts.",
+   "ctaButton": "Book a demo",
+   "microcopy": "Bring your questions and see how it works before you decide anything."
+  },
+  "problem": {
+   "heading": "Your account managers are stuck managing the to-do list",
+   "body": "It starts before the first coffee. **Who's free? Who's buried?** Who can take the job that just landed?\n\nThen comes the chasing. A message about Thursday's deadline. A second message, because nobody answered the first.\n\nThen the **status meeting**. Everyone stops working to talk about what they're working on.\n\nBy late afternoon, the client work your account managers were hired to do **still hasn't started**.\n\nAnd when something slips, it lands on your desk. So you check in more, ask for more updates and add another meeting. **The chasing grows.**"
+  },
+  "solution": {
+   "heading": "TaskFlow AI takes over the assigning, tracking and reporting",
+   "body": "**Before:** your team works out who has room, asks for updates and writes them up by hand.\n\n**With TaskFlow AI:** those three jobs happen automatically. Tasks go out based on workload. Deadlines are tracked. The status report gets written.\n\nYour account managers get to **spend their attention on clients**, not on asking \"any update on this?\"",
+   "bullets": [
+    "Assigns tasks by each person's current workload",
+    "Tracks deadlines automatically",
+    "Writes status reports for you",
+    "Made for marketing agency founders and account directors"
+   ]
+  },
+  "benefits": [
+   {
+    "heading": "Work goes to people who have room for it",
+    "body": "TaskFlow AI looks at **current workload** before it assigns a task. Nobody has to ask around to find out who's free. New work isn't handed out by guesswork or to whoever replies first."
+   },
+   {
+    "heading": "Deadlines get tracked without the nagging",
+    "body": "TaskFlow AI **keeps track of what's due**, so your account managers don't have to carry it in their heads. That means fewer \"just checking in\" messages to write, and fewer to answer."
+   },
+   {
+    "heading": "The status report writes itself",
+    "body": "Nobody has to stop work to pull an update together. **TaskFlow AI writes the report**, so you can read where things stand. Save meetings for the decisions that need one."
+   }
+  ],
+  "socialProof": {
+   "heading": "What agency teams say",
+   "testimonials": [
+    "[ADD: quote from an agency founder on how much less time their team spends chasing deadlines, with a real before and after]",
+    "[ADD: quote from an account director who doubted that software could assign work sensibly, on whether the workload-based assignments hold up]",
+    "[ADD: quote from an account manager on how easy it was to set up and whether the team kept using it]"
+   ]
+  },
+  "offer": {
+   "heading": "See it before you commit",
+   "body": "Book a demo and look at the three jobs TaskFlow AI takes on: **assigning tasks, tracking deadlines and writing status reports**.\n\nBring a typical week from your agency. Ask how TaskFlow AI would handle it.\n\n**Price:** [ADD: price, or how pricing works]\n\n**The demo:** [ADD: length, format and who runs it]",
+   "terms": ""
+  },
+  "faq": [
+   {
+    "question": "How does it decide who gets a task?",
+    "answer": "It assigns tasks by current workload, so new work goes out based on how much each person already has on. [ADD: whether it also considers skills or roles, and whether a manager can change an assignment]"
+   },
+   {
+    "question": "What does it cost?",
+    "answer": "[ADD: price, what it includes and whether there is a contract]"
+   },
+   {
+    "question": "Does it work with the tools we already use?",
+    "answer": "[ADD: list of integrations, or how existing projects are brought in]"
+   },
+   {
+    "question": "How long does it take to set up?",
+    "answer": "[ADD: typical setup time, what the agency has to do and what help is given]"
+   },
+   {
+    "question": "Is our client data safe?",
+    "answer": "[ADD: where data is stored, who can access it and whether it is used to train AI models]"
+   },
+   {
+    "question": "Can we stop holding status meetings?",
+    "answer": "That's your call. TaskFlow AI writes status reports automatically, so you don't need a meeting just to gather updates. You may still want one to make decisions."
+   },
+   {
+    "question": "What happens after I book a demo?",
+    "answer": "[ADD: how the time is confirmed, how long the demo takes and what happens afterwards]"
+   }
+  ],
+  "finalCta": {
+   "heading": "Stop chasing. Start running your agency.",
+   "body": "Let TaskFlow AI **assign the work, track the deadlines and write the reports**.\n\nSee how it would fit your team.",
+   "ctaButton": "Book a demo"
+  },
+  "seo": {
+   "title": "TaskFlow AI: Task Assignment for Marketing Agencies",
+   "description": "TaskFlow AI assigns agency tasks by workload, tracks deadlines and writes status reports automatically. Book a demo to see how it works."
+  },
+  "weakSpots": [
+   "You have no proof on the page. Agency owners will doubt that software can assign work well. Get at least one real quote or result from a pilot agency before 15 February 2027.",
+   "The price is missing. Add it, or at least explain how pricing works. Otherwise busy founders may leave instead of booking a demo to find out.",
+   "The demo itself is vague. State its length, its format and who runs it. That will do more to calm nerves than the current line under the button.",
+   "Four FAQ answers about cost, integrations, setup and data security are empty, and so is the one about what happens after booking. Fill them before launch, because these are likely to be the questions that stop a B2B buyer.",
+   "The brief doesn't say what buyers use today or why they'd switch. The page argues against manual chasing, not against the project tool they may already pay for. Tell me which tools you're up against and the copy can answer that directly."
+  ]
+ },
+ "taskflow-email-guide": {
+  "emails": [
+   {
+    "id": "high-intent",
+    "subjects": [
+     "Can I help you decide on TaskFlow AI?",
+     "Less chasing for your account managers",
+     "The question to ask before you pick a tool"
+    ],
+    "previewText": "What it takes off your team's plate, and an easy way to get a straight answer.",
+    "body": "Hi {{First_Name}},\n\nThanks for taking a look at TaskFlow AI. If you're still working out whether it's right for your agency, this might help.\n\nStart with one question: how much of your account managers' day goes on clients, and how much goes on assigning tasks, chasing deadlines and sitting in status meetings?\n\nIf the second part is too big, that's the part TaskFlow AI is built to take on. It does three things automatically:\n\n- Assigns tasks by current workload, so nobody has to ask around to see who's free.\n- Tracks deadlines, so your team isn't keeping them all in their heads.\n- Writes status reports, so you don't need a meeting just to collect updates.\n\nYou may be wondering whether this is just one more tool for your team to keep up with. That's a fair worry. The test is whether it removes work your team does by hand today. So pick last week and count the hours spent on those three jobs. If it's barely any, you may not need us. If it's a lot, you'll have a real number to weigh against the price.\n\nIf something is still unclear, whether it's cost, setup or how it would fit the way your team works, just reply to this email. Tell me a little about your agency and what you'd want TaskFlow AI to handle. You'll get a straight answer, even if that answer is that it's not the right fit.\n\nBest,\n[ADD: sender's name]\nThe TaskFlow AI team",
+    "cta": "Ask us a question"
+   }
+  ],
+  "weakSpots": [
+   "There is no easy next step in your details, so the email can only ask for a reply. A short demo, a trial or a sample status report would give people more reason to act. Add one only if you can really deliver it.",
+   "The button needs somewhere to go. Link it to a pre-addressed email or a contact form, and make sure a real person answers quickly. The email promises a straight answer.",
+   "These people looked at pricing, but the brief has no price. The email can't explain what they'd pay or why it's worth it. Add the price and what it includes.",
+   "There is no proof. Add a real customer quote or a measured result about time saved. Without it, the reader has only your word that the automatic assigning and reporting work well.",
+   "I guessed the main worry is adding another tool, because the brief doesn't say what stops people buying. Ask your sales team or recent leads for the real reason and swap it in."
+  ]
+ },
+ "taskflow-landing-insight": {
+  "hero": {
+   "headline": "Your account managers should manage accounts, not task lists",
+   "subheadline": "TaskFlow AI **assigns tasks by current workload, tracks the deadlines and writes the status reports**. Your team gets on with the client work.",
+   "ctaButton": "Book a demo",
+   "microcopy": "See how it handles assigning, tracking and reporting before you decide anything."
+  },
+  "problem": {
+   "heading": "It's 10am and nobody has touched client work yet",
+   "body": "A new brief lands. Your account manager messages three people to find out who has room for it. Then they chase yesterday's deadline. Then they join a status meeting to repeat what they just found out.\n\nThe brief is still sitting there.\n\n**You hired them to look after clients.** You are paying them to pass messages between people who are also busy. When they can't keep up, the chasing lands on you."
+  },
+  "solution": {
+   "heading": "Same brief, without the three messages",
+   "body": "The brief lands. TaskFlow AI looks at what everyone is already carrying and assigns the work on that basis. It tracks the deadline from there.\n\nWhen you want to know where things stand, there is a status report. **Nobody had to stop and write it.**",
+   "bullets": [
+    "Assigns tasks by each person's current workload",
+    "Tracks deadlines automatically",
+    "Writes status reports automatically",
+    "Covers all three jobs in one product"
+   ]
+  },
+  "benefits": [
+   {
+    "heading": "It weighs the workload before it assigns",
+    "body": "You may doubt that software can hand out work sensibly. A fixed rota can't, because it ignores how busy people are.\n\nTaskFlow AI **assigns by current workload**. The question your account manager asks around the office, \"who has room for this?\", is the one it starts with."
+   },
+   {
+    "heading": "It takes work away instead of adding a tool to update",
+    "body": "Plenty of project tools give you a tidy place to do the admin yourself. Someone still has to assign, check and write it all up.\n\nTaskFlow AI **does those three jobs itself**. Judge it in the demo on that point: count the steps your team would no longer do."
+   },
+   {
+    "heading": "You still know where every project stands",
+    "body": "Skipping a status meeting feels risky if the meeting is the only way you find out what is late.\n\nTaskFlow AI tracks the deadlines and writes the report, so **the update no longer depends on getting everyone in a room**. Keep the meetings that need a real conversation."
+   }
+  ],
+  "socialProof": {
+   "heading": "What agency teams say",
+   "testimonials": [
+    "[ADD: customer quote from an agency founder on whether the workload-based assignments made sense for their team]",
+    "[ADD: customer quote from an account director on whether it reduced their admin or became one more tool to update]",
+    "[ADD: customer quote from an agency lead on whether the automatic status reports told them enough to drop a status meeting]"
+   ]
+  },
+  "offer": {
+   "heading": "Book a demo and test it against your own week",
+   "body": "In the demo you can see how TaskFlow AI assigns tasks by workload, tracks deadlines and writes status reports.\n\nBring a real example: **a brief that bounced around, or a deadline that nobody spotted in time**. Ask how TaskFlow AI would have handled it.\n\nDemo length and format: [ADD: length, and whether it is live or recorded]\n\nPrice: [ADD: price or pricing model]",
+   "terms": ""
+  },
+  "faq": [
+   {
+    "question": "Can I overrule it when I want a specific person on a job?",
+    "answer": "[ADD: whether managers can change or approve assignments, and how]"
+   },
+   {
+    "question": "How does it know how busy someone is?",
+    "answer": "It assigns on current workload. [ADD: what data the workload is based on, and where it comes from]"
+   },
+   {
+    "question": "Does it work with the tools we already use?",
+    "answer": "[ADD: list of integrations, or how existing projects are brought in]"
+   },
+   {
+    "question": "How long until my team is up and running?",
+    "answer": "[ADD: typical setup steps, time needed and who does the work]"
+   },
+   {
+    "question": "Can I send the status reports straight to clients?",
+    "answer": "TaskFlow AI writes status reports automatically. [ADD: whether reports can be edited, branded or shared with clients]"
+   },
+   {
+    "question": "What happens to our client data?",
+    "answer": "[ADD: where data is stored, who can access it, and whether it is used to train AI models]"
+   },
+   {
+    "question": "When can we start using it?",
+    "answer": "TaskFlow AI launches on 15 February 2027. [ADD: whether demos and early access are available before that date]"
+   }
+  ],
+  "finalCta": {
+   "heading": "The next brief lands at 10am. Who picks it up?",
+   "body": "With TaskFlow AI, it goes to someone based on their current workload. The deadline is tracked. The status report gets written.\n\n**Your account manager is already talking to the client.**",
+   "ctaButton": "Book a demo"
+  },
+  "seo": {
+   "title": "AI Task Management for Marketing Agencies | TaskFlow AI",
+   "description": "TaskFlow AI assigns agency tasks by current workload, tracks deadlines and writes status reports automatically. Book a demo to see how it works."
+  },
+  "weakSpots": [
+   "There is no proof. The page asks a founder to trust software with their team's workload and has no customer quote, pilot result or named agency behind it. Fill this first, even with one beta user.",
+   "Price is missing. Founders will look for it, and some will leave without booking. Add a price, a starting price or a plain explanation of how pricing works.",
+   "The demo is undefined. Length, format and who runs it are unknown, so the button cannot remove much risk. \"20 minutes, live, on your own projects\" would do far more, if it is true.",
+   "Four FAQ answers are only placeholders: overrides, integrations, setup and data. Three more are partly filled. These are likely deal-breakers for an agency, so do not publish until they are answered.",
+   "The pain and doubts are inferred from a short brief, and no search keywords were supplied. Talk to five account directors, swap in their wording, and check the search title against real keyword data."
+  ]
+ },
+ "taskflow-email-insight": {
+  "emails": [
+   {
+    "id": "high-intent",
+    "subjects": [
+     "Is TaskFlow AI right for your agency?",
+     "Stop chasing deadlines by hand",
+     "Count these three things this week"
+    ],
+    "previewText": "A quick way to decide, using your own team's week instead of our word for it.",
+    "body": "Hi {{First_Name}},\n\nIf you're weighing up software for your agency, the hard part usually isn't the feature list. It's knowing whether it would take enough work off your team to be worth paying for.\n\nYou can check that without us. Pick one account manager and count three things over a normal week:\n\n1. How often they ask around to find out who can take a task.\n2. How often they chase someone about a deadline.\n3. How long they spend preparing for status meetings and sitting in them.\n\nThose are the jobs TaskFlow AI is built to take on. It assigns tasks by current workload, tracks deadlines and writes status reports automatically.\n\nIf the count is low, you probably don't need us. If it's high, put a rough cost on those hours and compare it with the price: [ADD: price or starting price].\n\nThat comparison will tell you more than a sales pitch would.\n\nGot a question the numbers don't answer? Reply and ask. [ADD: confirm that replies reach a real person]\n\nThe TaskFlow AI team",
+    "cta": "Compare the cost with our pricing"
+   }
+  ],
+  "weakSpots": [
+   "No price was supplied, and price is probably what this reader is stuck on. The email gives them a way to judge the cost, but it needs the real figure to finish the job.",
+   "There is no easy next step to offer. The button goes back to pricing, a page that has not convinced them yet. A demo, trial or short call would be a stronger button, if you can offer one.",
+   "There is no proof. One quote from an agency founder about hours or meetings saved would support the comparison better than any extra copy.",
+   "The product launches on 15 February 2027. If this goes out before then, say when they can start, or a ready buyer will hit a dead end.",
+   "The email assumes the doubt is value for money. It could be setup, integrations or trust in automatic assignment. Ask recent prospects what held them back and adjust the middle section."
+  ]
+ },
+ "taskflow-landing-editor": {
+  "hero": {
+   "headline": "Your account managers should be managing accounts, not chasing tasks",
+   "subheadline": "TaskFlow AI is for marketing agencies. It **assigns tasks by current workload**, tracks the deadlines and writes the status reports automatically.",
+   "ctaButton": "Book a demo",
+   "microcopy": "See how it assigns a task, tracks a deadline and writes a status report."
+  },
+  "problem": {
+   "heading": "The day goes on running the work, not on the clients",
+   "body": "You hired account managers to look after clients. Instead they're working out who can take the next task, asking whether last week's is finished, and sitting in a meeting to tell everyone where things stand.\n\nIf you run the agency or lead the accounts team, some of that **lands on you too**. When nobody can say who has room or what's running late, you're the one who gets asked."
+  },
+  "solution": {
+   "heading": "TaskFlow AI takes over the assigning, tracking and reporting",
+   "body": "Those three jobs sit between your team and their clients. TaskFlow AI does them automatically.\n\nIt looks at what each person is already carrying before it assigns a task. Then it tracks the deadline, and it writes the status report so an account manager doesn't have to.",
+   "bullets": [
+    "Tasks assigned by each person's **current workload**",
+    "Deadlines tracked without an account manager chasing them",
+    "Status reports **written automatically**"
+   ]
+  },
+  "benefits": [
+   {
+    "heading": "New work goes to someone with room for it",
+    "body": "When a client request comes in, the easy move is to hand it to whoever answers first, or to the person you always rely on. TaskFlow AI goes by **who has what on their plate now**, so you don't have to ask around before you assign it."
+   },
+   {
+    "heading": "Nobody has to send the \"is this done yet?\" message",
+    "body": "Keeping an eye on due dates is a job in itself when an account manager does it by hand across several clients. TaskFlow AI **tracks the deadlines** instead."
+   },
+   {
+    "heading": "The status update is written before anyone calls a meeting",
+    "body": "A lot of status meetings exist so people can say out loud what's done and what isn't. With a **written report** already there, you can decide which of those meetings you still need."
+   }
+  ],
+  "socialProof": {
+   "heading": "What agency teams say after using it",
+   "testimonials": [
+    "[ADD: quote from an agency founder on what they no longer get pulled into since TaskFlow AI started assigning tasks, with name, agency and team size]",
+    "[ADD: quote from an account director on how deadline chasing changed across their client accounts, with name and agency]",
+    "[ADD: quote from an account manager on which status meetings they dropped or shortened, and what they do with that time, with name and agency]"
+   ]
+  },
+  "offer": {
+   "heading": "Start with a demo and bring a real week of work",
+   "body": "Think of a recent week when one person was swamped, a deadline crept up or a status meeting ran long. **Bring that week to the demo** and ask how TaskFlow AI would have handled it.\n\nYou'll get more from that than from a general tour, and you'll know what to ask about your own team.\n\n[ADD: demo length, who runs it and whether it is online]\n\n[ADD: price or starting price, and how it is charged]",
+   "terms": ""
+  },
+  "faq": [
+   {
+    "question": "Can I trust it to decide who gets a task?",
+    "answer": "It assigns by **current workload**, so the choice rests on what each person is already carrying. Workload isn't the only thing that matters in an agency, so ask in the demo how it deals with skills and client relationships. [ADD: whether a manager can review, change or override an assignment]"
+   },
+   {
+    "question": "What does it cost?",
+    "answer": "[ADD: price, what it is based on, such as users or accounts, and any minimum contract]"
+   },
+   {
+    "question": "Do we have to replace the project tool we use now?",
+    "answer": "[ADD: whether TaskFlow AI replaces or connects to existing tools, and which ones it works with]"
+   },
+   {
+    "question": "How much work is it to set up?",
+    "answer": "[ADD: setup steps, usual time to get going, and who helps with moving existing tasks across]"
+   },
+   {
+    "question": "Is our clients' information safe?",
+    "answer": "[ADD: where data is stored, who can see it, whether it is used to train AI, and any security certifications you hold]"
+   },
+   {
+    "question": "Will it get rid of our status meetings?",
+    "answer": "That's your call. TaskFlow AI writes the status reports automatically, so you won't need a meeting **just to collect updates**. You may still want one to solve a problem or make a decision."
+   },
+   {
+    "question": "When can we start using it?",
+    "answer": "TaskFlow AI launches on **15 February 2027**. [ADD: whether demos can be booked before launch, and how soon after a demo a team can start]"
+   }
+  ],
+  "finalCta": {
+   "heading": "See what your account managers could hand over",
+   "body": "Book a demo and look at the three jobs up close: how a task gets assigned, how a deadline is tracked and **what a finished status report looks like**. Then decide if it fits the way your agency works.",
+   "ctaButton": "Book a demo"
+  },
+  "seo": {
+   "title": "Task Management for Marketing Agencies | TaskFlow AI",
+   "description": "TaskFlow AI assigns agency tasks by current workload, tracks deadlines and writes status reports automatically. Book a demo."
+  },
+  "weakSpots": [
+   "There is no proof. A founder has only your word that the assigning works. Get one quote or a measured result from a pilot agency before you spend on traffic, and hide the quotes section until you have it.",
+   "Price, integrations, setup and data security are all missing. These are the questions most likely to stop a B2B buyer, and the page can't go live with those FAQ placeholders showing.",
+   "The brief doesn't say what buyers use today, so the page can't explain why TaskFlow AI beats their current project tool or spreadsheet. Name the main alternative and one clear difference.",
+   "There is no reason to book now, and the demo itself is undescribed. State its length, who runs it and what people see. Check that the demo can show all three jobs, because the page says it will.",
+   "No target keywords were given, so the search title uses a sensible guess. Check it against real search data. Add a product screenshot too, ideally a real status report, since that is the easiest claim to show."
+  ]
+ },
+ "taskflow-email-editor": {
+  "emails": [
+   {
+    "id": "high-intent",
+    "subjects": [
+     "Is TaskFlow AI right for your agency?",
+     "Status reports your team doesn't have to write",
+     "Who on your team has room for one more task?"
+    ],
+    "previewText": "A quick way to decide, using last week's work as the test.",
+    "body": "Hi {{First_Name}},\n\nIf you're weighing up TaskFlow AI, here's a quick test. Think back over last week at your agency and ask three things:\n\n1. Did anyone have to ask around to find out who could take a task?\n2. Did an account manager spend time chasing deadlines?\n3. Did you hold a meeting mainly to hear where things stood?\n\nThose are the three jobs TaskFlow AI takes on. It assigns tasks by each person's current workload, tracks the deadlines and writes the status reports automatically.\n\nIf you said yes to two or three, it's worth a serious look. If you said no to all of them, you probably don't need it.\n\nOn cost: [ADD: price, what it is based on, and any minimum contract]\n\nStill stuck on something, like how it would fit your team or the tools you already use? Send me the question. Tell me roughly how many people you have and which of the three jobs eats the most time, so I can answer for your agency and not in general.\n\n[ADD: sender's first name]\nTaskFlow AI",
+    "cta": "Ask me a question"
+   }
+  ],
+  "weakSpots": [
+   "The price is missing, and it is probably what this reader most wants to settle. Fill in that line before sending, or cut it. Don't send the placeholder.",
+   "You gave no easy next step, so the button invites a question. Link it to a monitored inbox or a short form, and make sure a named person answers. If you can offer a demo or trial, test that as the button.",
+   "There is no proof. One real quote or result from an agency, placed after the three questions, would do more than any rewording.",
+   "The brief doesn't say what stops people buying. The email guesses at team fit and existing tools. Ask your sales team for the most common objection and answer it directly.",
+   "The product launches on 15 February 2027 and the email reads as if it is available now. If you send it earlier, add the launch date. Only send it to people who agreed to hear from you."
+  ]
+ }
+}

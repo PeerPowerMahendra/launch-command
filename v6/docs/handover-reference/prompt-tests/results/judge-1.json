@@ -1,0 +1,69 @@
+{
+ "sunscreen-landing": {
+  "ranking": ["Y","X","Z"],
+  "margin": "narrow",
+  "why": "Y has the most persuasive hero and close, a believable morning scene, and the best answer to 'is it worth ₹599'. X answers the brief's objections more directly in its FAQ and has slightly fewer gaps, but it needs two compliance fixes: an unsupported launch date and a 'put on and forget about' line that is unsafe for a sunscreen. Z is sound but plainer, and has roughly twice as many gaps to fill.",
+  "best_lines": [
+   "Y: The sunscreen you won't see on your face",
+   "Y: A cheaper tube you avoid isn't much of a saving.",
+   "Y: You put on your sunscreen and look in the mirror. It's just your face.",
+   "X: You own a sunscreen. You just don't like wearing it. (Z uses the same heading)",
+   "Z: If you already have a sunscreen you're happy to use daily, keep using it."
+  ],
+  "problems": {
+   "X": "Unsupported: 'seven days from launch on 13 January 2027' (date not in brief). Risky: 'a light gel you can put on and forget about' implies no reapplication. 'It's ₹599 with free shipping for seven days from launch' wrongly suggests free shipping is time-limited. Seven gap blocks.",
+   "Y": "Not in brief: the SPF/PA explainer ('++++ is the highest PA grade', UVA 'linked to tanning and skin ageing') is general knowledge and needs a compliance check; 'tube' packaging is assumed. The trust section is only empty quote slots, and the FAQ never answers 'why trust a new brand'. The seven-day limit appears only in small print. Eight gap blocks, five of them in the FAQ, four with no answer at all beyond the gap.",
+   "Z": "Unsupported: 'The usual price is ₹799' (the brief says original price; a new product has no usual price). 'leaves no greasy residue, including in hot, humid weather' goes slightly past the brief's wording. Around 14 gaps, some needless (wait time before makeup, licence details, offer dates). The hero is keyword-led and less persuasive."
+  }
+ },
+ "sunscreen-email": {
+  "ranking": ["X","Z","Y"],
+  "margin": "narrow",
+  "why": "X is closest to sendable, with one gap across both emails. Email 1 deals only with the shipping-step problem, and email 2 deals with white cast before giving the price deadline and code. Z handles doubt about a new brand better, but states a launch date the brief does not give and has two gaps. Y covers the same ground with four gaps and more clutter.",
+  "best_lines": [
+   "X: If a page froze or a PIN code didn't work, reply and tell us what happened.",
+   "X: If you've bought a sunscreen before, worn it twice and left it on the shelf, it makes sense to pause before buying another one.",
+   "X: Your shipping is free, in case you wondered",
+   "Z: We're a new brand, so you don't have to take our word for it. (needs the proof link)"
+  ],
+  "problems": {
+   "X": "Does not address trust in a new brand or mention fragrance-free. 'the order didn't go through' could be read as a failed payment. 'One tube' assumes the packaging. Offer end date must be added. The first-order code is held until email 2, which may cost some early conversions.",
+   "Y": "Four gaps: delivery time, support contact, proof link, offer end date. 'if you paused yesterday' assumes a send time. 'even in hot, humid weather' slightly extends the no-residue claim. The trust line fails without the proof link. Too many messages in each email.",
+   "Z": "Unsupported: 'our launch on 13 January 2027' (date not in brief). 'even though it's SPF 50 PA++++' implies high SPF is usually greasy. The trust line fails without the proof link, and the support contact and hours must be added. Email 1 gives the discount away at once."
+  }
+ },
+ "taskflow-landing": {
+  "ranking": ["X","Z","Y"],
+  "margin": "narrow",
+  "why": "X has the clearest headline for this buyer, stays closest to the brief, and gives the best reason to book: bring a real bad week to the demo. Z has the sharpest story and handles 'just another tool' best, but its FAQ opens on an unanswered question and it has slightly more gaps. Y is punchy and has no invented date, but is more generic and exaggerates the problem.",
+  "best_lines": [
+   "X: Your account managers should be managing accounts, not chasing tasks",
+   "X: Bring that week to the demo and ask how TaskFlow AI would have handled it.",
+   "Z: It's 10am and nobody has touched client work yet",
+   "Z: count the steps your team would no longer do.",
+   "Y: Everyone stops working to talk about what they're working on."
+  ],
+  "problems": {
+   "X": "Unsupported: 'TaskFlow AI launches on 15 February 2027' (not in brief; it also clashes with asking for quotes from existing users). Admits workload is not the only factor, which is honest but needs a ready demo answer. About 11 gaps, with price asked for twice.",
+   "Y": "Overstated: 'tracks every deadline' (brief says tracks deadlines) and 'the client work your account managers were hired to do still hasn't started'. 'Run your agency without chasing everyone in it' is a broad promise. Six of seven FAQs contain a gap and five are gap only. The demo pitch is generic. About 11 gaps.",
+   "Z": "Unsupported: 'TaskFlow AI launches on 15 February 2027'. Overstated: 'You still know where every project stands' and 'Your account manager is already talking to the client.' 'A fixed rota can't' and 'Plenty of project tools...' are unproven comparisons. Every FAQ has a gap, including the first and most important one. About 12 gaps."
+  }
+ },
+ "taskflow-email": {
+  "ranking": ["X","Z","Y"],
+  "margin": "narrow",
+  "why": "None of the three asks for a demo, so every button needs changing to meet the goal. X is nearest to sendable, with only a sender name missing, and it answers the 'one more tool' worry and invites a reply about cost, setup or fit. Z is quicker to read and its reply prompt would qualify leads well, but it needs price details. Y sends the reader back to the pricing page they already left twice.",
+  "best_lines": [
+   "X: The test is whether it removes work your team does by hand today.",
+   "X: You'll get a straight answer, even if that answer is that it's not the right fit.",
+   "Z: Did you hold a meeting mainly to hear where things stood?",
+   "Z: Who on your team has room for one more task?",
+   "Y: put a rough cost on those hours and compare it with the price"
+  ],
+  "problems": {
+   "X": "No demo request: the button is 'Ask us a question'. The longest body, with a dense fourth paragraph. Switches between 'I/me' and 'us'. Mentions 'the price' without giving it. No unsupported product claim found.",
+   "Y": "No demo request: 'Compare the cost with our pricing' sends the reader back to the page they left. Asks them to log a normal week, which delays action. 'You can check that without us' and 'you probably don't need us' weaken the push. Needs a price and confirmation that replies reach a person. No unsupported product claim found.",
+   "Z": "No demo request: the button is 'Ask me a question'. The price gap covers price, basis and minimum contract, and must be filled or cut. Needs a sender name and someone able to give the personal answers it promises. No unsupported product claim found."
+  }
+ }
+}

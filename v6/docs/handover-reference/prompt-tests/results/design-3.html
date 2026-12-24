@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskFlow AI</title>
+<style>
+:root{
+  --ink:#12332b;--deep:#0f2d26;--pink:#f5bfcb;--blush:#fbe3e8;--white:#fff;--moss:#2f7a5d;--mint:#a9d4bf;--brief:#ffd21f;--gap:#cfe8ff;
+  --display:"Avenir Next Condensed","Roboto Condensed","Arial Narrow","Liberation Sans Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(1.25rem,5vw,4.5rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pink);color:var(--ink);font:400 1.125rem/1.6 var(--body);overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6.3vw,5.7rem);line-height:.96}
+h2{font-size:clamp(2.2rem,4.7vw,4.1rem);line-height:1}
+h3{font-size:clamp(1.7rem,2.9vw,2.5rem);line-height:1.08}
+p+p{margin-top:1.1em}
+strong{font-weight:700}
+svg{display:block;max-width:100%}
+.wrap{max-width:84rem;margin:0 auto;padding-inline:var(--pad)}
+.band{padding-block:clamp(4rem,9vw,8rem)}
+.text{max-width:36rem}
+
+/* the button is the brief: a punched yellow docket */
+.btn{display:inline-flex;align-items:center;min-height:3.75rem;padding:.8rem 2rem .8rem 3.5rem;position:relative;
+  background:var(--brief);color:var(--ink);border:2.5px solid var(--ink);border-radius:5px;
+  font:800 1.35rem/1.1 var(--display);text-decoration:none;transition:transform .18s ease,background .18s ease}
+.btn::before{content:"";position:absolute;left:1.35rem;top:50%;width:.95rem;height:.95rem;margin-top:-.475rem;border-radius:50%;background:var(--pink);border:2.5px solid var(--ink)}
+.btn:hover{background:#ffe067;transform:rotate(-1.5deg)}
+.btn:focus-visible{outline:4px solid var(--ink);outline-offset:5px}
+
+.gap{background:var(--gap);color:#0d2a3f;border:1.5px dashed #2b6a97;border-radius:3px;padding:.08em .35em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* drawing */
+.pf{fill:var(--p,var(--ink))}
+.pa{fill:none;stroke:var(--p,var(--ink));stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.sl{stroke:#12332b;stroke-width:2.5}
+.w{fill:#fff}.m{fill:#a9d4bf}.b{fill:#fbe3e8}
+.y{fill:#ffd21f;stroke:#12332b;stroke-width:3}
+.ln{fill:none;stroke:#12332b;stroke-width:4;stroke-linecap:round}
+.hop{fill:none;stroke:var(--brief);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 12}
+.ghost{fill:none;stroke:var(--brief);stroke-width:3;stroke-dasharray:9 7}
+
+/* hero */
+.brand{padding-block:1.4rem;font:800 1.45rem/1 var(--display);letter-spacing:-.01em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:2rem clamp(2rem,5vw,5rem);align-items:end;padding-top:clamp(.5rem,2vw,2rem)}
+.hero-side .lede{font-size:clamp(1.15rem,1.5vw,1.3rem);line-height:1.5}
+.hero-side .btn{margin:1.5rem 0 1rem}
+.hero-side .after{font-size:1rem;line-height:1.5;margin:0}
+.scene{width:min(100%,1500px);aspect-ratio:1400/420;min-height:290px;margin:1.5rem auto 0;max-width:none}
+.drop{animation:drop .9s cubic-bezier(.3,1.25,.5,1) .35s both}
+@keyframes drop{from{transform:translate(-60px,-330px) rotate(-26deg)}to{transform:none}}
+
+/* problem */
+.problem{background:var(--deep);color:#fff}
+.problem h2{max-width:13ch}
+.prob-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem clamp(2rem,6vw,6rem);align-items:end}
+.prob-grid .text{margin-top:2rem}
+.still{display:flex;align-items:center;gap:clamp(1.25rem,4vw,3rem);margin:clamp(2.5rem,6vw,5rem) 0;padding-block:clamp(1.75rem,4vw,3rem);border-block:2px solid var(--moss)}
+.still svg{flex:none;width:clamp(84px,14vw,190px)}
+.still p{font:800 clamp(1.9rem,4.7vw,4.1rem)/1 var(--display);color:var(--brief);letter-spacing:-.015em}
+.problem .end{font-size:clamp(1.2rem,1.9vw,1.55rem);line-height:1.45;max-width:44rem;margin-left:auto}
+
+/* solution */
+.sol-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem clamp(2rem,6vw,6rem);align-items:center}
+.sol-grid .text{margin-top:2rem}
+.docket{list-style:none;background:var(--brief);border:3px solid var(--ink);border-radius:8px;padding:5.2rem clamp(1.25rem,3vw,2.5rem) 1.2rem;position:relative;transform:rotate(1.6deg)}
+.docket::before{content:"";position:absolute;top:1.5rem;left:50%;width:2.1rem;height:2.1rem;margin-left:-1.05rem;border-radius:50%;background:var(--pink);border:3px solid var(--ink)}
+.docket li{display:flex;gap:1rem;align-items:baseline;border-top:2px solid var(--ink);padding:1.05rem 0;font:700 clamp(1.25rem,2.1vw,1.7rem)/1.2 var(--display)}
+.docket li::before{content:"";flex:none;width:.55em;height:.95em;border:solid var(--ink);border-width:0 .16em .16em 0;transform:rotate(42deg) translate(-.05em,.02em)}
+
+/* benefits */
+.benefits{background:#fff}
+.b1{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2.5rem clamp(2rem,6vw,6rem);align-items:center}
+.b1 h3{font-size:clamp(2rem,3.9vw,3.4rem);line-height:1.02}
+.b1 h3+p,.b-pair h3+p{margin-top:1.2rem}
+.b-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(3.5rem,7vw,6rem);border-top:3px solid var(--ink)}
+.b-pair>div{padding-top:2.5rem}
+.b-pair>div:first-child{padding-right:clamp(1.5rem,4vw,4rem);border-right:3px solid var(--ink)}
+.b-pair>div:last-child{padding-left:clamp(1.5rem,4vw,4rem)}
+.b-pair svg{height:clamp(220px,24vw,320px);width:100%;margin-bottom:2rem}
+
+/* quotes: slips in a pile */
+.quotes{background:var(--mint)}
+.pile{margin-top:clamp(2rem,4vw,3.5rem)}
+.pile p{background:#fff;border:2.5px solid var(--ink);border-radius:5px;padding:clamp(1.4rem,3vw,2.3rem);width:min(100%,50rem);margin:0;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.75}
+.pile p+p{margin-top:-2.5px}
+.pile p:nth-child(2){margin-left:clamp(0rem,9vw,9rem);background:var(--blush)}
+.pile p:nth-child(3){margin-left:clamp(0rem,3.5vw,3.5rem)}
+
+/* offer */
+.offer{background:var(--deep);color:#fff}
+.offer-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3rem clamp(2rem,6vw,6rem);align-items:end}
+.offer .text{margin-top:2rem}
+.form{background:#fff;color:var(--ink);border-radius:8px;padding:.6rem clamp(1.25rem,3vw,2.2rem)}
+.form p{margin:0;padding:1.7rem 0;font:700 clamp(1.25rem,1.8vw,1.5rem)/1.55 var(--display)}
+.form p+p{border-top:2px dashed var(--ink)}
+.form .gap{font:400 1.05rem/1.7 var(--body)}
+
+/* faq */
+.faq{background:var(--blush)}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.8rem clamp(2rem,5vw,5rem);padding-block:1.75rem;border-top:2px solid var(--ink)}
+.qa:last-child{border-bottom:2px solid var(--ink)}
+.qa h2{font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.18;letter-spacing:-.005em}
+.qa p{line-height:1.75}
+
+/* final */
+.final{padding-top:clamp(4rem,9vw,8rem);overflow:hidden}
+.final-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem clamp(2rem,5vw,5rem);align-items:end}
+.final h2{font-size:clamp(2.6rem,6vw,5.4rem);line-height:.97}
+.final .btn{margin-top:1.75rem}
+.scene.end-scene{aspect-ratio:1400/360;min-height:230px;margin-top:2.5rem}
+
+@media (max-width:860px){
+  .hero-grid,.prob-grid,.sol-grid,.b1,.b-pair,.offer-grid,.qa,.final-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:1.4rem}
+  .b-pair>div:first-child{padding-right:0;border-right:0;padding-bottom:3rem}
+  .b-pair>div:last-child{padding-left:0;border-top:3px solid var(--ink)}
+  .problem .end{margin-left:0}
+  .docket{transform:rotate(.8deg)}
+}
+@media (prefers-reduced-motion:reduce){.drop{animation:none}.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="bust"><path class="pf" d="M-54 2V-34C-54-62-32-76 0-76S54-62 54-34V2Z"/><circle class="pf" cx="0" cy="-106" r="26"/></g>
+    <g id="carry"><use href="#bust"/><path class="pa" d="M-44-46L-74-88L-54-141M44-46L74-88L54-141"/></g>
+    <!-- stacks: origin at bottom centre, 20 per slip -->
+    <g id="one"><rect class="sl w" x="-66" y="-20" width="132" height="20" rx="3"/></g>
+    <g id="sa"><rect class="sl w" x="-66" y="-20" width="132" height="20" rx="3"/><rect class="sl m" x="-60" y="-40" width="128" height="20" rx="3"/><rect class="sl w" x="-70" y="-60" width="130" height="20" rx="3"/></g>
+    <g id="sb"><rect class="sl b" x="-62" y="-20" width="130" height="20" rx="3"/><rect class="sl w" x="-68" y="-40" width="126" height="20" rx="3"/><rect class="sl m" x="-61" y="-60" width="130" height="20" rx="3"/></g>
+    <!-- the brief: origin at bottom centre, 124 x 88 -->
+    <g id="brief"><rect class="y" x="-62" y="-88" width="124" height="88" rx="6"/><circle cx="-40" cy="-66" r="8" fill="#fff" stroke="#12332b" stroke-width="3"/><path class="ln" d="M-18-66H42M-42-40H42M-42-20H14"/></g>
+  </defs>
+</svg>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="brand">TaskFlow AI</p>
+    <div class="hero-grid">
+      <h1>Your account managers should manage accounts, not task lists</h1>
+      <div class="hero-side">
+        <p class="lede">TaskFlow AI <strong>assigns tasks by current workload, tracks the deadlines and writes the status reports</strong>. Your team gets on with the client work.</p>
+        <a class="btn" href="#">Book a demo</a>
+        <p class="after">See how it handles assigning, tracking and reporting before you decide anything.</p>
+      </div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1400 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Seven people each hold up a stack of work. A yellow brief lands on the person with the smallest stack.">
+    <g transform="translate(130 420)"><use href="#carry"/><use href="#sa" y="-150"/><use href="#sb" y="-210"/></g>
+    <g transform="translate(320 420)"><use href="#carry" style="--p:#2f7a5d"/><use href="#sb" y="-150"/><use href="#sa" y="-210"/><use href="#sb" y="-270"/><use href="#one" y="-330"/></g>
+    <g transform="translate(510 420)"><use href="#carry"/><use href="#sa" y="-150"/><use href="#sa" x="4" y="-210"/><use href="#one" x="-5" y="-270"/></g>
+    <g transform="translate(700 420)"><use href="#carry" style="--p:#2f7a5d"/><use href="#one" y="-150"/><g transform="translate(0 -171) rotate(-3)"><g class="drop"><use href="#brief"/></g></g></g>
+    <g transform="translate(890 420)"><use href="#carry"/><use href="#sb" y="-150"/><use href="#sa" y="-210"/><use href="#sa" x="5" y="-270"/><use href="#one" x="-4" y="-330"/></g>
+    <g transform="translate(1080 420)"><use href="#carry" style="--p:#2f7a5d"/><use href="#sa" y="-150"/><use href="#sb" y="-210"/><use href="#one" y="-270"/></g>
+    <g transform="translate(1270 420)"><use href="#carry"/><use href="#sb" y="-150"/><use href="#sb" x="-4" y="-210"/><use href="#sa" y="-270"/></g>
+  </svg>
+</section>
+
+<section class="problem band">
+  <div class="wrap">
+    <div class="prob-grid">
+      <div>
+        <h2>It's 10am and nobody has touched client work yet</h2>
+        <p class="text">A new brief lands. Your account manager messages three people to find out who has room for it. Then they chase yesterday's deadline. Then they join a status meeting to repeat what they just found out.</p>
+      </div>
+      <svg viewBox="0 0 640 430" role="img" aria-label="The outline of a brief hops between three people whose hands are already full, and settles with none of them." style="--p:#f5bfcb;width:100%">
+        <path class="hop" d="M110 122C150 20 270 20 310 82M330 82C370 0 490 0 530 142"/>
+        <g transform="translate(110 430)"><use href="#carry"/><use href="#sa" y="-150"/><rect class="ghost" x="-62" y="-302" width="124" height="86" rx="6"/></g>
+        <g transform="translate(320 430)"><use href="#carry" style="--p:#a9d4bf"/><use href="#sb" y="-150"/><use href="#one" y="-210"/><use href="#one" x="5" y="-230"/><rect class="ghost" x="-62" y="-342" width="124" height="86" rx="6"/></g>
+        <g transform="translate(530 430)"><use href="#carry"/><use href="#one" y="-150"/><use href="#one" x="-5" y="-170"/><rect class="ghost" x="-62" y="-282" width="124" height="86" rx="6"/></g>
+      </svg>
+    </div>
+    <div class="still">
+      <svg viewBox="-72 -98 144 108" aria-hidden="true"><use href="#brief" transform="rotate(-4)"/></svg>
+      <p>The brief is still sitting there.</p>
+    </div>
+    <p class="end"><strong>You hired them to look after clients.</strong> You are paying them to pass messages between people who are also busy. When they can't keep up, the chasing lands on you.</p>
+  </div>
+</section>
+
+<section class="solution band">
+  <div class="wrap sol-grid">
+    <div>
+      <h2>Same brief, without the three messages</h2>
+      <div class="text">
+        <p>The brief lands. TaskFlow AI looks at what everyone is already carrying and assigns the work on that basis. It tracks the deadline from there.</p>
+        <p>When you want to know where things stand, there is a status report. <strong>Nobody had to stop and write it.</strong></p>
+      </div>
+    </div>
+    <ul class="docket">
+      <li>Assigns tasks by each person's current workload</li>
+      <li>Tracks deadlines automatically</li>
+      <li>Writes status reports automatically</li>
+      <li>Covers all three jobs in one product</li>
+    </ul>
+  </div>
+</section>
+
+<section class="benefits band">
+  <div class="wrap">
+    <div class="b1">
+      <svg viewBox="0 0 620 380" role="img" aria-label="A balance scale with a heavy stack of work on one side. The yellow brief goes on the lighter side." style="width:100%">
+        <path class="ln" style="stroke-width:10" d="M310 112V362M220 366H400"/>
+        <path class="ln" style="stroke-width:12" d="M100 152L520 72"/>
+        <circle cx="310" cy="112" r="17" fill="#f5bfcb" stroke="#12332b" stroke-width="5"/>
+        <path class="ln" style="stroke-width:3" d="M100 152L12 320M100 152L188 320M520 72L432 236M520 72L608 236"/>
+        <use href="#sa" x="100" y="318"/><use href="#sb" x="100" y="258"/>
+        <use href="#one" x="520" y="234"/><use href="#brief" transform="translate(520 213) rotate(-2)"/>
+        <path class="ln" style="stroke-width:9" d="M8 323H192M428 239H612"/>
+      </svg>
+      <div>
+        <h3>It weighs the workload before it assigns</h3>
+        <p>You may doubt that software can hand out work sensibly. A fixed rota can't, because it ignores how busy people are.</p>
+        <p>TaskFlow AI <strong>assigns by current workload</strong>. The question your account manager asks around the office, "who has room for this?", is the one it starts with.</p>
+      </div>
+    </div>
+    <div class="b-pair">
+      <div>
+        <svg viewBox="0 0 440 320" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Three slips of work lift away from the hands of one person." style="--p:#2f7a5d">
+          <g transform="translate(110 320)"><use href="#carry"/></g>
+          <path d="M150 162C200 130 270 120 372 44" fill="none" stroke="#12332b" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 11"/>
+          <use href="#one" transform="translate(140 132) rotate(-9)"/>
+          <use href="#one" transform="translate(236 92) rotate(-17)"/>
+          <use href="#one" transform="translate(350 58) rotate(-26)"/>
+        </svg>
+        <h3>It takes work away instead of adding a tool to update</h3>
+        <p>Plenty of project tools give you a tidy place to do the admin yourself. Someone still has to assign, check and write it all up.</p>
+        <p>TaskFlow AI <strong>does those three jobs itself</strong>. Judge it in the demo on that point: count the steps your team would no longer do.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 440 320" preserveAspectRatio="xMinYMax meet" role="img" aria-label="An empty meeting table seen from above, with a written report lying on it.">
+          <g fill="#f5bfcb" stroke="#12332b" stroke-width="3"><rect x="72" y="22" width="72" height="50" rx="16"/><rect x="184" y="22" width="72" height="50" rx="16"/><rect x="296" y="22" width="72" height="50" rx="16"/><rect x="72" y="266" width="72" height="50" rx="16"/><rect x="184" y="266" width="72" height="50" rx="16"/><rect x="296" y="266" width="72" height="50" rx="16"/></g>
+          <rect x="22" y="58" width="396" height="222" rx="30" fill="#2f7a5d" stroke="#12332b" stroke-width="3"/>
+          <g transform="rotate(5 220 169)"><rect x="152" y="78" width="136" height="182" rx="5" class="sl w"/><rect x="170" y="96" width="60" height="16" fill="#ffd21f" stroke="#12332b" stroke-width="2.5"/><path class="ln" d="M172 136H268M172 158H268M172 180H244M172 212H268M172 234H226"/></g>
+        </svg>
+        <h3>You still know where every project stands</h3>
+        <p>Skipping a status meeting feels risky if the meeting is the only way you find out what is late.</p>
+        <p>TaskFlow AI tracks the deadlines and writes the report, so <strong>the update no longer depends on getting everyone in a room</strong>. Keep the meetings that need a real conversation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quotes band">
+  <div class="wrap">
+    <h2>What agency teams say</h2>
+    <div class="pile">
+      <p><mark class="gap">[ADD: customer quote from an agency founder on whether the workload-based assignments made sense for their team]</mark></p>
+      <p><mark class="gap">[ADD: customer quote from an account director on whether it reduced their admin or became one more tool to update]</mark></p>
+      <p><mark class="gap">[ADD: customer quote from an agency lead on whether the automatic status reports told them enough to drop a status meeting]</mark></p>
+    </div>
+  </div>
+</section>
+
+<section class="offer band">
+  <div class="wrap offer-grid">
+    <div>
+      <h2>Book a demo and test it against your own week</h2>
+      <div class="text">
+        <p>In the demo you can see how TaskFlow AI assigns tasks by workload, tracks deadlines and writes status reports.</p>
+        <p>Bring a real example: <strong>a brief that bounced around, or a deadline that nobody spotted in time</strong>. Ask how TaskFlow AI would have handled it.</p>
+      </div>
+    </div>
+    <div class="form">
+      <p>Demo length and format: <mark class="gap">[ADD: length, and whether it is live or recorded]</mark></p>
+      <p>Price: <mark class="gap">[ADD: price or pricing model]</mark></p>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" aria-label="Questions and answers">
+  <div class="wrap">
+    <div class="qa"><h2>Can I overrule it when I want a specific person on a job?</h2><p><mark class="gap">[ADD: whether managers can change or approve assignments, and how]</mark></p></div>
+    <div class="qa"><h2>How does it know how busy someone is?</h2><p>It assigns on current workload. <mark class="gap">[ADD: what data the workload is based on, and where it comes from]</mark></p></div>
+    <div class="qa"><h2>Does it work with the tools we already use?</h2><p><mark class="gap">[ADD: list of integrations, or how existing projects are brought in]</mark></p></div>
+    <div class="qa"><h2>How long until my team is up and running?</h2><p><mark class="gap">[ADD: typical setup steps, time needed and who does the work]</mark></p></div>
+    <div class="qa"><h2>Can I send the status reports straight to clients?</h2><p>TaskFlow AI writes status reports automatically. <mark class="gap">[ADD: whether reports can be edited, branded or shared with clients]</mark></p></div>
+    <div class="qa"><h2>What happens to our client data?</h2><p><mark class="gap">[ADD: where data is stored, who can access it, and whether it is used to train AI models]</mark></p></div>
+    <div class="qa"><h2>When can we start using it?</h2><p>TaskFlow AI launches on 15 February 2027. <mark class="gap">[ADD: whether demos and early access are available before that date]</mark></p></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap final-grid">
+    <h2>The next brief lands at 10am. Who picks it up?</h2>
+    <div>
+      <p>With TaskFlow AI, it goes to someone based on their current workload. The deadline is tracked. The status report gets written.</p>
+      <p><strong>Your account manager is already talking to the client.</strong></p>
+      <a class="btn" href="#">Book a demo</a>
+    </div>
+  </div>
+  <svg class="scene end-scene" viewBox="0 0 1400 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="One person holds the yellow brief. Beside them, an account manager with empty hands is in conversation with a client.">
+    <g transform="translate(510 360)"><use href="#carry" style="--p:#2f7a5d"/><use href="#one" y="-150"/><use href="#brief" transform="translate(0 -171) rotate(-3)"/></g>
+    <g transform="translate(745 360)"><use href="#bust"/></g>
+    <g transform="translate(910 360)"><use href="#bust" style="--p:#fff"/></g>
+    <path d="M668 92H796a14 14 0 0 1 14 14V164a14 14 0 0 1-14 14H770L752 204L742 178H668a14 14 0 0 1-14-14V106a14 14 0 0 1 14-14Z" fill="#12332b"/>
+    <path d="M680 122H784M680 146H744" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M848 128H956a14 14 0 0 1 14 14V182a14 14 0 0 1-14 14H926L912 218L900 196H848a14 14 0 0 1-14-14V142a14 14 0 0 1 14-14Z" fill="#fff"/>
+    <path d="M858 152H946M858 173H912" fill="none" stroke="#12332b" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+</section>
+</main>
+</body>
+</html>

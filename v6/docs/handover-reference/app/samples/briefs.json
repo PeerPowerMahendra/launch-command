@@ -1,0 +1,68 @@
+[
+  {
+    "label": "TaskFlow AI (sample)",
+    "brief": {
+      "product": {
+        "name": "TaskFlow AI",
+        "category": "B2B software",
+        "price": "",
+        "offer": "",
+        "problem": "Account managers spend their day assigning tasks, chasing deadlines and sitting in status meetings.",
+        "mechanism": "Assigns tasks by current workload, tracks deadlines and writes status reports automatically."
+      },
+      "persona": { "summary": "Overwhelmed marketing agency founders and account directors" },
+      "positioning": "",
+      "tone": "Confident and direct"
+    }
+  },
+  {
+    "label": "BeanBox (sample)",
+    "brief": {
+      "product": {
+        "name": "BeanBox",
+        "category": "Organic coffee subscription",
+        "price": "",
+        "offer": "",
+        "problem": "It is hard to know which coffee subscription will suit your taste before you commit.",
+        "mechanism": "A curated box of three premium organic roasts."
+      },
+      "persona": { "summary": "" },
+      "positioning": "",
+      "tone": "Warm, artisanal and helpful"
+    }
+  },
+  {
+    "label": "TerraHome (sample)",
+    "brief": {
+      "product": {
+        "name": "TerraHome",
+        "category": "Plastic-free household essentials",
+        "price": "",
+        "offer": "",
+        "problem": "Many everyday household products come with plastic, and many eco brands feel preachy.",
+        "mechanism": "Refillable dish soaps, bamboo kitchen brushes and compostable laundry sheets, designed to look good at home."
+      },
+      "persona": {
+        "summary": "Eco-conscious millennial homeowners who care about design and dislike guilt-based marketing"
+      },
+      "positioning": "",
+      "tone": "Warm, design-focused and never preachy"
+    }
+  },
+  {
+    "label": "AeroGrip Pro (sample)",
+    "brief": {
+      "product": {
+        "name": "AeroGrip Pro",
+        "category": "Athletic chalk and grip enhancement",
+        "price": "£24.99 per bottle",
+        "offer": "",
+        "problem": "Standard chalk rubs off mid-lift or mid-climb.",
+        "mechanism": "A premium, ergonomic, sweat-resistant grip formula."
+      },
+      "persona": { "summary": "Competitive weightlifters and rock climbers" },
+      "positioning": "",
+      "tone": "Confident and direct"
+    }
+  }
+]

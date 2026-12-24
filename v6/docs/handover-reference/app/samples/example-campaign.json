@@ -1,0 +1,166 @@
+{
+  "brief": {
+    "product": {
+      "name": "Solvéra Skin Invisible Shield SPF 50 PA++++",
+      "category": "Facial sunscreen, 50 ml lightweight gel",
+      "price": "₹599 at launch (original price ₹799)",
+      "offer": "25% off for seven days from launch. Free shipping on orders above ₹499. Extra 10% off a first purchase with code HELLOSUN10, no minimum purchase.",
+      "problem": "Many sunscreens leave a visible white cast on Indian skin tones, feel greasy or sticky in hot and humid weather, and sit badly under makeup. So people skip sunscreen on most days.",
+      "mechanism": "A transparent, fragrance-free gel with broad-spectrum SPF 50 PA++++. It leaves no visible white cast and no greasy residue, sits comfortably under makeup, and is designed for Indian skin tones and hot, humid weather.",
+      "proof": ""
+    },
+    "persona": {
+      "summary": "People in Indian cities who want simple daily sun protection: daily commuters, students, makeup users and people who keep skincare minimal. All genders.",
+      "ageRange": "18 to 40",
+      "location": "Hyderabad, Bengaluru, Chennai, Mumbai, Delhi and other Indian cities",
+      "currentAlternative": "A sunscreen they own but often skip because of how it looks or feels",
+      "wants": "Sun protection without giving up comfort or how they look",
+      "objections": "Will it leave a white cast? Will my face feel oily? Can I wear it under makeup? Is it worth ₹599? Why trust a new brand?",
+      "customerWords": ""
+    },
+    "positioning": "Accessible premium skincare",
+    "keywords": "sunscreen without white cast, lightweight sunscreen SPF 50, non-greasy sunscreen, sunscreen for Indian skin, sunscreen for humid weather, sunscreen under makeup, fragrance-free sunscreen, invisible sunscreen gel",
+    "tone": "Conversational, educational and relatable",
+    "dates": {
+      "launch": "2027-01-13",
+      "promotionStart": "2027-01-06"
+    }
+  },
+  "output": {
+    "strategy": {
+      "targetAudience": "People aged 18 to 40 in Hyderabad, Bengaluru, Chennai, Mumbai, Delhi and other Indian cities who want simple daily sun protection. They are daily commuters, students, makeup users and people who keep skincare minimal, of all genders. Most already own a sunscreen but often skip it because of how it looks or feels.",
+      "coreMessage": "For people in Indian cities who own a sunscreen but keep skipping it, Solvéra Skin Invisible Shield is a transparent, fragrance-free SPF 50 PA++++ gel designed for Indian skin tones and hot, humid weather. It leaves no visible white cast and no greasy residue, so you can protect your skin without giving up comfort or how you look.",
+      "kpis": [
+        "Online purchases, and cost per purchase by channel",
+        "Landing page conversion rate from ad and email clicks",
+        "Click-through rate for each Meta angle: hook, story and offer",
+        "Google Ads conversions by keyword theme: white cast, non-greasy, humid weather, under makeup",
+        "First purchases using code HELLOSUN10",
+        "Email click rate and orders per email, from teaser to last reminder",
+        "New email sign-ups between 6 January and launch on 13 January"
+      ]
+    },
+    "metaAds": {
+      "hook": {
+        "primaryText": "Your sunscreen shouldn't be the first thing people notice on your face.\n\nYou know the routine. You rub it in, check the mirror, and there's still a pale layer sitting on your skin. So the tube goes back in the drawer, and tomorrow you skip it.\n\nInvisible Shield is a transparent gel designed for Indian skin tones. It gives you broad-spectrum SPF 50 PA++++ and leaves no visible white cast.\n\nIt's lightweight and fragrance-free, with no greasy residue. If you wear makeup, it sits comfortably underneath.\n\n₹599 for 50 ml at launch.",
+        "headline": "SPF 50 with no visible white cast",
+        "description": "Transparent, fragrance-free",
+        "cta": "Shop Now",
+        "visual": "A close-up, unfiltered video in daylight of the clear gel being rubbed into one half of a medium-to-deep Indian skin tone face, ending with both halves side by side."
+      },
+      "story": {
+        "primaryText": "8:40 am. It's already humid, and you're deciding whether to skip sunscreen again.\n\nYou know you should wear it. But you also know how it goes: a sticky face before you reach the metro, and makeup that won't sit right on top.\n\nSo it stays on the shelf. Not because you don't care about your skin, but because it's uncomfortable to wear.\n\nWe made Invisible Shield for that morning. It's a lightweight gel designed for hot, humid weather, with broad-spectrum SPF 50 PA++++. It goes on transparent, leaves no greasy residue and sits comfortably under makeup.\n\nPut it on, then get on with your day.",
+        "headline": "For the mornings you skip sunscreen",
+        "description": "Light gel for humid days",
+        "cta": "Learn More",
+        "visual": "A short handheld video follows a commuter from the bathroom mirror to a crowded, humid metro platform, with the sunscreen applied in one quick step before they leave home."
+      },
+      "offer": {
+        "primaryText": "₹599 instead of ₹799. Invisible Shield SPF 50 PA++++ is 25% off for seven days from launch.\n\nHere's what you get: 50 ml of transparent, fragrance-free sunscreen gel, designed for Indian skin tones and humid weather. No visible white cast. No greasy residue.\n\nFirst purchase? Use code HELLOSUN10 for an extra 10% off. There's no minimum purchase.\n\nShipping is free on orders above ₹499.\n\nIf you've been meaning to replace the sunscreen you keep skipping, launch week is a good time to try this one.",
+        "headline": "25% off for seven days: now ₹599",
+        "description": "Extra 10% off: HELLOSUN10",
+        "cta": "Shop Now",
+        "visual": "A clean product shot of the 50 ml pack beside a clear swipe of gel on skin, with ₹799 struck through, ₹599 in large type and the code HELLOSUN10 below."
+      }
+    },
+    "googleAds": {
+      "headlines": [
+        "Sunscreen Without White Cast",
+        "Lightweight Sunscreen SPF 50",
+        "Non-Greasy Sunscreen Gel",
+        "Sunscreen for Indian Skin",
+        "Sunscreen for Humid Weather",
+        "Sunscreen Under Makeup",
+        "Fragrance-Free Sunscreen",
+        "Invisible Sunscreen Gel",
+        "SPF 50 PA++++ Daily Gel",
+        "Solvéra Skin Invisible Shield",
+        "50 ml Sunscreen Gel at ₹599",
+        "25% Off for Launch Week",
+        "Free Shipping Above ₹499",
+        "Extra 10% Off First Purchase",
+        "Shop Your Everyday SPF 50"
+      ],
+      "descriptions": [
+        "Transparent SPF 50 PA++++ gel with no visible white cast. Designed for Indian skin tones.",
+        "Light gel for hot, humid days. No greasy residue, no fragrance. Sits well under makeup.",
+        "₹599 for 50 ml, down from ₹799, for seven days from launch. Free shipping over ₹499.",
+        "First purchase? Use code HELLOSUN10 for an extra 10% off. No minimum order. Shop now."
+      ]
+    },
+    "emailOverview": [
+      {
+        "id": "teaser",
+        "subjectIdea": "Why is your sunscreen still in the drawer?",
+        "summary": "Open with the real reasons people skip sunscreen: the white cast, the sticky feel in humid weather and the way it sits under makeup. Say that Solvéra Skin has made a gel for exactly this, and that it launches on 13 January. Make clear it is not on sale yet. Ask readers to save the date and reply with what puts them off sunscreen."
+      },
+      {
+        "id": "preview",
+        "subjectIdea": "A first look at a sunscreen you can't see",
+        "summary": "Show the transparent gel going on, step by step, with unretouched photos or a short clip on Indian skin tones, then under makeup. Explain in plain words what broad-spectrum SPF 50 PA++++ covers: SPF relates to UVB and PA to UVA. Give the launch price of ₹599 and remind readers it goes on sale on 13 January, not before. Link to a preview page, not a checkout."
+      },
+      {
+        "id": "announcement",
+        "subjectIdea": "It's here: SPF 50 with no visible white cast",
+        "summary": "Invisible Shield is available today. Lead with the main promise, then set out the offer clearly: ₹599 instead of ₹799 for seven days from launch, an extra 10% off a first purchase with HELLOSUN10, and free shipping on orders above ₹499. Answer the white cast, oily face and makeup questions in one line each. One button: Shop Now."
+      },
+      {
+        "id": "deep-dive",
+        "subjectIdea": "What makes a sunscreen easy to wear every day?",
+        "summary": "Focus on one benefit: sun protection that is comfortable enough to wear daily. Link each complaint to the feature that answers it: transparent gel for white cast, lightweight texture with no greasy residue for humid days, and a comfortable layer under makeup. Take on 'Why trust a new brand?' directly with [ADD: test results or certification] and [ADD: customer testimonial]. Mention the launch price near the end. Button: Discover Your Everyday SPF."
+      },
+      {
+        "id": "urgency",
+        "subjectIdea": "Your ₹599 launch price is about to end",
+        "summary": "Keep it short. The 25% launch offer runs for seven days from the 13 January launch, and this is day seven. Give the exact cut-off: [ADD: offer end date and time]. Restate the product in one sentence, the ₹599 price against ₹799, and code HELLOSUN10 for a first purchase. Do not mention low stock, or suggest that the code or free shipping is ending, because the brief does not say so. Button: Shop Now."
+      }
+    ],
+    "distributionLog": [
+      {
+        "channel": "Instagram Reels",
+        "format": "15 to 20 second video",
+        "idea": "Turn the hook ad into a half-face test: apply the gel on one side in daylight, with no filter, and let viewers look for a white cast."
+      },
+      {
+        "channel": "Instagram feed",
+        "format": "5-slide carousel",
+        "idea": "Use one customer question per slide: white cast, oily feel, makeup, ₹599 price and trusting a new brand. Give each a short, honest answer."
+      },
+      {
+        "channel": "Instagram Stories",
+        "format": "Poll, then a follow-up story",
+        "idea": "In teaser week, ask 'Why do you skip sunscreen?' with white cast, sticky feel, makeup and forgetting as options. Share the results and use the replies as customer wording in later ads."
+      },
+      {
+        "channel": "YouTube Shorts",
+        "format": "30 to 45 second explainer",
+        "idea": "Explain what SPF 50 and PA++++ mean in simple terms, using the preview email as the script. End with the gel being applied."
+      },
+      {
+        "channel": "Creator collaborations",
+        "format": "Creator-filmed wear video, labelled as a paid partnership or gifted product",
+        "idea": "Send the product to creators with different Indian skin tones and ask them to film a normal humid commute or a makeup day, sharing their own honest opinion."
+      },
+      {
+        "channel": "Facebook",
+        "format": "Short text post with an image",
+        "idea": "Adapt the story ad's 8:40 am opening into a relatable post, and ask people in the comments what their sunscreen gets wrong."
+      }
+    ],
+    "persona": {
+      "summary": "A city commuter who wants a skincare routine that takes little time and thought. They know sunscreen matters and already own one, but skip it on most days because it looks pale, feels sticky or sits badly under makeup. Assumption: they decide in the few minutes before leaving home, so anything that needs extra rubbing or fixing gets dropped. Assumption: they look at reviews or videos on similar skin tones before buying from a brand they don't know.",
+      "ageRange": "18 to 40. Assumption: the strongest early buyers are working professionals in their twenties and early thirties.",
+      "location": "Hyderabad, Bengaluru, Chennai, Mumbai, Delhi and other Indian cities",
+      "currentAlternative": "A sunscreen they already own but often skip because of how it looks or feels",
+      "wants": "Sun protection without giving up comfort or how they look. Assumption: they would rather have one product they use every day than a longer routine.",
+      "objections": "Will it leave a white cast? Will my face feel oily? Can I wear it under makeup? Is it worth ₹599? Why trust a new brand?"
+    },
+    "weakSpots": [
+      "You have no proof in the brief. SPF 50 PA++++, broad-spectrum, no visible white cast and no greasy residue all need test reports you can show. Get these before any ad runs, because 'Why trust a new brand?' has no real answer without them.",
+      "Your dates clash. The promotion starts on 6 January, but the product launches on 13 January and the 25% offer runs for seven days from launch. Decide whether 6 January is only the start of teasers, and set the exact date and time the offer ends.",
+      "The message sounds like many other sunscreens. 'No white cast', 'lightweight' and 'non-greasy' are common claims. Real footage on several Indian skin tones, in real humidity, would set you apart more than the words do.",
+      "Key buyer details are missing: the ingredient list, which skin types it suits, water or sweat resistance, how to apply and reapply it, and your returns policy. People comparing sunscreens at ₹599 will look for these.",
+      "The offer has loose ends. Confirm that HELLOSUN10 works on top of the ₹599 price, when the code expires and whether the price returns to ₹799. You also have no real customer wording, so collect some during teaser week and rewrite the ads with it."
+    ]
+  }
+}

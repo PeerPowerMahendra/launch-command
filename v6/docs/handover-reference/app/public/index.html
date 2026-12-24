@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign · Launch Command</title>
+<link rel="icon" href="/img/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app p-campaign">
+  <aside class="side">
+    <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#1f1e1c"/><path d="M7 5.5v11h8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Launch Command</a>
+    <nav class="pages" aria-label="Pages">
+      <a href="/" data-page="campaign" aria-current="page">Campaign</a>
+      <a href="/emails" data-page="emails">Emails</a>
+      <a href="/landing" data-page="landing">Landing pages</a>
+    </nav>
+  </aside>
+
+  <section class="doc" aria-label="Brief and results">
+    <div class="tabs" id="tabs" role="group" aria-label="Show" hidden>
+      <button type="button" id="tab-brief" aria-pressed="true">Brief</button>
+      <button type="button" id="tab-results" aria-pressed="false">Results</button>
+    </div>
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <form id="brief" novalidate>
+      <div class="scroll">
+      <h1 class="sr">Campaign brief</h1>
+      <div class="doc-top">
+        <div id="brief-photo"></div>
+        <button type="button" id="example">Try an example</button>
+      </div>
+      <p class="status" id="photo-status" role="status"></p>
+      <label class="title"><span class="sr">Product or brand name (required)</span><textarea name="product.name" rows="1" placeholder="Your product name *"></textarea></label>
+      <label class="row"><span>Category *</span><input name="product.category" placeholder="e.g. Ergonomic office chair"></label>
+      <label class="row"><span>Price point</span><input name="product.price" placeholder="e.g. $349 one-time"></label>
+      <label class="row"><span>Launch date *</span><input type="date" name="dates.launch"></label>
+      <label class="row"><span>Promotion starts *</span><input type="date" name="dates.promotionStart"></label>
+      <label class="row"><span>Brand tone *</span><input name="tone" list="tones" placeholder="Pick one or write your own"></label>
+      <datalist id="tones">
+        <option value="Confident and direct"><option value="Warm and friendly">
+        <option value="Conversational, educational and relatable"><option value="Playful and witty">
+        <option value="Calm and expert"><option value="Premium and understated">
+      </datalist>
+
+      <h2>Product</h2>
+      <label class="blk"><span>Offer and its exact terms</span><textarea name="product.offer" rows="1" placeholder="e.g. 20% off until 14 March, free shipping"></textarea></label>
+      <label class="blk"><span>Core problem it solves *</span><textarea name="product.problem" rows="1" placeholder="The specific, painful problem your customer has right now"></textarea></label>
+      <label class="blk"><span>What makes it different *</span><textarea name="product.mechanism" rows="1" placeholder="How it works, and why others can't say the same"></textarea></label>
+      <label class="blk"><span>Proof you can back up</span><textarea name="product.proof" rows="1" placeholder="Test reports, certificates, real reviews, guarantees. Leave empty if you have none"></textarea><small class="hint">Without proof, the copy can only make promises.</small></label>
+
+      <h2>Buyer</h2>
+      <label class="blk"><span>Target audience</span><textarea name="persona.summary" rows="1" placeholder="Leave empty and Claude will suggest one"></textarea></label>
+      <label class="blk"><span>What stops them buying</span><textarea name="persona.objections" rows="1" placeholder="e.g. Too expensive? Will it fit? Why trust a new brand?"></textarea></label>
+      <label class="blk"><span>Words customers really use</span><textarea name="persona.customerWords" rows="1" placeholder="Paste phrases from reviews, comments or sales calls"></textarea></label>
+      <label class="blk"><span>Google search keywords</span><textarea name="keywords" rows="1" placeholder="Separate with commas"></textarea></label>
+      <details>
+        <summary>More about the buyer (optional)</summary>
+      <label class="row"><span>Age range</span><input name="persona.ageRange"></label>
+      <label class="row"><span>Location</span><input name="persona.location"></label>
+      <label class="row"><span>What they use today</span><input name="persona.currentAlternative"></label>
+      <label class="row"><span>What they want</span><input name="persona.wants"></label>
+      <label class="blk"><span>Positioning</span><textarea name="positioning" rows="1" placeholder=""></textarea></label>
+      </details>
+
+      <h2>Built for</h2>
+      <ul class="built-for">
+        <li>Meta ads</li><li>Google ads</li><li>Email</li><li>Organic social media</li><li>Landing page copy</li><li class="soon">TikTok ads, not planned yet</li>
+      </ul>
+      </div>
+      <div class="bar">
+        <button class="primary" id="generate">GENERATE</button>
+        <button type="button" id="save">Save brief</button>
+        <span class="filled"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="go" id="ring" cx="18" cy="18" r="15.9"/></svg><span class="hint"><span id="filled"></span><br>1 paid request</span></span>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </form>
+
+    <div class="scroll" id="results" hidden><section id="campaign" aria-label="Your campaign"></section></div>
+  </section>
+
+  <main class="stage" id="stage" aria-label="Live previews"></main>
+</div>
+
+<script src="/launch-command.js"></script>
+<script type="module" src="/campaign.js"></script>
+</body>
+</html>

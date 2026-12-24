@@ -1,0 +1,62 @@
+{
+ "j1-sunscreen-landing": [
+  "guide",
+  "insight",
+  "editor"
+ ],
+ "j1-sunscreen-email": [
+  "insight",
+  "editor",
+  "guide"
+ ],
+ "j1-taskflow-landing": [
+  "editor",
+  "guide",
+  "insight"
+ ],
+ "j1-taskflow-email": [
+  "guide",
+  "insight",
+  "editor"
+ ],
+ "j2-sunscreen-landing": [
+  "insight",
+  "editor",
+  "guide"
+ ],
+ "j2-sunscreen-email": [
+  "editor",
+  "guide",
+  "insight"
+ ],
+ "j2-taskflow-landing": [
+  "guide",
+  "insight",
+  "editor"
+ ],
+ "j2-taskflow-email": [
+  "insight",
+  "editor",
+  "guide"
+ ],
+ "j3-sunscreen-landing": [
+  "editor",
+  "guide",
+  "insight"
+ ],
+ "j3-sunscreen-email": [
+  "guide",
+  "insight",
+  "editor"
+ ],
+ "j3-taskflow-landing": [
+  "insight",
+  "editor",
+  "guide"
+ ],
+ "j3-taskflow-email": [
+  "editor",
+  "guide",
+  "insight"
+ ]
+}
