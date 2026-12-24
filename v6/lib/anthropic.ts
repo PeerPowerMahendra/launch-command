@@ -61,12 +61,15 @@ export function generationMode(): EngineMode {
 type ModelReply = { text: string; inputTokens: number; outputTokens: number };
 
 async function callViaApi(system: string, prompt: string): Promise<ModelReply> {
-  const res = await client().messages.create({
+  // Streamed so long generations never hit HTTP timeouts; 16K output headroom
+  // (the upgraded campaign prompt regularly writes past the old 8K cap).
+  const stream = client().messages.stream({
     model: MODEL,
-    max_tokens: 8000,
+    max_tokens: 16000,
     system,
     messages: [{ role: "user", content: prompt }],
   });
+  const res = await stream.finalMessage();
   if (res.stop_reason === "max_tokens") throw new GenerationError("Generation was cut off. Try again.");
   const block = res.content.find((b) => b.type === "text");
   if (!block || block.type !== "text") throw new GenerationError("The model returned no text.");

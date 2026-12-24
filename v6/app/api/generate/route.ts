@@ -134,6 +134,7 @@ export async function POST(req: Request) {
     await capture(identity, "generation_completed", { pageType: body.pageType, tokensUsed: used.input + used.output });
     return NextResponse.json({ pageType: body.pageType, output: final, issues, tokens: used });
   } catch (err) {
+    console.error(`[generate] ${body.pageType} failed:`, err);
     const mapped = mapAnthropicError(err);
     return NextResponse.json({ error: mapped.message }, { status: mapped.status });
   }
